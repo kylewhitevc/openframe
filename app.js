@@ -515,6 +515,117 @@
       ]
     }
     },
+    "capone-estate": {
+      id: "capone-estate", group: "historic", area: 6077, stories: 2, finish: "complete", shape: "angles", site: "easy",
+      planId: "OF-HIST-CAPONE", factName: "Al Capone Miami Beach estate (public record)", typeLabel: "Celebrity house", sourceLabel: "Public record sample",
+      shortMeta: "6,077 sq ft / 2 stories / public record",
+      sampleNote: "Public-record base: 6,077 sq ft main house, 2 stories, built in 1922 on Palm Island, Miami Beach. Demolished in 2023. Robot replica study from public facts. Final dimensions follow a survey before production.",
+      creditHtml: 'Public record: 6,077 sq ft main house, 2 stories, built in 1922 in Mediterranean Revival style, bought by Al Capone in 1928. Demolished in 2023. Sources: <a href="https://miamibeach.novusagenda.com/agendapublic/AttachmentViewer.ashx?AttachmentID=56898&ItemID=25797" target="_blank" rel="noopener">Miami Beach designation report</a> and <a href="https://www.miamiherald.com/news/business/real-estate-news/article268588727.html" target="_blank" rel="noopener">Miami Herald</a>. Robot replica study from public facts; final dimensions follow a survey before production. OPENFRAME is not affiliated with the estate.',
+      sourceUrl: "https://www.miamiherald.com/news/business/real-estate-news/article268588727.html",
+      bpTitle: "OPENFRAME / SAMPLE / CAPONE ESTATE", bpRight: "6,077 SQ FT / 2 STORIES",
+      dimBottom: "≈70'-0\"", dimLeft: "≈45'-0\"",
+      alt: "Concept blueprint for Al Capone's Miami Beach estate on Palm Island, with a two-story main block, one-story guest wing, living room, dining room, kitchen, library, entry hall, front porch, a 60-ft pool, cabana, and gatehouse.",
+      plan: {
+      shell: [{ r: [140, 100, 330, 200] }, { r: [470, 100, 110, 200], w: 3 }, { r: [280, 300, 120, 30], w: 3 }, { r: [520, 392, 90, 56], w: 2.5 }, { r: [86, 392, 84, 56], w: 2.5 }],
+      zones: [
+        { r: [140, 100, 330, 200], kind: "tint" },
+        { r: [470, 100, 110, 200], kind: "tint" },
+        { r: [250, 360, 250, 80], rx: 6, kind: "pool" }
+      ],
+      rooms: [
+        room(140, 100, 150, 110, "LIVING", "palm court"),
+        room(140, 210, 150, 90, "DINING", "18'-0\" × 14'-0\""),
+        room(290, 100, 90, 100, "KITCHEN"),
+        room(290, 200, 90, 100, "LIBRARY"),
+        { r: [380, 100, 90, 200], wall: false, name: "ENTRY HALL", sub: "stair", at: [425, 180] },
+        room(470, 100, 110, 100, "GUEST SUITE", "one story"),
+        room(470, 200, 110, 100, "BATH")
+      ],
+      windows: [[170, 100, 220, 100], [330, 100, 360, 100], [490, 100, 550, 100], [140, 140, 140, 200], [140, 240, 140, 290], [580, 140, 580, 200], [580, 240, 580, 290], [170, 300, 240, 300], [400, 300, 460, 300]],
+      doors: [door(310, 330, "ne", 32)],
+      notes: [
+        note(360, 76, "RED TILE ROOF / PALM ISLAND WATERFRONT"),
+        note(375, 406, "60 FT POOL", { color: "#1547d8", weight: 500, spacing: 0.6, size: 9.4 }),
+        note(565, 424, "CABANA", { size: 8.6 }),
+        note(128, 424, "GATEHOUSE", { size: 8.6 }),
+        note(360, 492, "DEMOLISHED 2023 / PUBLIC RECORD STUDY")
+      ]
+    }
+    },
+    "anastasia-fortress": {
+      id: "anastasia-fortress", group: "historic", area: 6529, stories: 3, finish: "complete", shape: "angles", site: "tight",
+      planId: "OF-HIST-ANASTASIA", factName: "Albert Anastasia cliffside fortress (public record)", typeLabel: "Celebrity house", sourceLabel: "Public record sample",
+      shortMeta: "6,529 sq ft / 3 stories / public record",
+      sampleNote: "Public-record base: 6,529 sq ft, 3 levels, built in 1947 on the Palisades in Fort Lee, New Jersey. Some auction records list 8,551 sq ft. Robot replica study from public facts. Final dimensions follow a survey before production.",
+      creditHtml: 'Public record: 6,529 sq ft, 3 levels, 7 bedrooms, built in 1947 in Italianate style on 1.2 acres atop the Palisades. Some auction records list 8,551 sq ft. Sources: <a href="https://www.guernseys.com/v2/anastasia.html" target="_blank" rel="noopener">Guernsey\'s</a> and <a href="https://www.nj.com/bergen/2017/11/clifftop_mansion_of_famed_mafia_kingpin_sure_to_be_a_hit_with_homebuyers.html" target="_blank" rel="noopener">NJ.com</a>. Robot replica study from public facts; final dimensions follow a survey before production. OPENFRAME is not affiliated with the estate.',
+      sourceUrl: "https://www.guernseys.com/v2/anastasia.html",
+      bpTitle: "OPENFRAME / SAMPLE / ANASTASIA FORTRESS", bpRight: "6,529 SQ FT / 3 STORIES",
+      dimBottom: "≈65'-0\"", dimLeft: "≈48'-0\"",
+      alt: "Concept blueprint for Albert Anastasia's cliffside mansion in Fort Lee, with a three-level main block, thick stone walls, living room, dining room, kitchen, library, great hall, garage wing, a front terrace, and a pool.",
+      plan: {
+      shell: [{ r: [150, 100, 340, 250], w: 6 }, { r: [490, 190, 100, 110], w: 4 }],
+      zones: [
+        { r: [150, 100, 340, 250], kind: "tint" },
+        { r: [150, 360, 340, 66], kind: "tint" },
+        { r: [230, 436, 190, 50], rx: 22, kind: "pool" }
+      ],
+      rooms: [
+        room(150, 100, 150, 125, "LIVING", "stone fireplace"),
+        room(150, 225, 150, 125, "DINING", "city view"),
+        room(400, 100, 90, 125, "LIBRARY", "panelled"),
+        room(400, 225, 90, 125, "KITCHEN"),
+        { r: [300, 100, 100, 250], wall: false, name: "GREAT HALL", sub: "three levels", at: [350, 180] },
+        { r: [490, 190, 100, 110], wall: false, name: "GARAGE", sub: "service", at: [540, 240] },
+        { r: [150, 360, 340, 66], wall: false, name: "TERRACE", sub: "skyline view", at: [320, 388] }
+      ],
+      windows: [[180, 100, 240, 100], [330, 100, 370, 100], [420, 100, 460, 100], [150, 150, 150, 220], [150, 270, 150, 330], [580, 220, 580, 280], [190, 360, 250, 360], [330, 360, 390, 360], [430, 360, 460, 360]],
+      doors: [door(328, 350, "ne", 34)],
+      notes: [
+        note(360, 76, "THICK STONE WALLS / SPANISH TILE ROOF / CLIFF EDGE"),
+        note(325, 468, "POOL", { color: "#1547d8", weight: 500, spacing: 0.8 })
+      ]
+    }
+    },
+    "graceland": {
+      id: "graceland", group: "historic", area: 17552, stories: 2, finish: "complete", shape: "angles", site: "easy",
+      planId: "OF-HIST-GRACELAND", factName: "Graceland (public record)", typeLabel: "Celebrity house", sourceLabel: "Public record sample",
+      shortMeta: "17,552 sq ft / 2 stories / public record",
+      sampleNote: "Public-record base: 17,552 sq ft today, 2 stories plus a basement, built in 1939 in Memphis, Tennessee. It was 10,266 sq ft when Elvis Presley bought it in 1957. A National Historic Landmark. Robot replica study from public facts. Final dimensions follow a survey before production.",
+      creditHtml: 'Public record: 17,552 sq ft today, 2 stories plus a basement, built in 1939 in Classical Revival style on 13.8 acres. Bought by Elvis Presley in 1957. Sources: <a href="https://npgallery.nps.gov/NRHP/GetAsset/NHLS/91001585_text" target="_blank" rel="noopener">NPS National Historic Landmark nomination</a> and <a href="https://www.graceland.com/blog/posts/elvis-presleys-graceland-by-the-numbers" target="_blank" rel="noopener">Graceland</a>. Robot replica study from public facts; final dimensions follow a survey before production. OPENFRAME is not affiliated with the estate.',
+      sourceUrl: "https://npgallery.nps.gov/NRHP/GetAsset/NHLS/91001585_text",
+      bpTitle: "OPENFRAME / SAMPLE / GRACELAND", bpRight: "17,552 SQ FT / 2 STORIES",
+      dimBottom: "≈86'-0\"", dimLeft: "≈56'-0\"",
+      alt: "Concept blueprint for Graceland, with a two-story central block, one-story north and south wings, living and music room, dining room, entry, library, owner suite, guest suite, bath, kitchen, a columned portico, a pool, and a pool house.",
+      plan: {
+      shell: [{ r: [250, 100, 220, 220] }, { r: [110, 160, 140, 160], w: 3 }, { r: [470, 160, 150, 160], w: 3 }, { r: [310, 320, 100, 44], w: 3 }, { r: [540, 396, 70, 62], w: 2.5 }],
+      zones: [
+        { r: [250, 100, 220, 220], kind: "tint" },
+        { r: [110, 160, 140, 160], kind: "tint" },
+        { r: [470, 160, 150, 160], kind: "tint" },
+        { r: [360, 396, 160, 62], rx: 6, kind: "pool" }
+      ],
+      rooms: [
+        room(250, 100, 220, 110, "LIVING", "music room"),
+        room(250, 210, 80, 110, "DINING"),
+        { r: [330, 210, 60, 110], wall: false, name: "ENTRY", sub: "stair", at: [360, 262] },
+        room(390, 210, 80, 110, "LIBRARY"),
+        room(110, 160, 140, 80, "OWNER SUITE", "suite"),
+        room(110, 240, 140, 80, "BATH"),
+        room(470, 160, 150, 80, "KITCHEN", "service"),
+        room(470, 240, 150, 80, "GUEST SUITE")
+      ],
+      windows: [[280, 100, 330, 100], [390, 100, 440, 100], [250, 150, 250, 200], [470, 190, 470, 250], [130, 320, 200, 320], [500, 320, 570, 320], [265, 320, 300, 320], [430, 320, 455, 320], [110, 200, 110, 250], [620, 200, 620, 250]],
+      doors: [door(333, 364, "ne", 36)],
+      notes: [
+        note(360, 76, "LIMESTONE / PORTICO / MUSIC ROOM"),
+        note(360, 384, "PORTICO", { size: 8.6 }),
+        note(440, 432, "POOL", { color: "#1547d8", weight: 500, spacing: 0.8, size: 9 }),
+        note(575, 422, "POOL", { size: 8.2 }),
+        note(575, 435, "HOUSE", { size: 8.2 }),
+        note(360, 492, "13.8 ACRES / CIRCULAR DRIVE")
+      ]
+    }
+    },
     "breakwater": {
       id: "breakwater", group: "future", area: 2100, stories: 2, finish: "complete", shape: "complex", site: "remote",
       planId: "OF-CONCEPT-BREAKWATER", factName: "Breakwater 2100 (concept)", typeLabel: "Original concept model", sourceLabel: "Available concept sample",
@@ -625,13 +736,13 @@
     },
     "sundial": {
       id: "sundial", group: "daily", area: 2300, stories: 1, finish: "complete", shape: "complex", site: "remote",
-      planId: "OF-DAILY-SUNDIAL", factName: "Sundial 2300 (Daily 02)", typeLabel: "Daily build concept", sourceLabel: "Daily build sample",
-      shortMeta: "2,300 sq ft / 1 story / Day 02",
-      sampleNote: "OPENFRAME Daily, Day 02. 2,300 sq ft, 1 story, a stone courtyard house under a pivoting shade sail. Not built; all numbers are planning targets.",
-      creditHtml: 'OPENFRAME Daily concept, Day 02, 20 December 2026. Not built; planning targets only. No public record.',
-      bpTitle: "OPENFRAME / DAILY 02 / SUNDIAL 2300", bpRight: "2,300 SQ FT / 1 STORY",
+      planId: "OF-DAILY-SUNDIAL", factName: "Sundial (Daily build)", typeLabel: "Daily build concept", sourceLabel: "Daily build sample",
+      shortMeta: "2,300 sq ft / 1 story / Daily build",
+      sampleNote: "OPENFRAME Daily. 2,300 sq ft, 1 story, a stone courtyard house under a pivoting shade sail. Not built; all numbers are planning targets.",
+      creditHtml: 'OPENFRAME Daily concept, 20 December 2026. Not built; planning targets only. No public record.',
+      bpTitle: "OPENFRAME DAILY / SUNDIAL", bpRight: "2,300 SQ FT / 1 STORY",
       dimBottom: "≈62'-0\"", dimLeft: "≈49'-0\"",
-      alt: "Concept blueprint for Sundial 2300, a one-story desert house with buff stone end wings, a glass living and dining center, owner suite, second bedroom, bath, kitchen, and a circular reflecting pool under a pivoting bronze shade sail.",
+      alt: "Concept blueprint for Sundial, a one-story desert house with buff stone end wings, a glass living and dining center, owner suite, second bedroom, bath, kitchen, and a circular reflecting pool under a pivoting bronze shade sail.",
       plan: {
       shell: { r: [110, 140, 440, 220] },
       zones: [
@@ -661,13 +772,13 @@
     },
     "tide": {
       id: "tide", group: "daily", area: 1900, stories: 2, finish: "complete", shape: "complex", site: "remote",
-      planId: "OF-DAILY-TIDE", factName: "Tide 1900 (Daily 03)", typeLabel: "Daily build concept", sourceLabel: "Daily build sample",
-      shortMeta: "1,900 sq ft / 2 stories / Day 03",
-      sampleNote: "OPENFRAME Daily, Day 03. 1,900 sq ft, 2 stories, a curved glass tower on a tidal cove with a stone sea wall and a deck over the water. Not built; all numbers are planning targets.",
-      creditHtml: 'OPENFRAME Daily concept, Day 03, 20 December 2026. Not built; planning targets only. No public record.',
-      bpTitle: "OPENFRAME / DAILY 03 / TIDE 1900", bpRight: "1,900 SQ FT / 2 STORIES",
+      planId: "OF-DAILY-TIDE", factName: "Tide (Daily build)", typeLabel: "Daily build concept", sourceLabel: "Daily build sample",
+      shortMeta: "1,900 sq ft / 2 stories / Daily build",
+      sampleNote: "OPENFRAME Daily. 1,900 sq ft, 2 stories, a curved glass tower on a tidal cove with a stone sea wall and a deck over the water. Not built; all numbers are planning targets.",
+      creditHtml: 'OPENFRAME Daily concept, 20 December 2026. Not built; planning targets only. No public record.',
+      bpTitle: "OPENFRAME DAILY / TIDE", bpRight: "1,900 SQ FT / 2 STORIES",
       dimBottom: "≈62'-0\"", dimLeft: "≈38'-0\"",
-      alt: "Concept blueprint for Tide 1900, a two-story curved glass tower on a tidal cove with living, kitchen and dining, owner suite, second bedroom, bath, stair lantern, a timber deck on the right, and a curved stone sea wall around a tidal pool in front.",
+      alt: "Concept blueprint for Tide, a two-story curved glass tower on a tidal cove with living, kitchen and dining, owner suite, second bedroom, bath, stair lantern, a timber deck on the right, and a curved stone sea wall around a tidal pool in front.",
       plan: {
       shell: [{ c: [300, 230, 125], w: 4 }, { c: [300, 230, 44], w: 2.5 }, { r: [425, 185, 175, 110], w: 3 }],
       zones: [
@@ -702,13 +813,13 @@
     },
     "terrace": {
       id: "terrace", group: "daily", area: 2600, stories: 2, finish: "complete", shape: "complex", site: "remote",
-      planId: "OF-DAILY-TERRACE", factName: "Terrace 2600 (Daily 04)", typeLabel: "Daily build concept", sourceLabel: "Daily build sample",
-      shortMeta: "2,600 sq ft / 2 stories / Day 04",
-      sampleNote: "OPENFRAME Daily, Day 04. 2,600 sq ft, 2 stories, a stepped concrete and stone hillside house. Not built; all numbers are planning targets.",
-      creditHtml: 'OPENFRAME Daily concept, Day 04, 20 December 2026. Not built; planning targets only. No public record.',
-      bpTitle: "OPENFRAME / DAILY 04 / TERRACE 2600", bpRight: "2,600 SQ FT / 2 STORIES",
+      planId: "OF-DAILY-TERRACE", factName: "Terrace (Daily build)", typeLabel: "Daily build concept", sourceLabel: "Daily build sample",
+      shortMeta: "2,600 sq ft / 2 stories / Daily build",
+      sampleNote: "OPENFRAME Daily. 2,600 sq ft, 2 stories, a stepped concrete and stone hillside house. Not built; all numbers are planning targets.",
+      creditHtml: 'OPENFRAME Daily concept, 20 December 2026. Not built; planning targets only. No public record.',
+      bpTitle: "OPENFRAME DAILY / TERRACE", bpRight: "2,600 SQ FT / 2 STORIES",
       dimBottom: "≈66'-0\"", dimLeft: "≈44'-0\"",
-      alt: "Concept blueprint for Terrace 2600, a stepped two-story hillside house with living, dining, kitchen, owner suite, second bedroom, guest suite, bath and plant room, entry, and an open terrace.",
+      alt: "Concept blueprint for Terrace, a stepped two-story hillside house with living, dining, kitchen, owner suite, second bedroom, guest suite, bath and plant room, entry, and an open terrace.",
       plan: {
       shell: { p: [[120, 100], [520, 100], [520, 320], [620, 320], [620, 450], [120, 450]] },
       zones: [{ p: [[120, 100], [520, 100], [520, 320], [620, 320], [620, 450], [120, 450]], kind: "tint" }],
@@ -796,6 +907,27 @@
         { label: 'Interior', src: 'assets/renders/bing-crosby-interior.jpg', alt: 'Concept interior render of the center entry hall in the Bing Crosby house study: black and white marble floor, curved staircase with dark wood rails, white wainscot walls, tall windows, and a round table with flowers.' }
       ]
     },
+    'capone-estate': {
+      views: [
+        { label: 'Exterior', src: 'assets/renders/capone-estate.jpg', alt: 'Concept exterior render at golden hour of the Al Capone Miami Beach estate study: a two-story cream stucco Mediterranean Revival villa with a red clay tile roof, arched entry, dark wood door, black iron gate, palm trees, and a long turquoise pool.' },
+        { label: 'Aerial', src: 'assets/renders/capone-estate-aerial.jpg', alt: 'Concept aerial render of the Al Capone Miami Beach estate study on Palm Island, showing an L-shaped two-story cream stucco villa with a red clay tile roof and one-story wing, a 60-ft pool with a cabana, a small gatehouse, palms, a stone seawall, and Biscayne Bay behind.' },
+        { label: 'Interior', src: 'assets/renders/capone-estate-interior.jpg', alt: 'Concept interior render of the living room in the Al Capone Miami Beach estate study: cream stucco walls, beamed ceiling, terracotta tile floor, arched French doors open to a palm garden and pool, a stucco fireplace, dark wood furniture, and rattan chairs.' }
+      ]
+    },
+    'anastasia-fortress': {
+      views: [
+        { label: 'Exterior', src: 'assets/renders/anastasia-fortress.jpg', alt: 'Concept exterior render at late afternoon of the Albert Anastasia cliffside fortress study: a three-level Italianate mansion of buff stucco and stone with a Spanish tile roof, arched windows, stone retaining walls and terraced gardens on the Palisades above a wide river, with the Manhattan skyline in the distance.' },
+        { label: 'Aerial', src: 'assets/renders/anastasia-fortress-aerial.jpg', alt: 'Concept aerial render of the Albert Anastasia cliffside fortress study on its 1.2-acre clifftop estate, showing a three-level Italianate mansion with a Spanish tile roof, stone retaining walls, a terrace and pool at the cliff edge, a curved drive and garage wing, autumn trees, and the Manhattan skyline across the river.' },
+        { label: 'Interior', src: 'assets/renders/anastasia-fortress-interior.jpg', alt: 'Concept interior render of the great hall in the Albert Anastasia cliffside fortress study: dark wood-panelled walls, heavy timber ceiling, a large stone fireplace, tall arched windows with a river and Manhattan skyline view, leather armchairs, a Persian rug, brass lamps, and a bar cabinet.' }
+      ]
+    },
+    'graceland': {
+      views: [
+        { label: 'Exterior', src: 'assets/renders/graceland.jpg', alt: 'Concept exterior render at golden hour of the Graceland study: a two-story cream limestone Classical Revival mansion with tall white columns, a pedimented portico, one-story side wings, green lawn, circular drive, black iron gates, and mature oak trees.' },
+        { label: 'Aerial', src: 'assets/renders/graceland-aerial.jpg', alt: 'Concept aerial render of the Graceland study in Memphis, showing a two-story cream limestone Classical Revival mansion with a columned portico, one-story wings, a curved driveway and lawn, a rectangular pool with a small pool house, and mature trees on green grounds.' },
+        { label: 'Interior', src: 'assets/renders/graceland-interior.jpg', alt: 'Concept interior render of the living room in the Graceland study: white walls, white columns separating a music room with a grand piano, cream and gold sofas, heavy green drapes on tall windows, an ornate mirror, patterned carpet, and warm lamps.' }
+      ]
+    },
     'breakwater': {
       views: [
         { label: 'Exterior', src: 'assets/renders/breakwater.jpg', alt: 'Concept exterior render at dusk of Breakwater 2100, a private white ocean house raised on hydrofoil legs, with a glass salon prow, solar wing roof, drone pad, and yacht slip.' },
@@ -819,23 +951,23 @@
     },
     'sundial': {
       views: [
-        { label: 'Exterior', src: 'assets/renders/day02-sundial.jpg', alt: 'Concept exterior render at golden hour of Sundial 2300, a single-story buff stone and timber desert house with a circular stone court and reflecting pool under a large pivoting bronze shade sail, with glass walls, gravel planting, and mountains behind.' },
-        { label: 'Aerial', src: 'assets/renders/day02-sundial-aerial.jpg', alt: 'Concept aerial render of Sundial 2300 from the front at golden hour, showing a long single-story buff stone house with solid end wings, a glass center wall, two bronze poles holding a bronze shade sail, and a circular stone reflecting pool in the front court, with desert mountains behind.' },
-        { label: 'Interior', src: 'assets/renders/day02-sundial-interior.jpg', alt: 'Concept interior render of the open living and dining room in Sundial 2300: buff stone walls, warm timber ceiling, floor-to-ceiling glass looking out to the circular reflecting pool, the bronze shade sail and desert mountains, cream sofas, and a timber dining table at golden hour.' }
+        { label: 'Exterior', src: 'assets/renders/day02-sundial.jpg', alt: 'Concept exterior render at golden hour of Sundial, a single-story buff stone and timber desert house with a circular stone court and reflecting pool under a large pivoting bronze shade sail, with glass walls, gravel planting, and mountains behind.' },
+        { label: 'Aerial', src: 'assets/renders/day02-sundial-aerial.jpg', alt: 'Concept aerial render of Sundial from the front at golden hour, showing a long single-story buff stone house with solid end wings, a glass center wall, two bronze poles holding a bronze shade sail, and a circular stone reflecting pool in the front court, with desert mountains behind.' },
+        { label: 'Interior', src: 'assets/renders/day02-sundial-interior.jpg', alt: 'Concept interior render of the open living and dining room in Sundial: buff stone walls, warm timber ceiling, floor-to-ceiling glass looking out to the circular reflecting pool, the bronze shade sail and desert mountains, cream sofas, and a timber dining table at golden hour.' }
       ]
     },
     'tide': {
       views: [
-        { label: 'Exterior', src: 'assets/renders/day03-tide.jpg', alt: 'Concept exterior render at golden hour of Tide 1900, a sculptural two-story coastal observatory with a curved glass drum tower and copper roof on a stone plinth, a curved stone sea wall around a tidal pool, and a cantilevered timber deck on thin steel legs over the water.' },
-        { label: 'Aerial', src: 'assets/renders/day03-tide-aerial.jpg', alt: 'Concept aerial render of Tide 1900 from the sea side at golden hour, showing a round stone tower with a curved glass upper drum and copper roof, a curved stone sea wall ring around a tidal pool, and a cantilevered timber deck on thin steel legs over the water.' },
-        { label: 'Interior', src: 'assets/renders/day03-tide-interior.jpg', alt: 'Concept interior render of the upper living room in Tide 1900: curved floor-to-ceiling glass with slim bronze mullions looking out to sea stacks and the water at golden hour, round timber floor, cream curved sofa, stone fireplace, and copper ceiling.' }
+        { label: 'Exterior', src: 'assets/renders/day03-tide.jpg', alt: 'Concept exterior render at golden hour of Tide, a sculptural two-story coastal observatory with a curved glass drum tower and copper roof on a stone plinth, a curved stone sea wall around a tidal pool, and a cantilevered timber deck on thin steel legs over the water.' },
+        { label: 'Aerial', src: 'assets/renders/day03-tide-aerial.jpg', alt: 'Concept aerial render of Tide from the sea side at golden hour, showing a round stone tower with a curved glass upper drum and copper roof, a curved stone sea wall ring around a tidal pool, and a cantilevered timber deck on thin steel legs over the water.' },
+        { label: 'Interior', src: 'assets/renders/day03-tide-interior.jpg', alt: 'Concept interior render of the upper living room in Tide: curved floor-to-ceiling glass with slim bronze mullions looking out to sea stacks and the water at golden hour, round timber floor, cream curved sofa, stone fireplace, and copper ceiling.' }
       ]
     },
     'terrace': {
       views: [
-        { label: 'Exterior', src: 'assets/renders/day04-terrace.jpg', alt: 'Concept exterior render at late afternoon of Terrace 2600, a stepped two-story hillside house of cantilevered concrete trays and stone retaining walls with glass walls, terraces, native grasses, and a canyon beyond.' },
-        { label: 'Aerial', src: 'assets/renders/day04-terrace-aerial.jpg', alt: 'Concept aerial render of Terrace 2600 from the canyon side at golden hour, showing a stepped two-story concrete house with deep cantilevered trays, glass walls, an open terrace, and stepped stone retaining walls with native grasses on a canyon slope.' },
-        { label: 'Interior', src: 'assets/renders/day04-terrace-interior.jpg', alt: 'Concept interior render of the living and dining room in Terrace 2600: polished concrete floor, board-formed concrete ceiling, glass sliding wall open to a terrace with glass rail, dining table, cream sofas, and a canyon view in late afternoon light.' }
+        { label: 'Exterior', src: 'assets/renders/day04-terrace.jpg', alt: 'Concept exterior render at late afternoon of Terrace, a stepped two-story hillside house of cantilevered concrete trays and stone retaining walls with glass walls, terraces, native grasses, and a canyon beyond.' },
+        { label: 'Aerial', src: 'assets/renders/day04-terrace-aerial.jpg', alt: 'Concept aerial render of Terrace from the canyon side at golden hour, showing a stepped two-story concrete house with deep cantilevered trays, glass walls, an open terrace, and stepped stone retaining walls with native grasses on a canyon slope.' },
+        { label: 'Interior', src: 'assets/renders/day04-terrace-interior.jpg', alt: 'Concept interior render of the living and dining room in Terrace: polished concrete floor, board-formed concrete ceiling, glass sliding wall open to a terrace with glass rail, dining table, cream sofas, and a canyon view in late afternoon light.' }
       ]
     }
   };
@@ -1094,7 +1226,7 @@
     var m;
     while ((m = re.exec(flat))) {
       var v = areaToSqFt(m[1], m[2]);
-      if (!(v >= 600 && v <= 12000)) continue;
+      if (!(v >= 600 && v <= 20000)) continue;
       var before = flat.slice(Math.max(0, m.index - 48), m.index).toLowerCase();
       var score = /(total|gross|floor|finished|heated|living|conditioned)\s*(floor\s*)?area/.test(before) ? 2 : (/area|footage/.test(before) ? 1 : 0);
       if (!best || score > best.score) best = { value: v, score: score };
@@ -1572,7 +1704,7 @@
     };
     if (!raw || typeof raw !== "object") return out;
     var area = Number(raw.a != null ? raw.a : raw.area);
-    if (Number.isFinite(area)) out.area = Math.min(12000, Math.max(600, Math.round(area)));
+    if (Number.isFinite(area)) out.area = Math.min(20000, Math.max(600, Math.round(area)));
     var stories = Number(raw.s != null ? raw.s : raw.stories);
     if (stories === 1 || stories === 2 || stories === 3) out.stories = stories;
     var finish = raw.f != null ? raw.f : raw.finish;
@@ -1746,6 +1878,29 @@
     return lines.join("\n");
   }
 
+  function buildPrintSheet() {
+    var el = document.getElementById("printSheet");
+    if (!el) return;
+    var lines = planBrief().split("\n");
+    var html = [];
+    for (var i = 0; i < lines.length; i++) {
+      var line = lines[i];
+      if (!line) continue;
+      if (i === 0) { html.push("<h1>" + esc(line) + "</h1>"); continue; }
+      var isHead = /^[A-Z0-9][A-Z0-9 +()%./-]+$/.test(line) && line.length > 2;
+      if (isHead) html.push("<h2>" + esc(line) + "</h2>");
+      else if (i <= 2) html.push('<p class="print-meta">' + esc(line) + "</p>");
+      else if (line.indexOf("ESTIMATED TOTAL:") === 0) html.push('<p class="print-total">' + esc(line) + "</p>");
+      else html.push("<p>" + esc(line) + "</p>");
+    }
+    el.innerHTML = html.join("");
+  }
+
+  function printSummary() {
+    buildPrintSheet();
+    window.print();
+  }
+
   function downloadBrief() {
     var c = calc();
     var f = state.file;
@@ -1876,7 +2031,7 @@
   els.areaInput.addEventListener("input", function () {
     var v = Number(els.areaInput.value);
     if (els.areaInput.value === "" || !Number.isFinite(v)) return;
-    if (v < 600 || v > 12000) return;
+    if (v < 600 || v > 20000) return;
     state.area = v;
     state.areaConfirmed = true;
     state.areaRead = false;
@@ -1885,7 +2040,7 @@
   els.areaInput.addEventListener("change", function () {
     var v = Number(els.areaInput.value);
     if (!Number.isFinite(v) || v <= 0) v = DEFAULTS.area;
-    v = Math.min(12000, Math.max(600, Math.round(v / 50) * 50));
+    v = Math.min(20000, Math.max(600, Math.round(v / 50) * 50));
     state.area = v;
     state.areaConfirmed = true;
     state.areaRead = false;
@@ -1929,7 +2084,7 @@
     toast("Estimate reset to the 2,000 sq ft Standard baseline.");
   });
   els.downloadBtn.addEventListener("click", downloadBrief);
-  els.printBtn.addEventListener("click", function () { window.print(); });
+  els.printBtn.addEventListener("click", printSummary);
   els.shareBtn.addEventListener("click", sharePlan);
 
   /* ---------- Header, nav, and reveal ---------- */

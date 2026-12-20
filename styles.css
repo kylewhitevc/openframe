@@ -1189,25 +1189,17 @@ h1, h2, h3, h4, p, figure, dl, dd { margin-top: 0; }
   .btn:hover, .cost-card:hover, .robot-cell:hover { transform: none; }
 }
 
+.print-sheet { display: none; }
+
 @media print {
-  .site-head, .hero, .how, .robots, .execute, .samples, .cost, .faq, .site-foot, .toast, .skip, .controls-card, .estimate-actions, .section-head, .plan-views { display: none !important; }
-  .reveal, .js .reveal { opacity: 1 !important; transform: none !important; }
+  @page { margin: 16mm; }
+  body > *:not(#printSheet) { display: none !important; }
   html { scroll-padding-top: 0; }
-  body { background: #fff !important; color: #000 !important; }
-  .section.reader { padding: 0 !important; border: 0 !important; background: #fff !important; }
-  .wrap { width: 100% !important; }
-  .reader-grid { display: block !important; }
-  .plan-card, .estimate-card, .controls-card {
-    box-shadow: none !important; border: 2px solid #000 !important; background: #fff !important; color: #000 !important;
-    margin: 0 0 16px !important; break-inside: avoid;
-  }
-  .estimate-card { border-top: 6px solid #000 !important; }
-  .estimate-card * { color: #000 !important; }
-  .stack-row, .stack, .facts, .facts > div, .card-bar, .plan-stage { border-color: #000 !important; }
-  .pill { border-color: #000 !important; }
-  .cost-bar, .btn { display: none !important; }
-  .plan-stage { min-height: 250px !important; max-height: 360px !important; }
-  .plan-frame { height: 320px !important; }
-  .plan-img, .plan-stage .render-img { max-height: 320px !important; object-fit: contain; }
-  .controls-card { display: none !important; }
+  body { background: #fff !important; color: #111315 !important; margin: 0 !important; }
+  #printSheet { display: block !important; padding: 0; font-family: "IBM Plex Sans", "Helvetica Neue", Arial, sans-serif; }
+  #printSheet h1 { margin: 0 0 8px; font-size: 22px; letter-spacing: 0.06em; }
+  #printSheet h2 { margin: 18px 0 6px; padding-bottom: 4px; border-bottom: 1.5px solid #111315; font-size: 11.5px; letter-spacing: 0.14em; }
+  #printSheet p { margin: 3px 0; font-size: 11.5px; line-height: 1.5; }
+  #printSheet .print-meta { color: #555; font-size: 10.5px; }
+  #printSheet .print-total { margin-top: 6px; font-size: 13px; font-weight: 700; }
 }
