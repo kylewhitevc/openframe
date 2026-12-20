@@ -46,7 +46,7 @@
     webp: "WEBP image", heic: "HEIC photo", heif: "HEIF photo", svg: "SVG vector", dxf: "DXF CAD", dwg: "DWG CAD"
   };
 
-  var SAMPLE_ORDER = ["home-alone", "godfather", "gamble", "twin-palms", "honeymoon-hideaway", "monroe-house", "nat-king-cole", "dinah-shore", "bing-crosby", "breakwater", "canopy", "dune"];
+  var SAMPLE_ORDER = ["home-alone", "godfather", "gamble", "twin-palms", "honeymoon-hideaway", "monroe-house", "nat-king-cole", "dinah-shore", "bing-crosby", "breakwater", "canopy", "dune", "sundial", "harbor", "terrace"];
   var DEFAULT_SAMPLE = "home-alone";
 
   function svgText(x, y, txt, size, cls, anchor, fill, weight, spacing) {
@@ -502,6 +502,122 @@
         svgText(360, 214, 'SUN COURT', 11.2, 'bp-label', 'middle'),
         svgText(360, 231, 'NIGHT OCULUS', 8.8, 'bp-sub', 'middle', '#5f6560', 400, 0.5)
       ].join('')
+    },
+    "sundial": {
+      id: "sundial", group: "daily", area: 2300, stories: 1, finish: "complete", shape: "complex", site: "remote",
+      planId: "OF-DAILY-SUNDIAL", factName: "Sundial 2300 (Daily 02)", typeLabel: "Daily build concept", sourceLabel: "Daily build sample",
+      shortMeta: "2,300 sq ft / 1 story / Day 02",
+      sampleNote: "OPENFRAME Daily, Day 02. 2,300 sq ft, 1 story, a stone courtyard house under a pivoting shade ring. Not built; all numbers are planning targets.",
+      creditHtml: 'OPENFRAME Daily concept, Day 02, 20 December 2026. Not built; planning targets only. No public record.',
+      bpTitle: "OPENFRAME / DAILY 02 / SUNDIAL 2300", bpRight: "2,300 SQ FT / 1 STORY",
+      dimBottom: "≈62'-0\"", dimLeft: "≈42'-0\"",
+      alt: "Concept blueprint for Sundial 2300, a one-story desert courtyard house with living, dining, kitchen, owner suite, second bedroom, entry, and a circular stone court under a pivoting shade ring.",
+      art: [
+        '<circle cx="550" cy="250" r="84" fill="#ff5722" fill-opacity=".12" stroke="#1547d8" stroke-width="2"/>',
+        '<circle cx="550" cy="250" r="58" fill="none" stroke="#1547d8" stroke-width="1.5" stroke-dasharray="6 5"/>',
+        '<path d="M110 100H460V400H110Z" fill="#1547d8" fill-opacity=".05"/>',
+        '<g fill="none" stroke="#1547d8" stroke-linejoin="miter">',
+        '<rect x="110" y="100" width="350" height="300" stroke-width="4"/>',
+        '<path d="M270 100V400M110 250H270M360 100V400M360 250H460" stroke-width="2.5"/>',
+        '</g>',
+        '<g fill="none" stroke="#8ea6ff" stroke-width="7">',
+        '<path d="M150 100H230M300 100H330M390 100H440M110 140V220M110 300V370M460 300V370"/>',
+        '</g>',
+        '<g fill="#f2f6fb"><rect x="292" y="396" width="36" height="8"/></g>',
+        '<g fill="none" stroke="#ff5722" stroke-width="1.8"><path d="M292 400a36 36 0 0 1 36-36M292 400v-36"/></g>',
+        svgText(360, 78, 'PIVOTING SHADE RING / STONE COURT', 9.2, 'bp-note', 'middle', '#5f6560', 400, 0.6),
+        svgText(128, 142, 'LIVING', 14.2),
+        svgText(128, 159, 'opens to court', 9.2, 'bp-sub', null, '#5f6560', 400, 0.4),
+        svgText(128, 302, 'DINING', 14.2),
+        svgText(128, 319, "18'-0\" × 15'-0\"", 9.6, 'bp-sub', null, '#5f6560', 400, 0.5),
+        svgText(280, 142, 'KITCHEN', 12.8),
+        svgText(280, 159, 'stone bench', 9.2, 'bp-sub', null, '#5f6560', 400, 0.4),
+        svgText(280, 302, 'ENTRY', 12.8),
+        svgText(280, 319, 'front door', 9.2, 'bp-sub', null, '#5f6560', 400, 0.4),
+        svgText(410, 150, 'OWNER SUITE', 10.2, 'bp-label', 'middle'),
+        svgText(410, 168, 'court view', 9.2, 'bp-sub', 'middle', '#5f6560', 400, 0.4),
+        svgText(410, 306, 'BED 02', 11.6, 'bp-label', 'middle'),
+        svgText(410, 324, 'guest', 9.2, 'bp-sub', 'middle', '#5f6560', 400, 0.4),
+        svgText(550, 244, 'STONE COURT', 10.4, 'bp-sub', 'middle', '#1547d8', 500, 0.7),
+        svgText(550, 262, 'shade canopy', 8.8, 'bp-sub', 'middle', '#5f6560', 400, 0.4)
+      ].join('')
+    },
+    "harbor": {
+      id: "harbor", group: "daily", area: 1900, stories: 2, finish: "complete", shape: "angles", site: "tight",
+      planId: "OF-DAILY-HARBOR", factName: "Harbor 1900 (Daily 03)", typeLabel: "Daily build concept", sourceLabel: "Daily build sample",
+      shortMeta: "1,900 sq ft / 2 stories / Day 03",
+      sampleNote: "OPENFRAME Daily, Day 03. 1,900 sq ft, 2 stories, a narrow infill house with a glass stair tower and roof deck. Not built; all numbers are planning targets.",
+      creditHtml: 'OPENFRAME Daily concept, Day 03, 20 December 2026. Not built; planning targets only. No public record.',
+      bpTitle: "OPENFRAME / DAILY 03 / HARBOR 1900", bpRight: "1,900 SQ FT / 2 STORIES",
+      dimBottom: "≈40'-0\"", dimLeft: "≈36'-0\"",
+      alt: "Concept blueprint for Harbor 1900, a narrow two-story infill house with living, dining, kitchen, entry, two bedrooms, a bath, and a glass stair tower.",
+      art: [
+        '<path d="M170 100H470L560 172V430H170Z" fill="#1547d8" fill-opacity=".05"/>',
+        '<g fill="none" stroke="#1547d8" stroke-linejoin="miter">',
+        '<path d="M170 100H470L560 172V430H170Z" stroke-width="4"/>',
+        '<path d="M300 100V430M170 260H300M410 100V430M410 250H560M410 330H560" stroke-width="2.5"/>',
+        '</g>',
+        '<g fill="none" stroke="#8ea6ff" stroke-width="7">',
+        '<path d="M200 100H270M330 100H380M170 150V220M170 310V380M560 230V300M420 430H470"/>',
+        '</g>',
+        '<g fill="#f2f6fb"><rect x="322" y="426" width="36" height="8"/></g>',
+        '<g fill="none" stroke="#ff5722" stroke-width="1.8"><path d="M322 430a36 36 0 0 1 36-36M322 430v-36"/></g>',
+        svgText(360, 80, 'GLASS STAIR TOWER / TIMBER SCREEN', 9.2, 'bp-note', 'middle', '#5f6560', 400, 0.6),
+        svgText(186, 150, 'LIVING', 13.8),
+        svgText(186, 168, 'lane frontage', 9.2, 'bp-sub', null, '#5f6560', 400, 0.4),
+        svgText(186, 312, 'DINING', 13.8),
+        svgText(186, 329, "16'-0\" × 14'-0\"", 9.6, 'bp-sub', null, '#5f6560', 400, 0.5),
+        svgText(330, 150, 'KITCHEN', 11.6),
+        svgText(330, 167, 'island', 9.2, 'bp-sub', null, '#5f6560', 400, 0.4),
+        svgText(330, 302, 'ENTRY', 12.2),
+        svgText(330, 319, 'stair', 9.2, 'bp-sub', null, '#5f6560', 400, 0.4),
+        svgText(448, 156, 'BED 01', 13.2, 'bp-label', 'middle'),
+        svgText(448, 174, 'roof deck', 9.2, 'bp-sub', 'middle', '#5f6560', 400, 0.4),
+        svgText(485, 286, 'BED 02', 12.8, 'bp-label', 'middle'),
+        svgText(485, 304, 'street view', 9.2, 'bp-sub', 'middle', '#5f6560', 400, 0.4),
+        svgText(485, 386, 'BATH', 11.4, 'bp-label', 'middle')
+      ].join('')
+    },
+    "terrace": {
+      id: "terrace", group: "daily", area: 2600, stories: 2, finish: "complete", shape: "complex", site: "remote",
+      planId: "OF-DAILY-TERRACE", factName: "Terrace 2600 (Daily 04)", typeLabel: "Daily build concept", sourceLabel: "Daily build sample",
+      shortMeta: "2,600 sq ft / 2 stories / Day 04",
+      sampleNote: "OPENFRAME Daily, Day 04. 2,600 sq ft, 2 stories, a stepped concrete and stone hillside house. Not built; all numbers are planning targets.",
+      creditHtml: 'OPENFRAME Daily concept, Day 04, 20 December 2026. Not built; planning targets only. No public record.',
+      bpTitle: "OPENFRAME / DAILY 04 / TERRACE 2600", bpRight: "2,600 SQ FT / 2 STORIES",
+      dimBottom: "≈66'-0\"", dimLeft: "≈44'-0\"",
+      alt: "Concept blueprint for Terrace 2600, a stepped two-story hillside house with living, dining, kitchen, owner suite, second bedroom, guest suite, bath and plant room, entry, and an open terrace.",
+      art: [
+        '<path d="M120 100H380V200H520V320H620V450H120Z" fill="#1547d8" fill-opacity=".05"/>',
+        '<g fill="none" stroke="#1547d8" stroke-linejoin="miter">',
+        '<path d="M120 100H380V200H520V320H620V450H120Z" stroke-width="4"/>',
+        '<path d="M260 100V450M380 100V320M380 200H520M520 200V450M120 320H520M380 320V450" stroke-width="2.5"/>',
+        '</g>',
+        '<g fill="none" stroke="#8ea6ff" stroke-width="7">',
+        '<path d="M150 100H230M290 100H350M120 160V220M120 360V410M520 360V410M620 360V410M400 450H480"/>',
+        '</g>',
+        '<g fill="#f2f6fb"><rect x="302" y="446" width="36" height="8"/></g>',
+        '<g fill="none" stroke="#ff5722" stroke-width="1.8"><path d="M302 450a36 36 0 0 1 36-36M302 450v-36"/></g>',
+        svgText(330, 78, 'STEPPED CONCRETE TRAYS / STONE RETAINING WALL', 9.2, 'bp-note', 'middle', '#5f6560', 400, 0.6),
+        svgText(136, 170, 'LIVING', 14.2),
+        svgText(136, 188, 'glass to terrace', 9.2, 'bp-sub', null, '#5f6560', 400, 0.4),
+        svgText(136, 382, 'DINING', 14.2),
+        svgText(136, 400, 'canyon side', 9.2, 'bp-sub', null, '#5f6560', 400, 0.4),
+        svgText(276, 144, 'KITCHEN', 11.6),
+        svgText(276, 161, 'stone bench', 9.2, 'bp-sub', null, '#5f6560', 400, 0.4),
+        svgText(276, 256, 'OWNER SUITE', 10.4),
+        svgText(276, 274, 'terrace door', 9.2, 'bp-sub', null, '#5f6560', 400, 0.4),
+        svgText(300, 388, 'ENTRY', 11.6),
+        svgText(300, 405, 'front door', 9.2, 'bp-sub', null, '#5f6560', 400, 0.4),
+        svgText(392, 146, 'BED 02', 12.4),
+        svgText(392, 164, 'guest', 9.2, 'bp-sub', null, '#5f6560', 400, 0.4),
+        svgText(392, 256, 'GUEST SUITE', 11.6),
+        svgText(392, 274, 'canyon view', 9.2, 'bp-sub', null, '#5f6560', 400, 0.4),
+        svgText(398, 388, 'BATH / PLANT', 10.8),
+        svgText(398, 405, 'service', 9.2, 'bp-sub', null, '#5f6560', 400, 0.4),
+        svgText(538, 380, 'TERRACE', 10.6, 'bp-label', 'middle'),
+        svgText(538, 398, 'open air', 9.2, 'bp-sub', 'middle', '#5f6560', 400, 0.4)
+      ].join('')
     }
   };
 
@@ -555,6 +671,18 @@
     'dune': {
       src: 'assets/renders/dune.jpg',
       alt: 'Concept exterior render at sunset of Dune 2085, a private stone desert observatory with a tilted solar-skin roof, glass oculus, and an infinity pool over the canyon.'
+    },
+    'sundial': {
+      src: 'assets/renders/day02-sundial.jpg',
+      alt: 'Concept exterior render at golden hour of Sundial 2300, a single-story buff stone and timber desert house with a circular stone court and reflecting pool under a large pivoting bronze shade sail, with glass walls, gravel planting, and mountains behind.'
+    },
+    'harbor': {
+      src: 'assets/renders/day03-harbor.jpg',
+      alt: 'Concept exterior render at dusk of Harbor 1900, a narrow two-story infill house with a timber screen, dark steel frame, a glass stair tower, a planted roof deck, and warm interior light between brick neighbors.'
+    },
+    'terrace': {
+      src: 'assets/renders/day04-terrace.jpg',
+      alt: 'Concept exterior render at late afternoon of Terrace 2600, a stepped two-story hillside house of cantilevered concrete trays and stone retaining walls with glass walls, terraces, native grasses, and a canyon beyond.'
     }
   };
 
