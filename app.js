@@ -86,6 +86,9 @@
   var ZONE_STYLES = {
     tint: ' fill="#1547d8" fill-opacity=".05"',
     prow: ' fill="#1547d8" fill-opacity=".08"',
+    deck: ' fill="#d8a56c" fill-opacity=".32" stroke="#a7622a" stroke-width="1.4"',
+    stone: ' fill="#b9b2a4" fill-opacity=".38" stroke="#1547d8" stroke-width="1.4"',
+    garden: ' fill="#6fa85a" fill-opacity=".24" stroke="#3f7d3a" stroke-width="1.4"',
     pool: ' fill="#8ea6ff" fill-opacity=".32" stroke="#1547d8" stroke-width="2"',
     sky: ' fill="#d7ff55" fill-opacity=".42" stroke="#1547d8" stroke-width="3"',
     tennis: ' fill="#1547d8" fill-opacity=".04" stroke="#1547d8" stroke-width="2"',
@@ -214,26 +217,31 @@
       dimBottom: "≈62'-0\"", dimLeft: "≈49'-0\"",
       alt: "Concept blueprint for a three-story Georgian house inspired by the Home Alone house, with living, dining, kitchen, library, foyer, stair hall, and side porch wings.",
       plan: {
-      shell: [{ r: [150, 100, 420, 330] }, { r: [80, 250, 70, 130], w: 2.5 }, { r: [570, 250, 70, 130], w: 2.5 }],
-      zones: [{ r: [150, 100, 420, 330], kind: "tint" }],
-      rooms: [
-        room(150, 100, 140, 165, "LIVING", "18'-0\" × 18'-0\""),
-        room(430, 100, 140, 165, "LIBRARY", "18'-0\" × 18'-0\""),
-        room(150, 265, 140, 165, "DINING", "18'-0\" × 18'-0\""),
-        room(430, 265, 140, 165, "KITCHEN", "18'-0\" × 18'-0\""),
-        { r: [290, 100, 140, 330], wall: false, name: "FOYER", sub: "central stair hall", at: [360, 190] },
-        { r: [80, 250, 70, 130], wall: false, name: "PORCH", sub: "side", at: [115, 318] },
-        { r: [570, 250, 70, 130], wall: false, name: "PORCH", sub: "side", at: [605, 318] }
+      shell: [{ r: [150, 95, 420, 325] }, { r: [80, 280, 70, 120], w: 2.5 }, { r: [570, 280, 70, 120], w: 2.5 }],
+      zones: [
+        { r: [150, 95, 420, 325], kind: "tint" },
+        { r: [80, 280, 70, 120], kind: "deck" },
+        { r: [570, 280, 70, 120], kind: "deck" }
       ],
-      windows: [[180, 100, 240, 100], [470, 100, 530, 100], [150, 150, 150, 220], [570, 150, 570, 220], [180, 430, 240, 430], [470, 430, 530, 430]],
-      doors: [door(342, 430, "ne", 36)],
+      rooms: [
+        room(150, 95, 168, 160, "LIVING", "two rear bays"),
+        room(150, 255, 168, 165, "DINING", "two front bays"),
+        room(402, 95, 168, 160, "LIBRARY", "two rear bays"),
+        room(402, 255, 168, 165, "KITCHEN", "two front bays"),
+        { r: [318, 95, 84, 325], wall: false, name: "FOYER", sub: "central stair hall", at: [360, 185] },
+        { r: [80, 280, 70, 120], wall: false, name: "PORCH", sub: "side wing", at: [115, 332] },
+        { r: [570, 280, 70, 120], wall: false, name: "PORCH", sub: "side wing", at: [605, 332] }
+      ],
+      windows: [[174, 420, 218, 420], [252, 420, 294, 420], [426, 420, 468, 420], [504, 420, 548, 420], [174, 95, 218, 95], [252, 95, 294, 95], [426, 95, 468, 95], [504, 95, 548, 95], [150, 130, 150, 190], [150, 200, 150, 235], [570, 130, 570, 190], [570, 200, 570, 235]],
+      doors: [door(342, 420, "ne", 30)],
       extras: [
-        '<g fill="#f2f6fb" stroke="#1547d8" stroke-width="2"><rect x="168" y="82" width="28" height="18"/><rect x="524" y="82" width="28" height="18"/></g>',
-        '<path d="M326 438h68M318 445h84" fill="none" stroke="#1547d8" stroke-width="1.4"/>'
+        '<g fill="#f2f6fb" stroke="#1547d8" stroke-width="2"><rect x="152" y="80" width="26" height="15"/><rect x="542" y="80" width="26" height="15"/></g>',
+        '<g fill="#f2f6fb" stroke="#1547d8" stroke-width="1.6"><rect x="220" y="76" width="28" height="16"/><rect x="346" y="76" width="28" height="16"/><rect x="472" y="76" width="28" height="16"/></g>',
+        '<rect x="330" y="420" width="60" height="16" fill="#f2f6fb" stroke="#1547d8" stroke-width="1.6"/>',
+        '<path d="M322 442h76M314 449h92M346 456v26M374 456v26" fill="none" stroke="#1547d8" stroke-width="1.4"/>'
       ],
       notes: [
-        note(360, 76, "BRICK GEORGIAN / 5 BAYS / TWO CHIMNEYS"),
-        note(360, 330, "STAIR HALL", { cls: "bp-label", size: 10.6 })
+        note(360, 68, "BRICK GEORGIAN / 5 BAYS / 3 DORMERS / 2 CHIMNEYS", { size: 8.6 })
       ]
     }
     },
@@ -248,26 +256,31 @@
       dimBottom: "≈55'-0\"", dimLeft: "≈38'-0\"",
       alt: "Concept blueprint for a three-story Tudor manor inspired by the Godfather house, with living, dining, library, kitchen, grand hall, front porch, and a garage wing.",
       plan: {
-      shell: [{ r: [120, 90, 390, 310] }, { r: [510, 300, 80, 100], w: 3 }, { p: [[285, 400], [285, 440], [345, 440], [345, 400]], w: 3 }],
-      zones: [{ r: [120, 90, 390, 310], kind: "tint" }],
-      rooms: [
-        room(120, 90, 140, 155, "LIVING", "24'-0\" × 18'-0\""),
-        room(370, 90, 140, 155, "LIBRARY", "19'-0\" × 18'-0\""),
-        room(120, 245, 140, 155, "DINING", "15'-0\" × 17'-0\""),
-        room(370, 245, 140, 155, "KITCHEN", "15'-0\" × 17'-0\""),
-        { r: [260, 90, 110, 310], wall: false, name: "GRAND HALL", sub: "stone entry", at: [315, 170] },
-        { r: [510, 300, 80, 100], wall: false, name: "GARAGE", at: [550, 352] }
+      shell: { p: [[140, 100], [480, 100], [480, 250], [620, 250], [620, 365], [480, 365], [480, 410], [385, 410], [385, 380], [360, 380], [360, 438], [280, 438], [280, 380], [260, 380], [260, 410], [140, 410]] },
+      zones: [
+        { p: [[140, 100], [480, 100], [480, 250], [620, 250], [620, 365], [480, 365], [480, 410], [385, 410], [385, 380], [360, 380], [360, 438], [280, 438], [280, 380], [260, 380], [260, 410], [140, 410]], kind: "tint" },
+        { r: [500, 372, 120, 62], kind: "deck" }
       ],
-      windows: [[155, 90, 225, 90], [415, 90, 485, 90], [120, 140, 120, 210], [510, 140, 510, 210], [120, 300, 120, 360], [165, 400, 240, 400], [390, 400, 465, 400]],
-      doors: [door(298, 440, "ne", 32)],
+      rooms: [
+        room(140, 110, 135, 145, "LIVING", "inglenook"),
+        room(140, 255, 135, 155, "DINING", "front gable"),
+        room(385, 110, 95, 145, "LIBRARY", "gabled wing"),
+        room(385, 255, 95, 155, "KITCHEN", "front gable"),
+        { r: [280, 110, 80, 328], wall: false, name: "GRAND HALL", sub: "stone entry", at: [320, 190] },
+        { r: [480, 250, 140, 115], wall: false, name: "GARAGE", sub: "low wing", at: [545, 305] }
+      ],
+      windows: [[175, 100, 225, 100], [415, 100, 460, 100], [140, 150, 140, 200], [140, 300, 140, 360], [480, 140, 480, 200], [165, 410, 230, 410], [405, 410, 460, 410], [620, 290, 620, 340]],
+      doors: [door(306, 438, "ne", 28)],
       extras: [
-        '<g fill="#f2f6fb" stroke="#1547d8" stroke-width="2"><rect x="486" y="74" width="26" height="18"/><rect x="150" y="74" width="26" height="18"/></g>',
-        '<path d="M280 446h70M272 452h86" fill="none" stroke="#1547d8" stroke-width="1.4"/>'
+        '<g fill="#f2f6fb" stroke="#1547d8" stroke-width="2"><rect x="196" y="84" width="28" height="16"/><rect x="424" y="84" width="28" height="16"/></g>',
+        '<path d="M292 444h56M286 451h68M286 458h68" fill="none" stroke="#1547d8" stroke-width="1.4"/>',
+        '<path d="M500 388H620M500 404H620M510 374V436M610 374V436" fill="none" stroke="#1547d8" stroke-width="1.1" stroke-dasharray="5 5" stroke-opacity=".6"/>',
+        '<g fill="#f2f6fb" stroke="#1547d8" stroke-width="1.8"><rect x="296" y="418" width="8" height="20"/><rect x="356" y="418" width="8" height="20"/></g>'
       ],
       notes: [
-        note(315, 322, "FOYER", { cls: "bp-label", size: 10.6 }),
-        note(315, 466, "PORCH", { size: 8.6 }),
-        note(360, 490, "TIMBER-FRAME GABLES / STONE BASE")
+        note(360, 68, "THREE FRONT GABLES / STONE BASE / BRICK CHIMNEYS", { size: 8.6 }),
+        note(555, 455, "GARAGE COURT", { size: 8.2, color: "#1547d8", weight: 500 }),
+        note(320, 330, "STONE ENTRY PORCH", { size: 7.6, color: "#b43a10", weight: 500 })
       ]
     }
     },
@@ -282,25 +295,33 @@
       dimBottom: "≈75'-0\"", dimLeft: "≈54'-0\"",
       alt: "Concept blueprint for a two-story Arts and Crafts house inspired by the Gamble House, with living, dining, library, kitchen, hall, and a timber pergola porch.",
       plan: {
-      shell: [{ r: [110, 110, 350, 300] }, { r: [460, 230, 130, 180], w: 3 }],
-      zones: [{ r: [110, 110, 350, 300], kind: "tint" }, { r: [460, 230, 130, 180], kind: "tint" }],
-      rooms: [
-        room(110, 110, 160, 150, "LIVING", "22'-0\" × 19'-0\""),
-        room(110, 260, 160, 150, "DINING", "22'-0\" × 19'-0\""),
-        room(320, 110, 140, 120, "LIBRARY"),
-        room(320, 230, 140, 180, "KITCHEN"),
-        { r: [270, 110, 50, 300], wall: false, name: "HALL", sub: "STAIR", at: [295, 240] },
-        { r: [460, 230, 130, 180], wall: false, name: "PORCH", sub: "pergola + steps", at: [525, 318] }
+      shell: { p: [[150, 110], [480, 110], [480, 250], [500, 250], [500, 410], [390, 410], [390, 380], [280, 380], [280, 410], [130, 410], [130, 230], [150, 230]] },
+      zones: [
+        { p: [[150, 110], [480, 110], [480, 250], [500, 250], [500, 410], [390, 410], [390, 380], [280, 380], [280, 410], [130, 410], [130, 230], [150, 230]], kind: "tint" },
+        { r: [500, 260, 130, 150], kind: "deck" },
+        { r: [100, 420, 520, 26], kind: "garden" }
       ],
-      windows: [[140, 110, 220, 110], [350, 110, 430, 110], [110, 160, 110, 220], [110, 310, 110, 370], [460, 270, 460, 330], [460, 355, 460, 395], [350, 410, 420, 410]],
-      doors: [door(500, 410, "ne", 34)],
+      rooms: [
+        room(150, 120, 150, 125, "LIVING", "inglenook"),
+        room(130, 245, 150, 155, "DINING", "window seat"),
+        room(390, 120, 90, 125, "LIBRARY", "built-ins"),
+        room(390, 245, 110, 155, "KITCHEN", "service porch"),
+        { r: [280, 120, 110, 250], wall: false, name: "HALL", sub: "stair + entry", at: [335, 220] },
+        { r: [500, 260, 130, 150], wall: false, name: "PERGOLA", sub: "timber porch", at: [565, 330] }
+      ],
+      windows: [[180, 110, 240, 110], [315, 110, 360, 110], [415, 110, 460, 110], [150, 150, 150, 210], [130, 280, 130, 340], [165, 410, 230, 410], [420, 410, 470, 410], [500, 285, 500, 335]],
+      doors: [door(318, 380, "ne", 26)],
       extras: [
-        '<g fill="none" stroke="#1547d8" stroke-width="1.2" stroke-opacity=".55"><path d="M480 230V410M508 230V410M536 230V410M564 230V410"/></g>',
-        '<g fill="#f2f6fb" stroke="#1547d8" stroke-width="2"><rect x="134" y="94" width="26" height="18"/></g>',
-        '<path d="M486 416h60M478 423h76" fill="none" stroke="#1547d8" stroke-width="1.4"/>'
+        '<g fill="none" stroke="#1547d8" stroke-width="1.2" stroke-opacity=".6"><path d="M520 260V410M550 260V410M580 260V410M610 260V410"/><path d="M508 268H628M508 400H628"/></g>',
+        '<g fill="#f2f6fb" stroke="#1547d8" stroke-width="2"><rect x="154" y="94" width="26" height="16"/></g>',
+        '<rect x="106" y="288" width="24" height="62" fill="#c9c2b4" stroke="#1547d8" stroke-width="1.6"/>',
+        '<path d="M292 384H372V402H292Z" fill="#f2f6fb" stroke="#1547d8" stroke-width="1.6"/>',
+        '<path d="M500 416h130M494 425h142M488 434h154M488 442h154" fill="none" stroke="#1547d8" stroke-width="1.4"/>',
+        '<g fill="#1547d8"><rect x="514" y="262" width="7" height="7"/><rect x="623" y="262" width="7" height="7"/><rect x="514" y="403" width="7" height="7"/><rect x="623" y="403" width="7" height="7"/></g>'
       ],
       notes: [
-        note(360, 490, "SHINGLE GABLE / TIMBER PERGOLA / STONE CHIMNEY")
+        note(340, 68, "SHINGLE GABLE / TIMBER PERGOLA / STONE CHIMNEY", { size: 8.6 }),
+        note(335, 397, "STONE PORCH", { size: 7.2, color: "#b43a10", weight: 500 })
       ]
     }
     },
@@ -315,29 +336,31 @@
       dimBottom: "≈68'-0\"", dimLeft: "≈44'-0\"",
       alt: "Concept blueprint for a one-story desert-modern house inspired by Twin Palms, with solid end wings, a glass living and dining center, two bedrooms, kitchen, study, two palms, and a piano-shaped pool.",
       plan: {
-      shell: { r: [90, 120, 520, 170] },
+      shell: { p: [[90, 120], [610, 120], [610, 300], [480, 300], [480, 275], [215, 275], [215, 300], [90, 300]] },
       zones: [
-        { r: [90, 120, 520, 170], kind: "tint" },
-        { r: [190, 360, 310, 100], rx: 45, kind: "pool" }
+        { p: [[90, 120], [610, 120], [610, 300], [480, 300], [480, 275], [215, 275], [215, 300], [90, 300]], kind: "tint" },
+        { r: [215, 278, 265, 62], kind: "deck" },
+        { r: [190, 365, 310, 92], rx: 44, kind: "pool" },
+        { r: [205, 108, 290, 190], kind: "dashed" }
       ],
       rooms: [
-        room(90, 120, 120, 85, "BED 01"),
-        room(90, 205, 120, 85, "BED 02"),
-        { r: [210, 120, 210, 170], wall: false, name: "LIVING", sub: "glass wall opens to pool", at: [280, 192] },
-        { r: [420, 120, 70, 170], wall: false, name: "DINING", at: [455, 200] },
-        room(490, 120, 120, 85, "KITCHEN"),
-        room(490, 205, 120, 85, "STUDY")
+        room(90, 120, 125, 90, "BED 01"),
+        room(90, 210, 125, 90, "BED 02"),
+        { r: [215, 122, 175, 150], wall: false, name: "LIVING", sub: "glass wall opens to pool", at: [302, 190] },
+        { r: [390, 122, 90, 150], wall: false, name: "DINING", at: [435, 194] },
+        room(480, 120, 130, 90, "KITCHEN"),
+        room(480, 210, 130, 90, "STUDY")
       ],
-      windows: [[225, 290, 405, 290], [415, 290, 480, 290], [110, 120, 160, 120], [520, 120, 570, 120], [90, 150, 90, 200], [610, 150, 610, 200]],
-      doors: [door(330, 290, "se", 34)],
+      windows: [[240, 275, 295, 275], [308, 275, 370, 275], [398, 275, 468, 275], [112, 300, 168, 300], [520, 300, 570, 300], [90, 140, 90, 190], [90, 230, 90, 280], [610, 140, 610, 190], [610, 230, 610, 280], [130, 120, 175, 120], [275, 120, 375, 120], [520, 120, 565, 120]],
+      doors: [door(280, 275, "se", 30)],
       extras: [
-        '<g fill="none" stroke="#5f6560" stroke-width="1.4"><circle cx="250" cy="343" r="11"/><path d="M250 332v22"/><circle cx="440" cy="343" r="11"/><path d="M440 332v22"/></g>'
+        '<g fill="none" stroke="#3f7d3a" stroke-width="1.5"><circle cx="252" cy="330" r="10"/><path d="M252 320v20M242 330h20"/><circle cx="446" cy="330" r="10"/><path d="M446 320v20M436 330h20"/></g>'
       ],
       notes: [
-        note(350, 82, "LOW FLAT ROOF / GLASS LIVING WING / TWO PALMS"),
-        note(345, 415, "PIANO-SHAPED POOL", { color: "#1547d8", weight: 500, spacing: 0.7 }),
-        note(250, 322, "PALM", { size: 8 }),
-        note(440, 322, "PALM", { size: 8 })
+        note(350, 100, "FLAT ROOF / DEEP OVERHANG / GLASS LIVING WING / TWO PALMS", { size: 8.2 }),
+        note(345, 420, "PIANO-SHAPED POOL", { color: "#1547d8", weight: 500, spacing: 0.7 }),
+        note(252, 352, "PALM", { size: 7.6 }),
+        note(446, 352, "PALM", { size: 7.6 })
       ]
     }
     },
@@ -352,25 +375,34 @@
       dimBottom: "≈66'-0\"", dimLeft: "≈50'-0\"",
       alt: "Concept blueprint for a three-level circular house inspired by the Honeymoon Hideaway, with round rooms around a central living room and fireplace, plus a pool on the right.",
       plan: {
-      shell: [{ c: [310, 250, 86] }, { c: [310, 145, 54] }, { c: [172, 308, 62] }, { c: [448, 308, 62] }, { c: [310, 390, 44] }],
+      shell: [{ c: [310, 232, 82] }, { c: [310, 132, 50] }, { c: [176, 294, 58] }, { c: [444, 294, 58] }, { c: [310, 370, 40] }],
       zones: [
-        { c: [310, 250, 86], kind: "tint" }, { c: [310, 145, 54], kind: "tint" }, { c: [172, 308, 62], kind: "tint" },
-        { c: [448, 308, 62], kind: "tint" }, { c: [310, 390, 44], kind: "tint" },
-        { p: [[542, 292], [606, 274], [614, 334], [566, 366], [538, 340]], kind: "pool" }
+        { c: [310, 302, 142], kind: "deck" },
+        { c: [310, 232, 82], kind: "tint" }, { c: [310, 132, 50], kind: "tint" },
+        { c: [176, 294, 58], kind: "tint" }, { c: [444, 294, 58], kind: "tint" }, { c: [310, 370, 40], kind: "tint" },
+        { p: [[470, 422], [520, 404], [575, 414], [606, 446], [590, 480], [536, 492], [486, 480], [456, 450]], kind: "pool" }
       ],
       rooms: [
-        { c: [310, 250, 86], wall: false, name: "LIVING", at: [310, 238] },
-        { c: [310, 145, 54], wall: false, name: "KITCHEN", sub: "round island", at: [310, 135] },
-        { c: [172, 308, 62], wall: false, name: "OWNER SUITE", sub: "view deck", at: [172, 302] },
-        { c: [448, 308, 62], wall: false, name: "GUEST SUITE", sub: "bath", at: [448, 302] },
-        { c: [310, 390, 44], wall: false, name: "ENTRY", at: [310, 390] }
+        { c: [310, 232, 82], wall: false, name: "LIVING", at: [310, 220] },
+        { c: [310, 132, 50], wall: false, name: "KITCHEN", sub: "round island", at: [310, 126] },
+        { c: [176, 294, 58], wall: false, name: "OWNER SUITE", nameSize: 8.6, at: [176, 288] },
+        { c: [444, 294, 58], wall: false, name: "GUEST SUITE", nameSize: 8.6, at: [444, 288] },
+        { c: [310, 370, 40], wall: false, name: "ENTRY", at: [310, 370] }
       ],
-      extras: ['<g fill="none" stroke="#ff5722" stroke-width="1.8"><circle cx="310" cy="250" r="12"/><path d="M298 250h24M310 238v24"/></g>'],
+      windows: [],
+      doors: [door(296, 410, "se", 28)],
+      extras: [
+        '<g fill="none" stroke="#ff5722" stroke-width="1.8"><circle cx="310" cy="232" r="12"/><path d="M298 232h24M310 220v24"/></g>',
+        '<g fill="none" stroke="#1547d8" stroke-width="1.2" stroke-opacity=".4" stroke-dasharray="4 5"><path d="M310 232V150M310 232H228M310 232H392M310 232L252 174M310 232L368 174"/></g>',
+        '<g fill="none" stroke="#8ea6ff" stroke-width="6"><path d="M122 310A58 58 0 0 0 150 340M470 340A58 58 0 0 0 498 310M278 392A40 40 0 0 0 342 392M276 88A50 50 0 0 1 344 88"/></g>',
+        '<path d="M288 416h44M282 424h56M276 432h68" fill="none" stroke="#1547d8" stroke-width="1.4"/>'
+      ],
       notes: [
-        note(310, 279, "FIREPLACE", { size: 8.8, spacing: 0.5 }),
-        note(576, 326, "POOL", { color: "#1547d8", weight: 500, spacing: 0.8 }),
-        note(168, 92, "4 ROUND ROOMS"),
-        note(168, 106, "WINGED ROOF")
+        note(310, 72, "FOUR ROUND PODS / WINGED ROOF / ROUND TERRACE", { size: 8.6 }),
+        note(310, 262, "FIREPLACE", { size: 8.4, spacing: 0.5 }),
+        note(536, 451, "POOL", { color: "#1547d8", weight: 500, spacing: 0.8, size: 10 }),
+        note(176, 332, "OWNER POD", { size: 7.4 }),
+        note(444, 332, "GUEST POD", { size: 7.4 })
       ]
     }
     },
@@ -385,30 +417,38 @@
       dimBottom: "≈52'-0\"", dimLeft: "≈34'-0\"",
       alt: "Concept blueprint for a one-story Spanish Colonial Revival house inspired by Marilyn Monroe's Brentwood home, with living, dining, kitchen, three bedrooms, a bath, a courtyard, an arched entry, and a pool.",
       plan: {
-      shell: { p: [[110, 100], [580, 100], [580, 290], [450, 290], [450, 400], [110, 400]] },
+      shell: [{ r: [100, 120, 300, 240] }, { r: [500, 170, 110, 160], w: 3 }, { r: [400, 194, 100, 10], w: 2 }],
       zones: [
-        { p: [[110, 100], [580, 100], [580, 290], [450, 290], [450, 400], [110, 400]], kind: "tint" },
-        { p: [[370, 426], [450, 418], [540, 424], [578, 448], [560, 474], [470, 480], [386, 470], [352, 450]], kind: "pool" }
+        { r: [100, 120, 300, 240], kind: "tint" },
+        { r: [500, 170, 110, 160], kind: "tint" },
+        { r: [400, 204, 100, 156], kind: "deck" },
+        { r: [335, 368, 255, 42], kind: "deck" },
+        { p: [[355, 426], [408, 406], [470, 408], [520, 426], [574, 430], [588, 458], [558, 480], [496, 478], [438, 472], [386, 460], [350, 444]], kind: "pool" }
       ],
       rooms: [
-        { r: [110, 100, 180, 150], wall: false, name: "LIVING", sub: "fireplace", at: [124, 138], anchor: "start" },
-        { r: [110, 250, 180, 150], wall: false, name: "DINING", sub: "18'-0\" × 15'-0\"", at: [124, 292], anchor: "start" },
-        room(290, 100, 160, 150, "KITCHEN"),
-        room(290, 250, 160, 75, "BED 01"),
-        room(290, 325, 160, 75, "BED 02"),
-        room(450, 290, 130, 55, "BED 03"),
-        room(450, 345, 130, 55, "BATH"),
-        { r: [450, 100, 130, 190], wall: false, name: "COURTYARD", sub: "open to sky", at: [518, 190] }
+        { r: [100, 120, 130, 120], wall: false, name: "LIVING", sub: "fireplace", at: [113, 152], anchor: "start" },
+        { r: [100, 240, 130, 120], wall: false, name: "DINING", sub: "courtyard side", at: [113, 272], anchor: "start" },
+        room(230, 120, 100, 80, "KITCHEN"),
+        room(230, 200, 100, 80, "BED 01"),
+        room(230, 280, 100, 80, "BED 02"),
+        room(330, 120, 70, 160, "ENTRY", "arched entry"),
+        room(330, 280, 70, 80, "BATH"),
+        { r: [500, 170, 110, 160], wall: false, name: "CASITA", sub: "guest house", at: [555, 248] },
+        { r: [400, 204, 100, 156], wall: false, name: "COURTYARD", sub: "open to sky", at: [450, 274] }
       ],
-      windows: [[150, 100, 250, 100], [320, 100, 400, 100], [500, 100, 560, 100], [110, 140, 110, 220], [110, 300, 110, 370], [580, 310, 580, 370], [320, 400, 400, 400]],
-      doors: [door(292, 400, "ne", 36)],
+      windows: [[135, 360, 190, 360], [250, 360, 300, 360], [520, 330, 555, 330], [568, 330, 595, 330], [610, 215, 610, 280], [530, 170, 580, 170], [100, 150, 100, 200], [100, 270, 100, 330], [140, 120, 190, 120], [250, 120, 290, 120], [500, 230, 500, 290]],
+      doors: [door(336, 360, "ne", 28)],
       extras: [
-        '<path d="M290 170h32M290 170v32M450 180a36 36 0 0 1 36 36M450 216v-36" fill="none" stroke="#ff5722" stroke-width="1.8"/>',
-        '<rect x="272" y="400" width="84" height="18" fill="none" stroke="#1547d8" stroke-width="2"/>'
+        '<g fill="#f2f6fb" stroke="#1547d8" stroke-width="2"><rect x="298" y="106" width="26" height="14"/></g>',
+        '<g fill="none" stroke="#1547d8" stroke-width="1.3" stroke-opacity=".5"><path d="M512 182h86M512 210h86M512 240h86M512 270h86M512 300h86"/></g>',
+        '<rect x="330" y="360" width="62" height="18" fill="#f2f6fb" stroke="#1547d8" stroke-width="1.6"/>',
+        '<path d="M342 378a20 20 0 0 1 40 0" fill="none" stroke="#ff5722" stroke-width="2"/>',
+        '<path d="M352 388h20M344 394h36M338 400h48" fill="none" stroke="#1547d8" stroke-width="1.4"/>'
       ],
       notes: [
-        note(465, 452, "POOL", { color: "#1547d8", weight: 500, spacing: 0.8 }),
-        note(346, 78, "TERRACOTTA ROOF / ARCHED ENTRY")
+        note(350, 68, "TERRACOTTA ROOF / ARCHED ENTRY / BRICK CHIMNEY", { size: 8.8 }),
+        note(470, 453, "POOL", { color: "#1547d8", weight: 500, spacing: 0.8, size: 10 }),
+        note(450, 382, "PATIO", { size: 7.6, color: "#a7622a", weight: 500 })
       ]
     }
     },
@@ -423,24 +463,27 @@
       dimBottom: "≈64'-0\"", dimLeft: "≈46'-0\"",
       alt: "Concept blueprint for a two-story brick Tudor house inspired by Nat King Cole's Hancock Park home, with living, dining, library, kitchen, great hall, stair hall, three front gables, and a stone arch entry.",
       plan: {
-      shell: [{ r: [120, 90, 460, 310] }, { r: [278, 400, 124, 40], w: 3.5 }, { r: [140, 400, 90, 20], w: 3 }, { r: [490, 400, 90, 20], w: 3 }],
-      zones: [{ r: [120, 90, 460, 310], kind: "tint" }],
-      rooms: [
-        room(120, 90, 140, 150, "LIVING", "fireplace"),
-        room(120, 240, 140, 160, "DINING", "22'-0\" × 18'-0\""),
-        room(440, 90, 140, 150, "LIBRARY", "panelled study"),
-        room(440, 240, 140, 160, "KITCHEN", "service stair"),
-        { r: [270, 90, 160, 160], wall: false, name: "GREAT HALL", sub: "double height", at: [350, 150] },
-        { r: [270, 250, 160, 70], wall: false, name: "STAIR HALL", at: [350, 292] }
+      shell: { p: [[130, 100], [590, 100], [590, 405], [440, 405], [440, 360], [420, 360], [420, 432], [300, 432], [300, 360], [280, 360], [280, 400], [130, 400]] },
+      zones: [
+        { p: [[130, 100], [590, 100], [590, 405], [440, 405], [440, 360], [420, 360], [420, 432], [300, 432], [300, 360], [280, 360], [280, 400], [130, 400]], kind: "tint" }
       ],
-      windows: [[150, 420, 220, 420], [500, 420, 570, 420], [155, 90, 215, 90], [495, 90, 555, 90], [120, 130, 120, 200], [120, 300, 120, 370], [580, 130, 580, 200], [580, 300, 580, 370]],
-      doors: [door(318, 440, "ne", 34)],
+      rooms: [
+        room(130, 100, 150, 152, "LIVING", "fireplace"),
+        room(130, 252, 150, 148, "DINING", "front gable"),
+        room(440, 100, 150, 152, "LIBRARY", "panelled study"),
+        room(440, 252, 150, 153, "KITCHEN", "front gable"),
+        { r: [300, 100, 120, 160], wall: false, name: "GREAT HALL", sub: "double height", at: [360, 170] },
+        room(300, 252, 120, 180, "STAIR HALL", "stone arch entry")
+      ],
+      windows: [[165, 100, 220, 100], [330, 100, 390, 100], [495, 100, 550, 100], [130, 140, 130, 210], [130, 290, 130, 350], [590, 140, 590, 210], [590, 290, 590, 350], [165, 400, 230, 400], [470, 405, 530, 405], [555, 405, 575, 405]],
+      doors: [door(340, 432, "ne", 28)],
       extras: [
-        '<g fill="#f2f6fb" stroke="#1547d8" stroke-width="2"><rect x="146" y="74" width="26" height="18"/><rect x="528" y="74" width="26" height="18"/></g>'
+        '<g fill="#f2f6fb" stroke="#1547d8" stroke-width="2"><rect x="142" y="84" width="28" height="16"/><rect x="550" y="84" width="28" height="16"/></g>',
+        '<g fill="#c9c2b4" stroke="#1547d8" stroke-width="1.5"><rect x="292" y="408" width="10" height="24"/><rect x="418" y="408" width="10" height="24"/></g>',
+        '<path d="M310 444h100M304 450h112M310 458h100" fill="none" stroke="#1547d8" stroke-width="1.4"/>'
       ],
       notes: [
-        note(350, 462, "PORCH", { size: 8.6 }),
-        note(350, 488, "THREE STEEP GABLES / STONE ARCH ENTRY")
+        note(360, 68, "THREE STEEP FRONT GABLES / STONE ARCH ENTRY / BRICK CHIMNEYS", { size: 8.4 })
       ]
     }
     },
@@ -455,30 +498,32 @@
       dimBottom: "≈88'-0\"", dimLeft: "≈54'-0\"",
       alt: "Concept blueprint for a one-story desert-modern estate inspired by Dinah Shore's Palm Springs house, with living, dining and bar, kitchen, three bedrooms, an entry, a deep flat overhang, and a pool in front.",
       plan: {
-      shell: { r: [90, 130, 500, 190] },
+      shell: { r: [90, 140, 500, 190] },
       zones: [
-        { r: [90, 130, 500, 190], kind: "tint" },
-        { r: [170, 390, 300, 90], rx: 16, kind: "pool" }
+        { r: [90, 140, 500, 190], kind: "tint" },
+        { r: [510, 140, 80, 190], kind: "stone" },
+        { r: [92, 336, 498, 54], kind: "deck" },
+        { r: [160, 392, 300, 96], rx: 20, kind: "pool" }
       ],
       rooms: [
-        room(90, 130, 150, 190, "LIVING", "sunken / glass wall"),
-        { r: [240, 130, 100, 110], wall: false, name: "DINING", sub: "+ bar", at: [290, 180] },
-        { r: [240, 240, 100, 80], wall: false, name: "KITCHEN", sub: "flat roof", at: [290, 280] },
-        { r: [340, 130, 90, 190], wall: false, name: "ENTRY", sub: "glass doors", at: [385, 220] },
-        room(430, 130, 80, 95, "BED 01"),
-        room(430, 225, 80, 95, "BED 02"),
-        room(510, 130, 80, 95, "BED 03"),
-        room(510, 225, 80, 95, "BATH")
+        room(90, 140, 150, 190, "LIVING", "sunken / glass wall"),
+        { r: [240, 140, 100, 105], wall: false, name: "DINING", sub: "+ bar", at: [290, 184] },
+        { r: [240, 245, 100, 85], wall: false, name: "KITCHEN", sub: "flat roof", at: [290, 285] },
+        { r: [340, 140, 90, 190], wall: false, name: "ENTRY", sub: "glass doors", at: [385, 225] },
+        room(430, 140, 80, 95, "BED 01"),
+        room(430, 235, 80, 95, "BED 02"),
+        room(510, 140, 80, 95, "BED 03"),
+        room(510, 235, 80, 95, "BATH")
       ],
-      windows: [[110, 320, 220, 320], [360, 320, 410, 320], [120, 130, 190, 130], [280, 130, 340, 130], [460, 130, 500, 130], [530, 130, 570, 130], [90, 170, 90, 280], [590, 170, 590, 280]],
-      doors: [door(366, 320, "se", 34)],
+      windows: [[110, 330, 215, 330], [258, 330, 326, 330], [402, 330, 424, 330], [120, 140, 190, 140], [270, 140, 330, 140], [460, 140, 490, 140], [530, 140, 570, 140], [90, 180, 90, 290], [590, 180, 590, 290]],
+      doors: [door(360, 330, "se", 28)],
       extras: [
-        '<path d="M88 348H592" fill="none" stroke="#1547d8" stroke-width="1.2" stroke-dasharray="7 6"/>',
-        '<path d="M150 348l20-28M210 348l20-28M380 348l20-28M440 348l20-28" fill="none" stroke="#ff5722" stroke-width="1.6"/>'
+        '<path d="M82 358H598M82 132V358M598 132V358M82 132H598" fill="none" stroke="#ff5722" stroke-width="1.4" stroke-dasharray="7 6"/>',
+        '<g fill="#f2f6fb" stroke="#1547d8" stroke-width="1.6"><rect x="89" y="354" width="7" height="7"/><rect x="224" y="354" width="7" height="7"/><rect x="350" y="354" width="7" height="7"/><rect x="476" y="354" width="7" height="7"/><rect x="585" y="354" width="7" height="7"/></g>'
       ],
       notes: [
-        note(340, 108, "DEEP FLAT OVERHANG / STEEL POSTS"),
-        note(320, 440, "POOL", { color: "#1547d8", weight: 500, spacing: 0.8 })
+        note(300, 100, "FLAT ROOF OVERHANG / STEEL POSTS / STONE END WALL", { size: 8.4 }),
+        note(310, 446, "POOL", { color: "#1547d8", weight: 500, spacing: 0.8, size: 10 })
       ]
     }
     },
@@ -493,25 +538,38 @@
       dimBottom: "≈66'-0\"", dimLeft: "≈42'-0\"",
       alt: "Concept blueprint for a two-story Colonial Revival house inspired by Bing Crosby's Toluca Lake estate, with living, dining, entry hall, stair, library, billiards room, den, a columned portico, and end chimneys.",
       plan: {
-      shell: [{ r: [130, 110, 440, 300] }, { r: [300, 410, 100, 50], w: 3.5 }],
-      zones: [{ r: [130, 110, 440, 300], kind: "tint" }],
-      rooms: [
-        room(130, 110, 160, 150, "LIVING", "marble fireplace"),
-        room(130, 260, 160, 150, "DINING", "20'-0\" × 18'-0\""),
-        room(290, 110, 100, 130, "ENTRY HALL", "center hall"),
-        room(290, 240, 100, 170, "STAIR", "to 6 bedrooms"),
-        room(390, 110, 180, 150, "LIBRARY", "five fireplaces"),
-        room(390, 260, 90, 150, "BILLIARDS"),
-        room(480, 260, 90, 150, "DEN", "wet bar")
+      shell: [{ r: [170, 110, 340, 240] }, { r: [60, 250, 110, 110], w: 3 }, { r: [510, 270, 90, 80], w: 3 }],
+      zones: [
+        { r: [170, 110, 340, 240], kind: "tint" },
+        { r: [60, 250, 110, 110], kind: "tint" },
+        { r: [510, 270, 90, 80], kind: "tint" },
+        { r: [166, 350, 348, 44], kind: "deck" }
       ],
-      windows: [[165, 110, 225, 110], [435, 110, 525, 110], [130, 160, 130, 230], [130, 300, 130, 370], [570, 160, 570, 230], [570, 300, 570, 370], [170, 410, 240, 410], [450, 410, 520, 410]],
-      doors: [door(332, 460, "ne", 34)],
+      rooms: [
+        room(170, 110, 130, 135, "LIVING", "marble fireplace"),
+        room(170, 245, 130, 105, "DINING", "porch doors"),
+        room(300, 110, 80, 145, "ENTRY HALL", "center hall"),
+        room(300, 255, 80, 95, "STAIR", "to 6 bedrooms"),
+        room(380, 110, 130, 135, "LIBRARY", "five fireplaces"),
+        room(380, 245, 80, 105, "BILLIARDS"),
+        room(460, 245, 50, 105, "DEN", "wet bar"),
+        { r: [60, 250, 110, 110], wall: false, name: "GARAGE", sub: "one story", at: [115, 300] },
+        { r: [510, 270, 90, 80], wall: false, name: "SUNROOM", sub: "side wing", at: [555, 304] }
+      ],
+      windows: [[195, 110, 250, 110], [410, 110, 475, 110], [170, 150, 170, 210], [510, 150, 510, 210], [190, 350, 265, 350], [395, 350, 440, 350], [525, 350, 550, 350], [562, 350, 590, 350], [550, 270, 575, 270]],
+      doors: [door(326, 350, "ne", 28)],
       extras: [
-        '<g fill="#f2f6fb" stroke="#1547d8" stroke-width="2"><rect x="146" y="94" width="26" height="18"/><rect x="528" y="94" width="26" height="18"/></g>',
-        '<g fill="#f2f6fb" stroke="#1547d8" stroke-width="1.8"><circle cx="307" cy="454" r="4"/><circle cx="325" cy="454" r="4"/><circle cx="375" cy="454" r="4"/><circle cx="393" cy="454" r="4"/></g>'
+        '<g fill="#f2f6fb" stroke="#1547d8" stroke-width="2"><rect x="178" y="94" width="26" height="16"/><rect x="476" y="94" width="26" height="16"/></g>',
+        '<path d="M166 394H514" fill="none" stroke="#1547d8" stroke-width="2.2"/>',
+        '<g fill="#f2f6fb" stroke="#1547d8" stroke-width="1.8"><rect x="174" y="380" width="8" height="8"/><rect x="238" y="380" width="8" height="8"/><rect x="302" y="380" width="8" height="8"/><rect x="366" y="380" width="8" height="8"/><rect x="430" y="380" width="8" height="8"/><rect x="492" y="380" width="8" height="8"/></g>',
+        '<path d="M308 396h68M302 404h80M296 412h92" fill="none" stroke="#1547d8" stroke-width="1.5"/>',
+        '<g fill="#f2f6fb" stroke="#1547d8" stroke-width="1.6"><rect x="76" y="352" width="24" height="12"/><rect x="104" y="352" width="24" height="12"/><rect x="132" y="352" width="24" height="12"/></g>',
+        '<path d="M60 470C62 424 108 398 170 398H300" fill="none" stroke="#1547d8" stroke-width="1.2" stroke-dasharray="6 5" stroke-opacity=".6"/>'
       ],
       notes: [
-        note(350, 488, "COLUMNED PORTICO / BRICK END CHIMNEYS")
+        note(350, 72, "WHITE CLAPBOARD / COLUMNED PORCH / BRICK END CHIMNEYS", { size: 8.4 }),
+        note(555, 476, "CURVED DRIVE TO GARAGE", { size: 7.8, color: "#1547d8", weight: 500 }),
+        note(250, 432, "FULL-WIDTH PORCH", { size: 7.4 })
       ]
     }
     },
@@ -526,29 +584,41 @@
       dimBottom: "≈70'-0\"", dimLeft: "≈45'-0\"",
       alt: "Concept blueprint for Al Capone's Miami Beach estate on Palm Island, with a two-story main block, one-story guest wing, living room, dining room, kitchen, library, entry hall, front porch, a 60-ft pool, cabana, and gatehouse.",
       plan: {
-      shell: [{ r: [140, 100, 330, 200] }, { r: [470, 100, 110, 200], w: 3 }, { r: [280, 300, 120, 30], w: 3 }, { r: [520, 392, 90, 56], w: 2.5 }, { r: [86, 392, 84, 56], w: 2.5 }],
+      shell: [{ r: [120, 95, 310, 145] }, { r: [120, 240, 150, 130], w: 3.5 }, { r: [460, 140, 140, 230], w: 3.5 }, { r: [470, 390, 100, 58], w: 2.5 }, { r: [75, 400, 70, 55], w: 2.5 }],
       zones: [
-        { r: [140, 100, 330, 200], kind: "tint" },
-        { r: [470, 100, 110, 200], kind: "tint" },
-        { r: [250, 360, 250, 80], rx: 6, kind: "pool" }
+        { r: [120, 95, 310, 145], kind: "tint" },
+        { r: [120, 240, 150, 130], kind: "tint" },
+        { r: [460, 140, 140, 230], kind: "tint" },
+        { r: [255, 240, 205, 160], kind: "deck" },
+        { r: [278, 268, 160, 78], rx: 8, kind: "pool" },
+        { r: [470, 390, 100, 58], kind: "stone" },
+        { r: [75, 400, 70, 55], kind: "stone" },
+        { r: [80, 250, 40, 150], kind: "garden" }
       ],
       rooms: [
-        room(140, 100, 150, 110, "LIVING", "palm court"),
-        room(140, 210, 150, 90, "DINING", "18'-0\" × 14'-0\""),
-        room(290, 100, 90, 100, "KITCHEN"),
-        room(290, 200, 90, 100, "LIBRARY"),
-        { r: [380, 100, 90, 200], wall: false, name: "ENTRY HALL", sub: "stair", at: [425, 180] },
-        room(470, 100, 110, 100, "GUEST SUITE", "one story"),
-        room(470, 200, 110, 100, "BATH")
+        room(120, 95, 150, 125, "LIVING", "loggia"),
+        room(120, 220, 150, 150, "DINING", "pool view"),
+        room(270, 95, 160, 75, "KITCHEN"),
+        { r: [270, 170, 70, 70], wall: false, name: "ENTRY", sub: "hall", at: [305, 198] },
+        room(340, 170, 90, 70, "LIBRARY"),
+        room(460, 140, 140, 110, "GUEST SUITE", "one story"),
+        room(460, 250, 140, 120, "BATH"),
+        { r: [470, 390, 100, 58], wall: false, name: "CABANA", at: [520, 420] },
+        { r: [75, 400, 70, 55], wall: false, name: "GATE", sub: "house", at: [110, 424] }
       ],
-      windows: [[170, 100, 220, 100], [330, 100, 360, 100], [490, 100, 550, 100], [140, 140, 140, 200], [140, 240, 140, 290], [580, 140, 580, 200], [580, 240, 580, 290], [170, 300, 240, 300], [400, 300, 460, 300]],
-      doors: [door(310, 330, "ne", 32)],
+      windows: [[150, 95, 200, 95], [300, 95, 360, 95], [120, 130, 120, 190], [120, 270, 120, 330], [270, 280, 270, 340], [490, 140, 560, 140], [600, 180, 600, 240], [600, 280, 600, 340], [460, 180, 460, 230], [460, 290, 460, 340], [360, 240, 420, 240]],
+      doors: [door(300, 240, "ne", 26)],
+      extras: [
+        '<circle cx="360" cy="300" r="9" fill="none" stroke="#ffffff" stroke-width="3"/><circle cx="360" cy="300" r="9" fill="none" stroke="#1547d8" stroke-width="1.4"/>',
+        '<g fill="#f2f6fb" stroke="#1547d8" stroke-width="1.8"><rect x="238" y="474" width="10" height="16"/><rect x="332" y="474" width="10" height="16"/></g>',
+        '<path d="M248 480H332" fill="none" stroke="#1547d8" stroke-width="1.4" stroke-dasharray="4 4"/>',
+        '<path d="M258 490V402M322 490V402" fill="none" stroke="#1547d8" stroke-width="1.2" stroke-dasharray="5 5" stroke-opacity=".55"/>'
+      ],
       notes: [
-        note(360, 76, "RED TILE ROOF / PALM ISLAND WATERFRONT"),
-        note(375, 406, "60 FT POOL", { color: "#1547d8", weight: 500, spacing: 0.6, size: 9.4 }),
-        note(565, 424, "CABANA", { size: 8.6 }),
-        note(128, 424, "GATEHOUSE", { size: 8.6 }),
-        note(360, 492, "DEMOLISHED 2023 / PUBLIC RECORD STUDY")
+        note(360, 76, "RED TILE ROOF / COURTYARD POOL / PALM ISLAND WATERFRONT", { size: 8.4 }),
+        note(358, 330, "60 FT POOL", { color: "#1547d8", weight: 500, spacing: 0.6, size: 9.4 }),
+        note(290, 466, "ENTRY GATE", { size: 7.6 }),
+        note(360, 496, "DEMOLISHED 2023 / PUBLIC RECORD STUDY", { size: 8 })
       ]
     }
     },
@@ -563,26 +633,38 @@
       dimBottom: "≈65'-0\"", dimLeft: "≈48'-0\"",
       alt: "Concept blueprint for Albert Anastasia's cliffside mansion in Fort Lee, with a three-level main block, thick stone walls, living room, dining room, kitchen, library, great hall, garage wing, a front terrace, and a pool.",
       plan: {
-      shell: [{ r: [150, 100, 340, 250], w: 6 }, { r: [490, 190, 100, 110], w: 4 }],
+      shell: [{ r: [170, 100, 280, 230], w: 5 }, { r: [100, 190, 70, 140], w: 3.5 }, { r: [450, 220, 140, 160], w: 3.5 }, { r: [270, 330, 80, 32], w: 3 }],
       zones: [
-        { r: [150, 100, 340, 250], kind: "tint" },
-        { r: [150, 360, 340, 66], kind: "tint" },
-        { r: [230, 436, 190, 50], rx: 22, kind: "pool" }
+        { r: [170, 100, 280, 230], kind: "tint" },
+        { r: [100, 190, 70, 140], kind: "tint" },
+        { r: [450, 220, 140, 160], kind: "tint" },
+        { r: [100, 362, 350, 58], kind: "stone" },
+        { r: [110, 432, 195, 54], rx: 20, kind: "pool" },
+        { r: [270, 330, 80, 32], kind: "stone" }
       ],
       rooms: [
-        room(150, 100, 150, 125, "LIVING", "stone fireplace"),
-        room(150, 225, 150, 125, "DINING", "city view"),
-        room(400, 100, 90, 125, "LIBRARY", "panelled"),
-        room(400, 225, 90, 125, "KITCHEN"),
-        { r: [300, 100, 100, 250], wall: false, name: "GREAT HALL", sub: "three levels", at: [350, 180] },
-        { r: [490, 190, 100, 110], wall: false, name: "GARAGE", sub: "service", at: [540, 240] },
-        { r: [150, 360, 340, 66], wall: false, name: "TERRACE", sub: "skyline view", at: [320, 388] }
+        room(170, 100, 105, 125, "LIVING", "stone fireplace"),
+        room(170, 225, 105, 105, "DINING", "city view"),
+        room(345, 100, 105, 125, "LIBRARY", "panelled"),
+        room(345, 225, 105, 105, "KITCHEN"),
+        { r: [275, 100, 70, 230], wall: false, name: "GREAT HALL", sub: "three levels", at: [310, 180] },
+        { r: [100, 190, 70, 140], wall: false, name: "WEST WING", sub: "stone bay", at: [135, 250] },
+        { r: [450, 220, 140, 160], wall: false, name: "GARAGE", sub: "service wing", at: [520, 300] },
+        { r: [100, 362, 350, 58], wall: false, name: "TERRACE", sub: "skyline view", at: [190, 393] }
       ],
-      windows: [[180, 100, 240, 100], [330, 100, 370, 100], [420, 100, 460, 100], [150, 150, 150, 220], [150, 270, 150, 330], [580, 220, 580, 280], [190, 360, 250, 360], [330, 360, 390, 360], [430, 360, 460, 360]],
-      doors: [door(328, 350, "ne", 34)],
+      windows: [[200, 100, 250, 100], [290, 100, 320, 100], [360, 100, 420, 100], [170, 140, 170, 200], [170, 260, 170, 310], [450, 140, 450, 200], [590, 260, 590, 330], [195, 330, 245, 330], [365, 330, 415, 330], [490, 380, 520, 380], [540, 380, 570, 380]],
+      doors: [door(296, 330, "ne", 28)],
+      extras: [
+        '<g fill="#f2f6fb" stroke="#1547d8" stroke-width="1.8"><rect x="274" y="346" width="8" height="14"/><rect x="338" y="346" width="8" height="14"/></g>',
+        '<g fill="none" stroke="#1547d8" stroke-width="1.1" stroke-opacity=".25"><path d="M150 362V420M210 362V420M270 362V420M330 362V420M390 362V420"/><path d="M100 391H450"/></g>',
+        '<path d="M280 420h50M274 426h62M268 432h74" fill="none" stroke="#1547d8" stroke-width="1.4"/>',
+        '<path d="M70 124C58 230 62 350 86 476" fill="none" stroke="#1547d8" stroke-width="1.4" stroke-dasharray="6 5" stroke-opacity=".55"/>',
+        '<path d="M372 492C440 488 498 472 520 424C532 398 534 384 540 386" fill="none" stroke="#1547d8" stroke-width="1.2" stroke-dasharray="6 5" stroke-opacity=".55"/>',
+        '<g fill="#f2f6fb" stroke="#1547d8" stroke-width="2"><rect x="190" y="84" width="26" height="16"/><rect x="404" y="84" width="26" height="16"/></g>'
+      ],
       notes: [
-        note(360, 76, "THICK STONE WALLS / SPANISH TILE ROOF / CLIFF EDGE"),
-        note(325, 468, "POOL", { color: "#1547d8", weight: 500, spacing: 0.8 })
+        note(320, 72, "THICK STONE WALLS / SPANISH TILE ROOF / CLIFF EDGE", { size: 8.4 }),
+        note(207, 464, "POOL", { color: "#1547d8", weight: 500, spacing: 0.8, size: 10 })
       ]
     }
     },
@@ -597,32 +679,39 @@
       dimBottom: "≈86'-0\"", dimLeft: "≈56'-0\"",
       alt: "Concept blueprint for Graceland, with a two-story central block, one-story north and south wings, living and music room, dining room, entry, library, owner suite, guest suite, bath, kitchen, a columned portico, a pool, and a pool house.",
       plan: {
-      shell: [{ r: [250, 100, 220, 220] }, { r: [110, 160, 140, 160], w: 3 }, { r: [470, 160, 150, 160], w: 3 }, { r: [310, 320, 100, 44], w: 3 }, { r: [540, 396, 70, 62], w: 2.5 }],
+      shell: [{ r: [250, 100, 220, 220], w: 4 }, { r: [110, 160, 140, 160], w: 3 }, { r: [470, 160, 150, 160], w: 3 }, { r: [295, 320, 130, 52], w: 3 }, { r: [550, 420, 70, 60], w: 2.5 }],
       zones: [
         { r: [250, 100, 220, 220], kind: "tint" },
         { r: [110, 160, 140, 160], kind: "tint" },
         { r: [470, 160, 150, 160], kind: "tint" },
-        { r: [360, 396, 160, 62], rx: 6, kind: "pool" }
+        { r: [295, 320, 130, 52], kind: "stone" },
+        { r: [395, 414, 135, 62], rx: 6, kind: "pool" },
+        { r: [550, 420, 70, 60], kind: "stone" }
       ],
       rooms: [
-        room(250, 100, 220, 110, "LIVING", "music room"),
-        room(250, 210, 80, 110, "DINING"),
-        { r: [330, 210, 60, 110], wall: false, name: "ENTRY", sub: "stair", at: [360, 262] },
-        room(390, 210, 80, 110, "LIBRARY"),
+        room(250, 100, 220, 115, "LIVING", "music room"),
+        room(250, 215, 80, 105, "DINING"),
+        { r: [330, 215, 60, 105], wall: false, name: "ENTRY", sub: "stair", at: [360, 262] },
+        room(390, 215, 80, 105, "LIBRARY"),
         room(110, 160, 140, 80, "OWNER SUITE", "suite"),
         room(110, 240, 140, 80, "BATH"),
         room(470, 160, 150, 80, "KITCHEN", "service"),
-        room(470, 240, 150, 80, "GUEST SUITE")
+        room(470, 240, 150, 80, "GUEST SUITE"),
+        { r: [550, 420, 70, 60], wall: false, name: "POOL", sub: "house", at: [585, 446] }
       ],
-      windows: [[280, 100, 330, 100], [390, 100, 440, 100], [250, 150, 250, 200], [470, 190, 470, 250], [130, 320, 200, 320], [500, 320, 570, 320], [265, 320, 300, 320], [430, 320, 455, 320], [110, 200, 110, 250], [620, 200, 620, 250]],
-      doors: [door(333, 364, "ne", 36)],
+      windows: [[280, 100, 330, 100], [390, 100, 440, 100], [250, 140, 250, 190], [470, 140, 470, 190], [130, 320, 200, 320], [500, 320, 570, 320], [260, 320, 285, 320], [430, 320, 455, 320], [110, 200, 110, 250], [620, 200, 620, 250]],
+      doors: [door(344, 320, "ne", 28)],
+      extras: [
+        '<g fill="#f2f6fb" stroke="#1547d8" stroke-width="2"><rect x="258" y="84" width="26" height="16"/><rect x="438" y="84" width="26" height="16"/></g>',
+        '<g fill="#f2f6fb" stroke="#1547d8" stroke-width="2"><rect x="303" y="362" width="9" height="9"/><rect x="338" y="362" width="9" height="9"/><rect x="374" y="362" width="9" height="9"/><rect x="409" y="362" width="9" height="9"/></g>',
+        '<path d="M295 372H425M330 378h60M324 386h72M318 394h84" fill="none" stroke="#1547d8" stroke-width="1.4"/>',
+        '<ellipse cx="205" cy="440" rx="86" ry="46" fill="none" stroke="#1547d8" stroke-width="1.3" stroke-dasharray="6 5" stroke-opacity=".6"/>'
+      ],
       notes: [
-        note(360, 76, "LIMESTONE / PORTICO / MUSIC ROOM"),
-        note(360, 384, "PORTICO", { size: 8.6 }),
-        note(440, 432, "POOL", { color: "#1547d8", weight: 500, spacing: 0.8, size: 9 }),
-        note(575, 422, "POOL", { size: 8.2 }),
-        note(575, 435, "HOUSE", { size: 8.2 }),
-        note(360, 492, "13.8 ACRES / CIRCULAR DRIVE")
+        note(360, 72, "LIMESTONE / FOUR-COLUMN PORTICO / SIDE WINGS", { size: 8.4 }),
+        note(360, 349, "PORTICO", { size: 8.2 }),
+        note(462, 450, "POOL", { color: "#1547d8", weight: 500, spacing: 0.8, size: 10 }),
+        note(205, 444, "CIRCULAR DRIVE", { size: 8.2 })
       ]
     }
     },
@@ -636,29 +725,33 @@
       dimBottom: "≈45'-0\"", dimLeft: "≈24'-0\"",
       alt: "Concept blueprint for Mainsail, a private two-story ocean house on a hydrofoil platform with an owner suite, guest suite, bath, kitchen, a glass living salon, side decks, and a drone pad.",
       plan: {
-      shell: { p: [[110, 150], [470, 150], [590, 250], [470, 350], [110, 350]] },
+      shell: { p: [[132, 170], [430, 170], [488, 204], [502, 244], [488, 284], [430, 318], [132, 318]] },
       zones: [
-        { p: [[470, 150], [590, 250], [470, 350]], kind: "prow" },
-        { r: [64, 190, 46, 150], kind: "tint" },
-        { p: [[470, 170], [560, 190], [630, 250], [560, 320], [470, 330]], kind: "tint" },
-        { p: [[84, 250], [160, 140], [470, 140], [604, 250], [470, 360], [160, 360]], kind: "dashed" }
+        { p: [[90, 146], [438, 146], [524, 194], [548, 244], [524, 294], [438, 342], [90, 342]], kind: "deck" },
+        { p: [[132, 170], [430, 170], [488, 204], [502, 244], [488, 284], [430, 318], [132, 318]], kind: "tint" },
+        { p: [[94, 138], [444, 138], [536, 190], [560, 244], [536, 298], [444, 350], [94, 350]], kind: "dashed" }
       ],
       rooms: [
-        room(110, 150, 140, 100, "OWNER SUITE", "private deck"),
-        room(110, 250, 140, 100, "GUEST SUITE", "private deck"),
-        room(250, 150, 110, 100, "BATH"),
-        room(250, 250, 110, 100, "KITCHEN"),
-        { p: [[360, 150], [470, 150], [590, 250], [470, 350], [360, 350]], wall: false, name: "LIVING", sub: "glass salon", at: [456, 246] }
+        room(132, 170, 104, 74, "OWNER SUITE"),
+        room(132, 244, 104, 74, "GUEST SUITE"),
+        room(236, 170, 94, 74, "BATH"),
+        room(236, 244, 94, 74, "KITCHEN"),
+        { p: [[330, 170], [430, 170], [488, 204], [502, 244], [488, 284], [430, 318], [330, 318]], wall: false, name: "LIVING", sub: "glass salon", at: [402, 238] }
       ],
-      windows: [[478, 166, 578, 250], [578, 250, 478, 334], [130, 150, 200, 150], [130, 350, 200, 350]],
+      windows: [[352, 170, 420, 170], [336, 318, 372, 318], [132, 190, 132, 224], [132, 264, 132, 298], [276, 318, 306, 318]],
+      doors: [door(388, 318, "se", 28)],
       extras: [
-        '<g fill="none" stroke="#ff5722" stroke-width="1.7"><circle cx="532" cy="250" r="20"/><path d="M524 250h16M532 242v16"/></g>'
+        '<g fill="none" stroke="#1547d8" stroke-width="1.6"><path d="M330 170V318"/></g>',
+        '<g fill="none" stroke="#ff5722" stroke-width="1.8"><circle cx="516" cy="278" r="26"/><circle cx="516" cy="278" r="15" stroke-dasharray="4 4"/><path d="M516 262v32M500 278h32"/></g>',
+        '<g fill="#e8f0ff" stroke="#1547d8" stroke-width="1.8"><path d="M512 98H612L632 116L612 134H512Z"/><path d="M528 106h70M528 126h70" fill="none"/></g>',
+        '<path d="M498 90H636M498 142H636" fill="none" stroke="#1547d8" stroke-width="1.2" stroke-opacity=".5"/>',
+        '<g fill="none" stroke="#1547d8" stroke-width="1.4" stroke-opacity=".65"><rect x="176" y="346" width="54" height="9" rx="4.5"/><rect x="300" y="346" width="54" height="9" rx="4.5"/></g>'
       ],
       notes: [
-        note(350, 124, "SOLAR WING ROOF / HYDROFOIL LEGS"),
-        note(532, 254, "DRONE", { size: 8.2, color: "#b43a10", weight: 500 }),
-        note(87, 268, "DECK", { size: 8 }),
-        note(330, 388, "TIDAL DECK / LIFTS ABOVE CHOP", { color: "#b43a10", weight: 500 })
+        note(300, 68, "CURVED SHELL POD / WRAP TEAK DECK / SOLAR WING ROOF", { size: 8.2 }),
+        note(574, 86, "YACHT SLIP", { size: 8.2, color: "#1547d8", weight: 500 }),
+        note(516, 282, "DRONE", { size: 7.6, color: "#b43a10", weight: 500 }),
+        note(236, 366, "HYDROFOIL LEGS BELOW", { size: 8, color: "#1547d8", weight: 500 })
       ]
     }
     },
@@ -672,30 +765,41 @@
       dimBottom: "≈46'-0\"", dimLeft: "≈40'-0\"",
       alt: "Concept blueprint for Skycourt, a private two-story sky-court house under a retractable glass roof, with living, chef's kitchen, studio, two bedrooms, bath, entry, a glass car lift, and a cantilever pool.",
       plan: {
-      shell: { r: [130, 70, 460, 350] },
+      shell: { r: [100, 90, 410, 262], w: 4 },
       zones: [
-        { r: [290, 170, 150, 110], kind: "sky" },
-        { r: [250, 432, 240, 64], rx: 6, kind: "pool" }
+        { r: [100, 90, 410, 262], kind: "tint" },
+        { r: [210, 160, 140, 140], kind: "sky" },
+        { r: [82, 100, 12, 240], kind: "garden" },
+        { r: [100, 76, 410, 10], kind: "garden" },
+        { r: [420, 372, 180, 86], rx: 8, kind: "pool" },
+        { r: [94, 82, 422, 276], kind: "dashed" }
       ],
       rooms: [
-        room(130, 70, 160, 180, "LIVING", "opens to sky court"),
-        room(440, 70, 150, 180, "KITCHEN", "chef's table"),
-        { r: [290, 70, 150, 100], wall: false, name: "ENTRY", at: [365, 124] },
-        { r: [130, 250, 160, 170], wall: false, name: "STUDIO", at: [210, 322] },
-        room(300, 280, 130, 90, "CAR LIFT", "glass shaft"),
-        room(300, 370, 130, 50, "BATH"),
-        room(440, 250, 150, 85, "BED 01"),
-        room(440, 335, 150, 85, "BED 02")
+        { r: [100, 90, 110, 210], wall: false, name: "LIVING", sub: "opens to sky court", at: [155, 190] },
+        room(210, 90, 140, 70, "KITCHEN", "chef's table"),
+        { r: [210, 300, 140, 52], wall: false, name: "ENTRY", at: [280, 330] },
+        room(100, 300, 110, 52, "STUDIO"),
+        room(350, 90, 160, 60, "BED 01"),
+        room(350, 150, 160, 60, "BED 02"),
+        room(350, 210, 160, 45, "BATH"),
+        { r: [350, 255, 160, 97], wall: false, name: "CAR LIFT", sub: "glass shaft", at: [430, 280] }
       ],
-      windows: [[160, 70, 250, 70], [470, 70, 560, 70], [130, 120, 130, 200], [130, 300, 130, 390], [590, 120, 590, 200], [590, 300, 590, 390], [470, 420, 560, 420]],
+      windows: [[130, 90, 190, 90], [230, 90, 330, 90], [370, 90, 470, 90], [100, 120, 100, 180], [100, 220, 100, 270], [510, 120, 510, 190], [510, 165, 510, 195], [510, 220, 510, 250], [100, 310, 100, 335], [210, 300, 210, 340], [350, 300, 350, 340]],
+      doors: [door(264, 352, "se", 28)],
       extras: [
-        '<g fill="none" stroke="#111315" stroke-width="1.5"><rect x="318" y="344" width="38" height="15" rx="5"/><rect x="372" y="344" width="38" height="15" rx="5"/></g>'
+        '<g fill="none" stroke="#1547d8" stroke-width="1.8"><rect x="358" y="306" width="46" height="22" rx="6"/><rect x="438" y="306" width="46" height="22" rx="6"/><path d="M368 312h24M368 320h24M448 312h24M448 320h24" stroke-width="1.2"/></g>',
+        '<g fill="none" stroke="#ff5722" stroke-width="1.4" stroke-dasharray="5 5"><path d="M210 170H350M220 160V300M340 160V300"/></g>',
+        '<path d="M210 300V352M350 255V352M210 160V300M210 160H350" fill="none" stroke="#1547d8" stroke-width="1.6"/>',
+        '<path d="M96 366H250M306 366H410" fill="none" stroke="#1547d8" stroke-width="5"/>',
+        '<path d="M268 358V484M288 358V484" fill="none" stroke="#1547d8" stroke-width="1.2" stroke-dasharray="5 5" stroke-opacity=".6"/>',
+        '<path d="M70 484H640" fill="none" stroke="#1547d8" stroke-width="1.3" stroke-opacity=".5"/>'
       ],
       notes: [
-        note(365, 60, "MASS TIMBER / RETRACTABLE GLASS ROOF", { size: 8.4 }),
-        note(365, 222, "SKY COURT", { cls: "bp-label", size: 10.6, color: "#111315" }),
-        note(365, 238, "retractable glass roof", { size: 8.4, spacing: 0.4 }),
-        note(370, 468, "CANTILEVER POOL", { color: "#1547d8", weight: 500, spacing: 0.7 })
+        note(300, 68, "MASS TIMBER / RETRACTABLE GLASS ROOF / ROOFTOP GARDENS", { size: 8.2 }),
+        note(280, 232, "SKY COURT", { cls: "bp-label", size: 11, color: "#111315" }),
+        note(280, 248, "retractable glass roof", { size: 8.2, spacing: 0.4 }),
+        note(516, 421, "CANTILEVER POOL", { color: "#1547d8", weight: 500, spacing: 0.6, size: 9.4 }),
+        note(76, 468, "STREET", { anchor: "start", size: 7.6, color: "#1547d8" })
       ]
     }
     },
@@ -709,28 +813,38 @@
       dimBottom: "≈50'-0\"", dimLeft: "≈36'-0\"",
       alt: "Concept blueprint for Solstice, a private one-story desert observatory house with living, kitchen, dining, owner suite, guest suite, bath and plant room, a round glass oculus observatory, a tilted solar-skin roof, and an infinity pool.",
       plan: {
-      shell: [{ r: [120, 120, 350, 230] }, { c: [490, 250, 62] }],
+      shell: [{ r: [110, 90, 280, 230], w: 4 }, { c: [462, 196, 66], w: 3.5 }, { c: [478, 332, 38], w: 3 }],
       zones: [
-        { r: [120, 120, 350, 230], kind: "tint" },
-        { c: [490, 250, 62], kind: "tint" },
-        { r: [420, 384, 200, 66], rx: 10, kind: "pool" },
-        { p: [[96, 104], [500, 76], [512, 108], [140, 140]], kind: "dashed" }
+        { r: [110, 90, 280, 230], kind: "tint" },
+        { c: [462, 196, 66], kind: "tint" },
+        { c: [478, 332, 38], kind: "tint" },
+        { r: [84, 342, 326, 66], kind: "stone" },
+        { p: [[84, 410], [546, 410], [546, 220], [606, 220], [606, 468], [84, 468]], kind: "pool" },
+        { p: [[92, 74], [432, 88], [420, 342], [92, 330]], kind: "dashed" }
       ],
       rooms: [
-        room(120, 120, 150, 90, "OWNER SUITE"),
-        room(270, 120, 90, 90, "BATH / PLANT"),
-        room(360, 120, 110, 90, "GUEST SUITE"),
-        room(120, 210, 150, 140, "LIVING", "glass wall / fire"),
-        room(270, 210, 90, 140, "DINING", "canyon view"),
-        { r: [360, 210, 110, 140], wall: false, name: "KITCHEN", sub: "stone bench", at: [395, 264] },
-        { c: [490, 250, 62], wall: false, name: "OBSERVATORY", sub: "glass oculus", at: [490, 246] }
+        room(110, 90, 105, 100, "OWNER SUITE"),
+        room(215, 90, 65, 100, "BATH / PLANT"),
+        room(280, 90, 110, 100, "GUEST SUITE"),
+        room(110, 190, 105, 130, "LIVING", "glass wall"),
+        room(215, 190, 85, 130, "DINING", "canyon view"),
+        room(300, 190, 90, 130, "KITCHEN", "stone bench"),
+        { c: [462, 196, 66], wall: false, name: "OBSERVATORY", sub: "glass dome", at: [462, 194] },
+        { c: [478, 332, 38], wall: false, name: "DOME 02", nameSize: 8.6, at: [478, 330] },
+        { r: [90, 352, 74, 48], wall: false, name: "GARAGE", sub: "below", at: [127, 374] }
       ],
-      windows: [[150, 350, 250, 350], [290, 350, 350, 350], [380, 350, 450, 350], [160, 120, 220, 120], [400, 120, 440, 120]],
-      doors: [door(306, 350, "se", 34)],
+      windows: [[135, 90, 190, 90], [305, 90, 365, 90], [110, 215, 110, 290], [124, 320, 168, 320], [230, 320, 285, 320], [315, 320, 370, 320]],
+      doors: [door(180, 320, "se", 28)],
+      extras: [
+        '<g fill="none" stroke="#8ea6ff" stroke-width="6"><path d="M405 163A66 66 0 0 1 460 130M514 236A66 66 0 0 1 466 262M444 316A38 38 0 0 1 470 295M506 354A38 38 0 0 1 482 370"/></g>',
+        '<rect x="90" y="352" width="74" height="48" fill="none" stroke="#1547d8" stroke-width="2"/><path d="M94 360h66M94 368h66M94 376h66M94 384h66M94 392h66" fill="none" stroke="#1547d8" stroke-width="1" stroke-opacity=".4"/>',
+        '<path d="M210 406h40M204 414h52" fill="none" stroke="#1547d8" stroke-width="1.4"/>',
+        '<path d="M70 482C140 468 190 492 270 484S410 478 490 484 590 494 646 480" fill="none" stroke="#1547d8" stroke-width="1.2" stroke-dasharray="8 6" stroke-opacity=".45"/>'
+      ],
       notes: [
-        note(300, 112, "TILTED SOLAR-SKIN ROOF", { size: 8.4 }),
-        note(520, 422, "INFINITY POOL", { color: "#1547d8", weight: 500, spacing: 0.7 }),
-        note(220, 492, "STONE RETAINING WALL / GARAGE BELOW")
+        note(310, 66, "STONE DESERT HOUSE / TILTED SOLAR-SKIN ROOF / TWO DOMES", { size: 8.2 }),
+        note(212, 444, "INFINITY POOL", { color: "#1547d8", weight: 500, spacing: 0.6, size: 10 }),
+        note(76, 500, "CANYON EDGE", { anchor: "start", size: 7.4 })
       ]
     }
     },
@@ -744,29 +858,35 @@
       dimBottom: "≈62'-0\"", dimLeft: "≈49'-0\"",
       alt: "Concept blueprint for Sundial, a one-story desert house with buff stone end wings, a glass living and dining center, owner suite, second bedroom, bath, kitchen, and a circular reflecting pool under a pivoting bronze shade sail.",
       plan: {
-      shell: { r: [110, 140, 440, 220] },
+      shell: [{ r: [100, 128, 135, 222], w: 3.5 }, { r: [235, 144, 190, 206], w: 3 }, { r: [425, 128, 135, 222], w: 3.5 }],
       zones: [
-        { r: [110, 140, 440, 220], kind: "tint" },
-        { c: [330, 442, 50], kind: "pool" },
-        { p: [[106, 432], [330, 206], [554, 432], [330, 476]], kind: "dashed" }
+        { r: [100, 128, 135, 222], kind: "stone" },
+        { r: [425, 128, 135, 222], kind: "stone" },
+        { r: [235, 144, 190, 206], kind: "tint" },
+        { r: [92, 364, 476, 126], kind: "deck" },
+        { c: [330, 450, 52], kind: "stone" },
+        { c: [330, 450, 42], kind: "pool" },
+        { r: [86, 114, 488, 250], kind: "dashed" }
       ],
       rooms: [
-        room(110, 140, 120, 110, "OWNER SUITE", "stone wing"),
-        room(110, 250, 120, 110, "KITCHEN", "stone bench"),
-        { r: [230, 140, 110, 220], wall: false, name: "LIVING", sub: "glass wall", at: [285, 196] },
-        { r: [340, 140, 90, 220], wall: false, name: "DINING", sub: "opens to pool", at: [385, 196] },
-        room(430, 140, 120, 110, "BED 02", "guest suite"),
-        room(430, 250, 120, 110, "BATH", "stone wing")
+        room(100, 128, 135, 112, "OWNER SUITE", "stone wing"),
+        room(100, 240, 135, 110, "KITCHEN", "stone bench"),
+        { r: [235, 144, 95, 206], wall: false, name: "LIVING", sub: "glass wall", at: [282, 198] },
+        { r: [330, 144, 95, 206], wall: false, name: "DINING", sub: "opens to pool", at: [377, 198] },
+        room(425, 128, 135, 112, "BED 02", "guest suite"),
+        room(425, 240, 135, 110, "BATH", "stone wing")
       ],
-      windows: [[140, 360, 200, 360], [250, 360, 310, 360], [350, 360, 410, 360], [460, 360, 520, 360], [140, 140, 200, 140], [270, 140, 390, 140], [460, 140, 520, 140]],
-      doors: [door(314, 360, "se", 32)],
+      windows: [[140, 128, 200, 128], [460, 128, 520, 128], [140, 350, 200, 350], [460, 350, 520, 350], [248, 350, 308, 350], [352, 350, 412, 350], [100, 160, 100, 215], [100, 270, 100, 320], [560, 160, 560, 215], [560, 270, 560, 320], [235, 200, 235, 260], [425, 200, 425, 260]],
+      doors: [door(316, 350, "se", 26)],
       extras: [
-        '<circle cx="330" cy="442" r="62" fill="none" stroke="#1547d8" stroke-width="1.5" stroke-dasharray="5 5"/>',
-        '<g fill="#ff5722"><circle cx="102" cy="432" r="5"/><circle cx="558" cy="432" r="5"/></g>'
+        '<path d="M330 232 Q220 306 118 390 Q320 396 542 390 Q440 300 330 232 Z" fill="#ff5722" fill-opacity=".05" stroke="#ff5722" stroke-width="1.8" stroke-dasharray="6 4"/>',
+        '<g fill="#ff5722"><circle cx="118" cy="390" r="5.5"/><circle cx="542" cy="390" r="5.5"/><circle cx="330" cy="232" r="4.5"/></g>',
+        '<g fill="none" stroke="#1547d8" stroke-width="1.4"><circle cx="330" cy="450" r="52"/></g>'
       ],
       notes: [
-        note(330, 76, "PIVOTING BRONZE SHADE SAIL / STONE COURT"),
-        note(330, 446, "REFLECTING POOL", { color: "#1547d8", weight: 500, spacing: 0.6, size: 8.6 })
+        note(330, 68, "STONE END WINGS / GLASS CENTER / PIVOTING SHADE SAIL", { size: 8.4 }),
+        note(330, 454, "REFLECTING POOL", { color: "#1547d8", weight: 500, spacing: 0.2, size: 8.2 }),
+        note(150, 438, "SHADE SAIL", { size: 7.8, color: "#b43a10", weight: 500 })
       ]
     }
     },
@@ -780,34 +900,36 @@
       dimBottom: "≈62'-0\"", dimLeft: "≈38'-0\"",
       alt: "Concept blueprint for Tide, a two-story curved glass tower on a tidal cove with living, kitchen and dining, owner suite, second bedroom, bath, stair lantern, a timber deck on the right, and a curved stone sea wall around a tidal pool in front.",
       plan: {
-      shell: [{ c: [300, 230, 125], w: 4 }, { c: [300, 230, 44], w: 2.5 }, { r: [425, 185, 175, 110], w: 3 }],
+      shell: [{ c: [280, 206, 104], w: 4 }, { c: [280, 206, 38], w: 2.5 }, { p: [[384, 166], [628, 176], [628, 236], [384, 250]], w: 3 }],
       zones: [
-        { c: [300, 230, 125], kind: "tint" },
-        { r: [425, 185, 175, 110], kind: "tint" },
-        { p: [[128, 342], [205, 326], [286, 360], [360, 384], [394, 420], [362, 456], [280, 470], [200, 454], [140, 398]], kind: "pool" }
+        { c: [280, 206, 119], kind: "stone" },
+        { c: [280, 206, 104], kind: "tint" },
+        { p: [[384, 166], [628, 176], [628, 236], [384, 250]], kind: "deck" },
+        { p: [[127, 165], [124, 233], [151, 297], [201, 343], [266, 363], [334, 354], [392, 318], [428, 260], [400, 250], [371, 297], [324, 326], [269, 334], [216, 317], [175, 279], [154, 228], [156, 173]], kind: "pool" }
       ],
-      walls: [[223, 131, 273, 195], [327, 265, 377, 329], [223, 329, 273, 265], [327, 195, 377, 131]],
       rooms: [
-        { c: [300, 230, 125], wall: false, name: "LIVING", at: [206, 224] },
-        { c: [300, 230, 125], wall: false, name: "KITCHEN + DINING", nameSize: 10.2, at: [300, 133] },
-        { c: [300, 230, 125], wall: false, name: "OWNER SUITE", at: [300, 326] },
-        { c: [300, 230, 125], wall: false, name: "BED 02", at: [396, 224] },
-        { r: [425, 185, 175, 110], wall: false, name: "TIMBER DECK", sub: "over the tide", at: [512, 236] }
+        { c: [280, 206, 104], wall: false, name: "KITCHEN + DINING", nameSize: 9.6, at: [280, 132] },
+        { c: [280, 206, 104], wall: false, name: "OWNER SUITE", at: [280, 272] },
+        { c: [280, 206, 104], wall: false, name: "BED 02", at: [350, 206] },
+        { c: [280, 206, 104], wall: false, name: "LIVING", at: [206, 208] },
+        { p: [[384, 166], [628, 176], [628, 236], [384, 250]], wall: false, name: "TIMBER DECK", sub: "over the tide", at: [508, 204] }
       ],
-      windows: [[450, 185, 450, 295], [490, 185, 490, 295], [530, 185, 530, 295]],
+      windows: [],
+      doors: [],
       extras: [
-        '<g fill="none" stroke="#8ea6ff" stroke-width="6"><path d="M200 155A125 125 0 0 1 258 117M348 120A125 125 0 0 1 402 152M185 268A125 125 0 0 0 208 315M392 312A125 125 0 0 0 424 263"/></g>',
-        '<path d="M126 320C92 400 160 492 280 490S436 452 452 402" fill="none" stroke="#1547d8" stroke-width="9" stroke-opacity=".38"/>',
-        '<path d="M126 320C92 400 160 492 280 490S436 452 452 402" fill="none" stroke="#1547d8" stroke-width="1.6" stroke-dasharray="6 5"/>',
-        '<path d="M462 300l14 10M476 300l-14 10M522 300l14 10M536 300l-14 10M578 300l14 10M592 300l-14 10" fill="none" stroke="#ff5722" stroke-width="1.5"/>'
+        '<g fill="none" stroke="#1547d8" stroke-width="1.5"><path d="M253 179L207 279M307 179L354 279M307 233L354 133M253 233L207 133"/></g>',
+        '<g fill="none" stroke="#8ea6ff" stroke-width="6"><path d="M197 144A104 104 0 0 1 245 112M320 115A104 104 0 0 1 365 141M184 238A104 104 0 0 0 203 277M357 274A104 104 0 0 0 383 233"/></g>',
+        '<path d="M112 161A174 174 0 0 0 448 251" fill="none" stroke="#1547d8" stroke-width="10" stroke-opacity=".2"/>',
+        '<path d="M112 161A174 174 0 0 0 448 251" fill="none" stroke="#1547d8" stroke-width="1.6"/>',
+        '<path d="M258 378h44M252 385h56M246 392h68" fill="none" stroke="#1547d8" stroke-width="1.4"/>',
+        '<path d="M462 170l14 10M476 170l-14 10M520 172l14 10M534 172l-14 10M578 174l14 10M592 174l-14 10" fill="none" stroke="#ff5722" stroke-width="1.5"/>'
       ],
       notes: [
-        note(300, 84, "CURVED GLASS TOWER / COPPER ROOF / TIDAL POOL"),
-        note(372, 288, "BATH", { cls: "bp-label", size: 9, color: "#111315" }),
-        note(300, 226, "STAIR / LANTERN", { cls: "bp-label", size: 8.4, color: "#111315", spacing: 0.4 }),
-        note(300, 240, "ROTATING GLASS", { size: 7.4, spacing: 0.4 }),
-        note(280, 418, "TIDAL POOL", { color: "#1547d8", weight: 500, size: 10, spacing: 0.5 }),
-        note(96, 304, "SEA WALL", { anchor: "start", size: 8.6 })
+        note(300, 68, "CURVED GLASS TOWER / COPPER ROOF / TIDAL POOL", { size: 8.4 }),
+        note(280, 186, "STAIR", { cls: "bp-label", size: 8.8, color: "#111315" }),
+        note(280, 199, "LANTERN", { size: 7.6, spacing: 0.4 }),
+        note(280, 350, "TIDAL POOL", { color: "#1547d8", weight: 500, size: 8.8, spacing: 0.4 }),
+        note(82, 340, "SEA WALL", { anchor: "start", size: 8.2 })
       ]
     }
     },
@@ -821,22 +943,39 @@
       dimBottom: "≈66'-0\"", dimLeft: "≈44'-0\"",
       alt: "Concept blueprint for Terrace, a stepped two-story hillside house with living, dining, kitchen, owner suite, second bedroom, guest suite, bath and plant room, entry, and an open terrace.",
       plan: {
-      shell: { p: [[120, 100], [520, 100], [520, 320], [620, 320], [620, 450], [120, 450]] },
-      zones: [{ p: [[120, 100], [520, 100], [520, 320], [620, 320], [620, 450], [120, 450]], kind: "tint" }],
-      rooms: [
-        room(120, 100, 140, 220, "LIVING", "glass to terrace"),
-        room(120, 320, 140, 130, "DINING", "canyon side"),
-        { r: [260, 100, 120, 100], wall: false, name: "KITCHEN", sub: "stone bench", at: [276, 144], anchor: "start" },
-        { r: [260, 200, 120, 120], wall: false, name: "OWNER SUITE", sub: "terrace door", at: [276, 256], anchor: "start" },
-        room(260, 320, 120, 130, "ENTRY", "front door"),
-        room(380, 100, 140, 100, "BED 02", "guest"),
-        room(380, 200, 140, 120, "GUEST SUITE", "canyon view"),
-        room(380, 320, 140, 130, "BATH / PLANT", "service"),
-        { r: [520, 320, 100, 130], wall: false, name: "TERRACE", sub: "open air", at: [570, 380] }
+      shell: [{ r: [100, 96, 290, 154], w: 4 }, { r: [150, 250, 320, 150], w: 3 }],
+      zones: [
+        { r: [100, 96, 290, 154], kind: "tint" },
+        { r: [150, 250, 320, 150], kind: "tint" },
+        { p: [[470, 250], [624, 250], [624, 440], [280, 440], [280, 400], [470, 400]], kind: "deck" },
+        { r: [82, 412, 196, 12], kind: "stone" },
+        { r: [82, 434, 170, 12], kind: "stone" },
+        { r: [82, 456, 140, 12], kind: "stone" },
+        { r: [82, 478, 100, 10], kind: "stone" },
+        { r: [82, 80, 332, 170], kind: "dashed" }
       ],
-      windows: [[150, 100, 230, 100], [290, 100, 350, 100], [120, 160, 120, 220], [120, 360, 120, 410], [520, 360, 520, 410], [620, 360, 620, 410], [400, 450, 480, 450]],
-      doors: [door(302, 450, "ne", 36)],
-      notes: [note(330, 78, "STEPPED CONCRETE TRAYS / STONE RETAINING WALL")]
+      rooms: [
+        room(100, 96, 120, 154, "LIVING", "glass wall"),
+        room(220, 96, 90, 64, "KITCHEN", "stone bench"),
+        { r: [220, 160, 90, 90], wall: false, name: "OWNER SUITE", sub: "terrace door", at: [265, 200] },
+        room(310, 96, 80, 74, "BED 02", "guest"),
+        room(310, 170, 80, 80, "GUEST SUITE", "canyon view"),
+        room(150, 250, 130, 150, "DINING", "canyon side"),
+        { r: [280, 250, 100, 150], wall: false, name: "ENTRY", sub: "front door", at: [330, 322] },
+        room(380, 250, 90, 150, "BATH / PLANT", "service"),
+        { p: [[470, 250], [624, 250], [624, 440], [280, 440], [280, 400], [470, 400]], wall: false, name: "TERRACE", sub: "open air", at: [546, 334] }
+      ],
+      windows: [[130, 96, 190, 96], [240, 96, 290, 96], [335, 96, 365, 96], [100, 130, 100, 190], [150, 280, 150, 350], [290, 400, 310, 400], [350, 400, 370, 400], [405, 400, 445, 400], [470, 280, 470, 350], [390, 170, 390, 230]],
+      doors: [door(316, 400, "se", 28)],
+      extras: [
+        '<path d="M470 250H624V440H280" fill="none" stroke="#1547d8" stroke-width="2.2"/>',
+        '<path d="M470 256H618V434H286" fill="none" stroke="#1547d8" stroke-width="1.3"/>',
+        '<path d="M298 432h34M292 438h46" fill="none" stroke="#1547d8" stroke-width="1.3"/>'
+      ],
+      notes: [
+        note(340, 66, "STEPPED CONCRETE TRAYS / STONE RETAINING WALLS / CANTILEVER TERRACE", { size: 8 }),
+        note(300, 470, "STONE GARDEN STEPS", { anchor: "start", size: 7.6 })
+      ]
     }
     }
   };
