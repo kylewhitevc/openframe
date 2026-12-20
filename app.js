@@ -55,6 +55,153 @@
       '>' + txt + '</text>';
   }
 
+  /* ---------- Plan model helpers ---------- */
+
+  function room(x, y, w, h, name, sub, opts) {
+    var o = { r: [x, y, w, h] }, k;
+    if (name) o.name = name;
+    if (sub) o.sub = sub;
+    if (opts) for (k in opts) o[k] = opts[k];
+    return o;
+  }
+
+  function zone(x, y, w, h, kind, opts) {
+    var o = { r: [x, y, w, h], kind: kind }, k;
+    if (opts) for (k in opts) o[k] = opts[k];
+    return o;
+  }
+
+  function note(x, y, t, opts) {
+    var o = { x: x, y: y, t: t }, k;
+    if (opts) for (k in opts) o[k] = opts[k];
+    return o;
+  }
+
+  function door(hx, hy, q, r) {
+    return { h: [hx, hy], q: q, r: r || 36 };
+  }
+
+  function round1(n) { return Math.round(n * 10) / 10; }
+
+  var ZONE_STYLES = {
+    tint: ' fill="#1547d8" fill-opacity=".05"',
+    prow: ' fill="#1547d8" fill-opacity=".08"',
+    pool: ' fill="#8ea6ff" fill-opacity=".32" stroke="#1547d8" stroke-width="2"',
+    sky: ' fill="#d7ff55" fill-opacity=".42" stroke="#1547d8" stroke-width="3"',
+    tennis: ' fill="#1547d8" fill-opacity=".04" stroke="#1547d8" stroke-width="2"',
+    shade: ' fill="#ff5722" fill-opacity=".12" stroke="#1547d8" stroke-width="2"',
+    sun: ' fill="#ff5722" fill-opacity=".13"'
+  };
+
+  function planShape(sh, attrs) {
+    if (sh.c) return '<circle cx="' + sh.c[0] + '" cy="' + sh.c[1] + '" r="' + sh.c[2] + '"' + attrs + '/>';
+    if (sh.p) return '<path d="M' + sh.p.map(function (pt) { return pt[0] + ' ' + pt[1]; }).join('L') + 'Z"' + attrs + '/>';
+    return '<rect x="' + sh.r[0] + '" y="' + sh.r[1] + '" width="' + sh.r[2] + '" height="' + sh.r[3] + '"' +
+      (sh.rx ? ' rx="' + sh.rx + '"' : '') + attrs + '/>';
+  }
+
+  function planBounds(sh) {
+    if (sh.c) return { x: sh.c[0] - sh.c[2], y: sh.c[1] - sh.c[2], w: sh.c[2] * 2, h: sh.c[2] * 2 };
+    if (sh.p) {
+      var xs = sh.p.map(function (pt) { return pt[0]; });
+      var ys = sh.p.map(function (pt) { return pt[1]; });
+      var x0 = Math.min.apply(null, xs), y0 = Math.min.apply(null, ys);
+      return { x: x0, y: y0, w: Math.max.apply(null, xs) - x0, h: Math.max.apply(null, ys) - y0 };
+    }
+    return { x: sh.r[0], y: sh.r[1], w: sh.r[2], h: sh.r[3] };
+  }
+
+  function planLabel(item) {
+    if (!item.name) return '';
+    var b = planBounds(item);
+    var cx = item.at ? item.at[0] : b.x + b.w / 2;
+    var cy = item.at ? item.at[1] : b.y + b.h / 2 + (item.sub ? -2 : 4);
+    var anchor = item.anchor || 'middle';
+    var maxW = item.maxW || (b.w - 14);
+    if (anchor !== 'middle') maxW = b.w - 8;
+    var cap = item.c ? 12.4 : 14.2;
+    var size = item.nameSize || Math.min(cap, Math.max(8.6, maxW / (item.name.length * 0.62)));
+    var out = svgText(cx, cy, item.name, round1(size), 'bp-label', anchor);
+    if (item.sub) {
+      var subSize = Math.min(9.6, Math.max(7.2, maxW / (item.sub.length * 0.6)));
+      out += svgText(cx, cy + 17, item.sub, round1(subSize), 'bp-sub', anchor, '#5f6560', 400, 0.4);
+    }
+    return out;
+  }
+
+  function planArt(sample) {
+    var p = sample.plan;
+    if (!p) return '';
+    var out = [];
+    var shells = Array.isArray(p.shell) ? p.shell : [p.shell];
+    var rooms = p.rooms || [];
+    var zones = p.zones || [];
+    var k;
+
+    for (k = 0; k < zones.length; k++) {
+      var z = zones[k];
+      if (z.kind === 'dashed') continue;
+      out.push(planShape(z, ZONE_STYLES[z.kind] || ''));
+    }
+
+    out.push('<g fill="none" stroke="#1547d8" stroke-linejoin="miter">');
+    for (k = 0; k < shells.length; k++) {
+      out.push(planShape(shells[k], ' stroke-width="' + (shells[k].w || 4) + '"'));
+    }
+    for (k = 0; k < rooms.length; k++) {
+      if (rooms[k].wall === false) continue;
+      out.push(planShape(rooms[k], ' stroke-width="' + (rooms[k].w || 2.5) + '"'));
+    }
+    var walls = p.walls || [];
+    if (walls.length) {
+      out.push('<path d="' + walls.map(function (w) { return 'M' + w[0] + ' ' + w[1] + 'L' + w[2] + ' ' + w[3]; }).join('') + '" stroke-width="2.5"/>');
+    }
+    out.push('</g>');
+
+    for (k = 0; k < zones.length; k++) {
+      if (zones[k].kind === 'dashed') out.push(planShape(zones[k], ' fill="none" stroke="#ff5722" stroke-width="1.6" stroke-dasharray="7 6"'));
+    }
+
+    var wins = p.windows || [];
+    if (wins.length) {
+      out.push('<g fill="none" stroke="#8ea6ff" stroke-width="7">');
+      for (k = 0; k < wins.length; k++) {
+        out.push('<path d="M' + wins[k][0] + ' ' + wins[k][1] + 'L' + wins[k][2] + ' ' + wins[k][3] + '"/>');
+      }
+      out.push('</g>');
+    }
+
+    var doors = p.doors || [];
+    if (doors.length) {
+      out.push('<g fill="#f2f6fb">');
+      for (k = 0; k < doors.length; k++) {
+        var d = doors[k], dx = d.h[0], dy = d.h[1], dr = d.r;
+        var gx = (d.q === 'ne' || d.q === 'se') ? dx : dx - dr;
+        out.push('<rect x="' + gx + '" y="' + (dy - 4) + '" width="' + dr + '" height="8"/>');
+      }
+      out.push('</g>');
+      out.push('<g fill="none" stroke="#ff5722" stroke-width="1.8">');
+      for (k = 0; k < doors.length; k++) {
+        var dd = doors[k], hx = dd.h[0], hy = dd.h[1], rr = dd.r;
+        if (dd.q === 'ne') out.push('<path d="M' + hx + ' ' + hy + 'a' + rr + ' ' + rr + ' 0 0 1 ' + rr + ' -' + rr + 'M' + hx + ' ' + hy + 'v-' + rr + '"/>');
+        else if (dd.q === 'nw') out.push('<path d="M' + hx + ' ' + hy + 'a' + rr + ' ' + rr + ' 0 0 0 -' + rr + ' -' + rr + 'M' + hx + ' ' + hy + 'v-' + rr + '"/>');
+        else if (dd.q === 'se') out.push('<path d="M' + hx + ' ' + hy + 'a' + rr + ' ' + rr + ' 0 0 0 ' + rr + ' ' + rr + 'M' + hx + ' ' + hy + 'v' + rr + '"/>');
+        else out.push('<path d="M' + hx + ' ' + hy + 'a' + rr + ' ' + rr + ' 0 0 1 -' + rr + ' ' + rr + 'M' + hx + ' ' + hy + 'v' + rr + '"/>');
+      }
+      out.push('</g>');
+    }
+
+    var extras = p.extras || [];
+    for (k = 0; k < extras.length; k++) out.push(extras[k]);
+    for (k = 0; k < rooms.length; k++) out.push(planLabel(rooms[k]));
+    var notes = p.notes || [];
+    for (k = 0; k < notes.length; k++) {
+      var n = notes[k];
+      out.push(svgText(n.x, n.y, n.t, n.size || 9.2, n.cls || 'bp-note', n.anchor || 'middle', n.color || '#5f6560', n.weight || 400, n.spacing != null ? n.spacing : 0.6));
+    }
+    return out.join('');
+  }
+
   var SAMPLES = {
     "home-alone": {
       id: "home-alone", group: "historic", area: 9126, stories: 3, finish: "complete", shape: "ortho", site: "easy",
@@ -66,30 +213,19 @@
       bpTitle: "OPENFRAME / SAMPLE / HOME ALONE HOUSE", bpRight: "9,126 SQ FT / 3 STORIES",
       dimBottom: "≈62'-0\"", dimLeft: "≈49'-0\"",
       alt: "Concept blueprint for a three-story Georgian house inspired by the Home Alone house, with living, dining, kitchen, library, foyer, and stair hall.",
-      art: [
-        '<g fill="none" stroke="#1547d8" stroke-linejoin="miter">',
-        '<rect x="110" y="80" width="500" height="400" stroke-width="4"/>',
-        '<path d="M300 80V480M420 80V480M110 280H300M420 280H600" stroke-width="2.5"/>',
-        '</g>',
-        '<g fill="none" stroke="#8ea6ff" stroke-width="7">',
-        '<path d="M162 80H238M462 80H538M110 152V228M600 152V228M110 332V408M600 332V408M162 480H238M462 480H538"/>',
-        '</g>',
-        '<g fill="#f2f6fb"><rect x="342" y="476" width="36" height="8"/><rect x="296" y="156" width="8" height="38"/><rect x="416" y="156" width="8" height="38"/><rect x="296" y="332" width="8" height="38"/><rect x="416" y="332" width="8" height="38"/></g>',
-        '<g fill="none" stroke="#ff5722" stroke-width="1.8">',
-        '<path d="M342 480a36 36 0 0 1 36-36M342 480v-36"/>',
-        '<path d="M300 156h-36M300 156v36M420 156h36M420 156v36M300 332h-36M300 332v36M420 332h36M420 332v36"/>',
-        '</g>',
-        svgText(128, 140, 'LIVING', 14.5),
-        svgText(128, 158, "20'-0\" × 20'-0\"", 9.6, 'bp-sub', null, '#5f6560', 400, 0.5),
-        svgText(128, 338, 'DINING', 14.5),
-        svgText(128, 356, "20'-0\" × 20'-0\"", 9.6, 'bp-sub', null, '#5f6560', 400, 0.5),
-        svgText(438, 140, 'LIBRARY', 14.5),
-        svgText(438, 158, "19'-0\" × 20'-0\"", 9.6, 'bp-sub', null, '#5f6560', 400, 0.5),
-        svgText(438, 338, 'KITCHEN', 14.5),
-        svgText(438, 356, "19'-0\" × 20'-0\"", 9.6, 'bp-sub', null, '#5f6560', 400, 0.5),
-        svgText(360, 156, 'FOYER', 11.2, 'bp-label', 'middle'),
-        svgText(360, 332, 'STAIR HALL', 10.6, 'bp-label', 'middle')
-      ].join('')
+      plan: {
+      shell: { r: [110, 80, 500, 400] },
+      rooms: [
+        room(110, 80, 190, 200, "LIVING", "20'-0\" × 20'-0\""),
+        room(420, 80, 180, 200, "LIBRARY", "19'-0\" × 20'-0\""),
+        room(110, 280, 190, 200, "DINING", "20'-0\" × 20'-0\""),
+        room(420, 280, 180, 200, "KITCHEN", "19'-0\" × 20'-0\""),
+        { r: [300, 80, 120, 400], wall: false, name: "FOYER", at: [360, 156] }
+      ],
+      windows: [[162, 80, 238, 80], [462, 80, 538, 80], [110, 152, 110, 228], [600, 152, 600, 228], [110, 332, 110, 408], [600, 332, 600, 408], [162, 480, 238, 480], [462, 480, 538, 480]],
+      doors: [door(342, 480, "ne", 36)],
+      notes: [note(360, 332, "STAIR HALL", { cls: "bp-label", size: 10.6 })]
+    }
     },
     "godfather": {
       id: "godfather", group: "historic", area: 6248, stories: 3, finish: "complete", shape: "angles", site: "easy",
@@ -101,33 +237,25 @@
       bpTitle: "OPENFRAME / SAMPLE / THE GODFATHER HOUSE", bpRight: "6,248 SQ FT / 3 STORIES",
       dimBottom: "≈55'-0\"", dimLeft: "≈38'-0\"",
       alt: "Concept blueprint for a three-story Tudor manor inspired by the Godfather house, with living, dining, library, kitchen, grand hall, porch, and pool.",
-      art: [
-        '<path d="M280 410V450H360V410" fill="none" stroke="#1547d8" stroke-width="4"/>',
-        '<g fill="none" stroke="#1547d8" stroke-linejoin="miter">',
-        '<rect x="120" y="70" width="400" height="340" stroke-width="4"/>',
-        '<path d="M270 70V410M370 70V410M120 240H270M370 240H520M190 240V410M450 240V410" stroke-width="2.5"/>',
-        '</g>',
-        '<g fill="none" stroke="#8ea6ff" stroke-width="7">',
-        '<path d="M150 70H230M410 70H490M120 130V210M520 130V210M120 300V370M520 300V370M170 410H240M400 410H470"/>',
-        '</g>',
-        '<rect x="548" y="306" width="64" height="76" rx="24" fill="#8ea6ff" fill-opacity=".32" stroke="#1547d8" stroke-width="2"/>',
-        '<path d="M86 450H520" fill="none" stroke="#ff5722" stroke-width="1.3" stroke-dasharray="6 5"/>',
-        '<g fill="#f2f6fb"><rect x="302" y="446" width="36" height="8"/></g>',
-        '<g fill="none" stroke="#ff5722" stroke-width="1.8"><path d="M302 450a36 36 0 0 1 36-36M302 450v-36"/></g>',
-        svgText(136, 124, 'LIVING', 14.5),
-        svgText(136, 142, "24'-0\" × 18'-0\"", 9.6, 'bp-sub', null, '#5f6560', 400, 0.5),
-        svgText(136, 300, 'DINING', 14.5),
-        svgText(136, 318, "15'-0\" × 17'-0\"", 9.6, 'bp-sub', null, '#5f6560', 400, 0.5),
-        svgText(386, 124, 'LIBRARY', 14.5),
-        svgText(386, 142, "19'-0\" × 18'-0\"", 9.6, 'bp-sub', null, '#5f6560', 400, 0.5),
-        svgText(386, 300, 'KITCHEN', 14.5),
-        svgText(386, 318, "15'-0\" × 17'-0\"", 9.6, 'bp-sub', null, '#5f6560', 400, 0.5),
-        svgText(320, 156, 'GRAND HALL', 10.2, 'bp-label', 'middle'),
-        svgText(320, 174, 'ENTRY', 9.2, 'bp-sub', 'middle', '#5f6560', 400, 0.6),
-        svgText(320, 304, 'FOYER', 10.6, 'bp-label', 'middle'),
-        svgText(320, 436, 'PORCH', 9.2, 'bp-sub', 'middle', '#5f6560', 400, 0.7),
-        svgText(580, 402, 'POOL', 9.6, 'bp-sub', 'middle', '#1547d8', 500, 0.8)
-      ].join('')
+      plan: {
+      shell: [{ r: [120, 70, 400, 340] }, { p: [[280, 410], [280, 450], [360, 450], [360, 410]] }],
+      zones: [{ r: [548, 306, 64, 76], rx: 24, kind: "pool" }],
+      rooms: [
+        room(120, 70, 150, 170, "LIVING", "24'-0\" × 18'-0\""),
+        room(370, 70, 150, 170, "LIBRARY", "19'-0\" × 18'-0\""),
+        room(120, 240, 150, 170, "DINING", "15'-0\" × 17'-0\""),
+        room(370, 240, 150, 170, "KITCHEN", "15'-0\" × 17'-0\""),
+        { r: [270, 70, 100, 340], wall: false, name: "GRAND HALL", sub: "ENTRY", at: [320, 156] }
+      ],
+      windows: [[150, 70, 230, 70], [410, 70, 490, 70], [120, 130, 120, 210], [520, 130, 520, 210], [120, 300, 120, 370], [520, 300, 520, 370], [170, 410, 240, 410], [400, 410, 470, 410]],
+      doors: [door(302, 450, "ne", 36)],
+      extras: ['<path d="M86 450H520" fill="none" stroke="#ff5722" stroke-width="1.3" stroke-dasharray="6 5"/>'],
+      notes: [
+        note(320, 304, "FOYER", { cls: "bp-label", size: 10.6 }),
+        note(358, 437, "PORCH", { anchor: "end", size: 8.8 }),
+        note(580, 402, "POOL", { color: "#1547d8", weight: 500, spacing: 0.8 })
+      ]
+    }
     },
     "gamble": {
       id: "gamble", group: "historic", area: 8100, stories: 2, finish: "complete", shape: "complex", site: "easy",
@@ -139,33 +267,21 @@
       bpTitle: "OPENFRAME / SAMPLE / GAMBLE HOUSE", bpRight: "8,100 SQ FT / 2 STORIES",
       dimBottom: "≈75'-0\"", dimLeft: "≈54'-0\"",
       alt: "Concept blueprint for a two-story Arts and Crafts house inspired by the Gamble House, with living, dining, library, kitchen, hall, and sleeping porch.",
-      art: [
-        '<path d="M100 100H500V140H620V300H500V430H160V480H100Z" fill="#1547d8" fill-opacity=".05"/>',
-        '<g fill="none" stroke="#1547d8" stroke-linejoin="miter">',
-        '<path d="M100 100H500V140H620V300H500V430H160V480H100Z" stroke-width="4"/>',
-        '<path d="M270 100V430M350 100V430M100 250H270M350 300H500" stroke-width="2.5"/>',
-        '</g>',
-        '<g fill="none" stroke="#8ea6ff" stroke-width="7">',
-        '<path d="M138 100H236M392 100H478M100 150V220M100 318V392M620 178V252M220 430H270M370 430H462"/>',
-        '</g>',
-        '<g fill="#f2f6fb"><rect x="116" y="476" width="28" height="8"/></g>',
-        '<g fill="none" stroke="#ff5722" stroke-width="1.8">',
-        '<path d="M116 480a28 28 0 0 1 28-28M116 480v-28"/>',
-        '<path d="M160 430h42M500 262h40" stroke-width="1.5" stroke-dasharray="6 5"/>',
-        '</g>',
-        svgText(120, 142, 'LIVING', 14.5),
-        svgText(120, 160, "22'-0\" × 19'-0\"", 9.6, 'bp-sub', null, '#5f6560', 400, 0.5),
-        svgText(120, 302, 'DINING', 14.5),
-        svgText(120, 320, "22'-0\" × 19'-0\"", 9.6, 'bp-sub', null, '#5f6560', 400, 0.5),
-        svgText(370, 142, 'LIBRARY', 14.5),
-        svgText(370, 160, "19'-0\" × 20'-0\"", 9.6, 'bp-sub', null, '#5f6560', 400, 0.5),
-        svgText(370, 334, 'KITCHEN', 14.5),
-        svgText(370, 352, "19'-0\" × 13'-0\"", 9.6, 'bp-sub', null, '#5f6560', 400, 0.5),
-        svgText(310, 196, 'HALL', 11.4, 'bp-label', 'middle'),
-        svgText(310, 214, 'STAIR', 9.2, 'bp-sub', 'middle', '#5f6560', 400, 0.6),
-        svgText(560, 214, 'SLEEPING', 11.2, 'bp-label', 'middle'),
-        svgText(560, 230, 'PORCH', 9.2, 'bp-sub', 'middle', '#5f6560', 400, 0.6)
-      ].join('')
+      plan: {
+      shell: { p: [[100, 100], [500, 100], [500, 140], [620, 140], [620, 300], [500, 300], [500, 430], [160, 430], [160, 480], [100, 480]] },
+      zones: [{ p: [[100, 100], [500, 100], [500, 140], [620, 140], [620, 300], [500, 300], [500, 430], [160, 430], [160, 480], [100, 480]], kind: "tint" }],
+      rooms: [
+        room(100, 100, 170, 150, "LIVING", "22'-0\" × 19'-0\""),
+        room(100, 250, 170, 180, "DINING", "22'-0\" × 19'-0\""),
+        room(350, 100, 150, 200, "LIBRARY", "19'-0\" × 20'-0\""),
+        room(350, 300, 150, 130, "KITCHEN", "19'-0\" × 13'-0\""),
+        { r: [270, 100, 80, 330], wall: false, name: "HALL", sub: "STAIR", at: [310, 196] },
+        { r: [500, 140, 120, 160], wall: false, name: "SLEEPING PORCH", at: [560, 214] }
+      ],
+      windows: [[138, 100, 236, 100], [392, 100, 478, 100], [100, 150, 100, 220], [100, 318, 100, 392], [620, 178, 620, 252], [220, 430, 270, 430], [370, 430, 462, 430]],
+      doors: [door(116, 480, "ne", 28)],
+      extras: ['<path d="M160 430h42M500 262h40" fill="none" stroke="#ff5722" stroke-width="1.5" stroke-dasharray="6 5"/>']
+    }
     },
     "twin-palms": {
       id: "twin-palms", group: "historic", area: 4500, stories: 1, finish: "complete", shape: "angles", site: "easy",
@@ -177,31 +293,25 @@
       bpTitle: "OPENFRAME / SAMPLE / TWIN PALMS", bpRight: "4,500 SQ FT / 1 STORY",
       dimBottom: "≈68'-0\"", dimLeft: "≈44'-0\"",
       alt: "Concept blueprint for a one-story desert-modern house inspired by Twin Palms, with living, dining, kitchen, study, bedroom, and a piano-shaped pool.",
-      art: [
-        '<rect x="470" y="330" width="88" height="86" rx="20" fill="#8ea6ff" fill-opacity=".32" stroke="#1547d8" stroke-width="2"/>',
-        '<g fill="none" stroke="#1547d8" stroke-linejoin="miter">',
-        '<rect x="120" y="100" width="330" height="330" stroke-width="4"/>',
-        '<path d="M285 100V430M285 265H450M285 335H450" stroke-width="2.5"/>',
-        '</g>',
-        '<g fill="none" stroke="#8ea6ff" stroke-width="7">',
-        '<path d="M160 100H260M310 100H420M120 140V230M120 300V390M450 140V230M450 300V390"/>',
-        '</g>',
-        '<g fill="none" stroke="#ff5722" stroke-width="1.8">',
-        '<path d="M285 180h36M285 180v36M285 380h36M285 380v36"/>',
-        '</g>',
-        svgText(134, 138, 'LIVING', 14.2),
-        svgText(134, 155, 'opens to pool', 9.2, 'bp-sub', null, '#5f6560', 400, 0.4),
-        svgText(134, 302, 'DINING', 14.2),
-        svgText(134, 319, "18'-0\" × 16'-0\"", 9.6, 'bp-sub', null, '#5f6560', 400, 0.5),
-        svgText(300, 138, 'KITCHEN', 13.4),
-        svgText(300, 155, 'flat roof', 9.2, 'bp-sub', null, '#5f6560', 400, 0.4),
-        svgText(300, 300, 'STUDY', 14.2),
-        svgText(300, 372, 'BED 01', 13.8),
-        svgText(514, 360, 'POOL', 10.4, 'bp-sub', 'middle', '#1547d8', 500, 0.8),
-        svgText(514, 377, 'piano shape', 8.8, 'bp-sub', 'middle', '#5f6560', 400, 0.4),
-        svgText(528, 78, 'PATIO / TWO PALMS', 9.2, 'bp-note', 'middle', '#5f6560', 400, 0.6),
-        svgText(360, 462, 'GUEST WING / CARPORT', 9.2, 'bp-note', 'middle', '#5f6560', 400, 0.6)
-      ].join('')
+      plan: {
+      shell: { r: [120, 100, 330, 330] },
+      zones: [{ r: [470, 330, 88, 86], rx: 20, kind: "pool" }],
+      rooms: [
+        { r: [120, 100, 165, 165], wall: false, name: "LIVING", sub: "opens to pool", at: [134, 138], anchor: "start" },
+        { r: [120, 265, 165, 165], wall: false, name: "DINING", sub: "18'-0\" × 16'-0\"", at: [134, 302], anchor: "start" },
+        room(285, 100, 165, 165, "KITCHEN", "flat roof"),
+        room(285, 265, 165, 70, "STUDY"),
+        room(285, 335, 165, 95, "BED 01")
+      ],
+      windows: [[160, 100, 260, 100], [310, 100, 420, 100], [120, 140, 120, 230], [120, 300, 120, 390], [450, 140, 450, 230], [450, 300, 450, 390]],
+      extras: ['<path d="M285 180h36M285 180v36M285 380h36M285 380v36" fill="none" stroke="#ff5722" stroke-width="1.8"/>'],
+      notes: [
+        note(514, 360, "POOL", { color: "#1547d8", weight: 500, spacing: 0.8 }),
+        note(514, 377, "piano shape", { spacing: 0.4 }),
+        note(528, 78, "PATIO / TWO PALMS"),
+        note(360, 462, "GUEST WING / CARPORT")
+      ]
+    }
     },
     "honeymoon-hideaway": {
       id: "honeymoon-hideaway", group: "historic", area: 4695, stories: 3, finish: "complete", shape: "complex", site: "easy",
@@ -213,32 +323,28 @@
       bpTitle: "OPENFRAME / SAMPLE / HONEYMOON", bpRight: "4,695 SQ FT / 3 STORIES",
       dimBottom: "≈66'-0\"", dimLeft: "≈50'-0\"",
       alt: "Concept blueprint for a three-level circular house inspired by the Honeymoon Hideaway, with round rooms around a central living room and fireplace, plus a pool.",
-      art: [
-        '<path d="M532 86L598 112L586 170L518 162L502 112Z" fill="#8ea6ff" fill-opacity=".32" stroke="#1547d8" stroke-width="2"/>',
-        '<g fill="#1547d8" fill-opacity=".05" stroke="#1547d8" stroke-width="4">',
-        '<circle cx="350" cy="255" r="92"/>',
-        '<circle cx="350" cy="142" r="58"/>',
-        '<circle cx="204" cy="318" r="68"/>',
-        '<circle cx="496" cy="318" r="68"/>',
-        '<circle cx="350" cy="414" r="48"/>',
-        '</g>',
-        '<g fill="none" stroke="#ff5722" stroke-width="1.8">',
-        '<circle cx="350" cy="255" r="12"/>',
-        '<path d="M338 255h24M350 243v24"/>',
-        '</g>',
-        svgText(350, 240, 'LIVING', 13.6, 'bp-label', 'middle'),
-        svgText(350, 282, 'FIREPLACE', 8.8, 'bp-sub', 'middle', '#5f6560', 400, 0.5),
-        svgText(350, 130, 'KITCHEN', 11.2, 'bp-label', 'middle'),
-        svgText(350, 146, 'round island', 8.6, 'bp-sub', 'middle', '#5f6560', 400, 0.4),
-        svgText(204, 312, 'OWNER SUITE', 10.6, 'bp-label', 'middle'),
-        svgText(204, 328, 'view deck', 8.8, 'bp-sub', 'middle', '#5f6560', 400, 0.4),
-        svgText(496, 312, 'GUEST SUITE', 10.6, 'bp-label', 'middle'),
-        svgText(496, 328, 'bath', 8.8, 'bp-sub', 'middle', '#5f6560', 400, 0.4),
-        svgText(350, 412, 'ENTRY', 10.2, 'bp-label', 'middle'),
-        svgText(550, 134, 'POOL', 9.2, 'bp-sub', 'middle', '#1547d8', 500, 0.8),
-        svgText(178, 88, '4 ROUND ROOMS', 9.2, 'bp-note', 'middle', '#5f6560', 400, 0.6),
-        svgText(178, 102, 'WINGED ROOF', 9.2, 'bp-note', 'middle', '#5f6560', 400, 0.6)
-      ].join('')
+      plan: {
+      shell: [{ c: [350, 255, 92] }, { c: [350, 142, 58] }, { c: [204, 318, 68] }, { c: [496, 318, 68] }, { c: [350, 414, 48] }],
+      zones: [
+        { c: [350, 255, 92], kind: "tint" }, { c: [350, 142, 58], kind: "tint" }, { c: [204, 318, 68], kind: "tint" },
+        { c: [496, 318, 68], kind: "tint" }, { c: [350, 414, 48], kind: "tint" },
+        { p: [[532, 86], [598, 112], [586, 170], [518, 162], [502, 112]], kind: "pool" }
+      ],
+      rooms: [
+        { c: [350, 255, 92], wall: false, name: "LIVING", at: [350, 240] },
+        { c: [350, 142, 58], wall: false, name: "KITCHEN", sub: "round island", at: [350, 130] },
+        { c: [204, 318, 68], wall: false, name: "OWNER SUITE", sub: "view deck", at: [204, 312] },
+        { c: [496, 318, 68], wall: false, name: "GUEST SUITE", sub: "bath", at: [496, 312] },
+        { c: [350, 414, 48], wall: false, name: "ENTRY", at: [350, 412] }
+      ],
+      extras: ['<g fill="none" stroke="#ff5722" stroke-width="1.8"><circle cx="350" cy="255" r="12"/><path d="M338 255h24M350 243v24"/></g>'],
+      notes: [
+        note(350, 282, "FIREPLACE", { size: 8.8, spacing: 0.5 }),
+        note(550, 134, "POOL", { color: "#1547d8", weight: 500, spacing: 0.8 }),
+        note(178, 88, "4 ROUND ROOMS"),
+        note(178, 102, "WINGED ROOF")
+      ]
+    }
     },
     "monroe-house": {
       id: "monroe-house", group: "historic", area: 2624, stories: 1, finish: "complete", shape: "ortho", site: "easy",
@@ -250,36 +356,30 @@
       bpTitle: "OPENFRAME / SAMPLE / MONROE HOUSE", bpRight: "2,624 SQ FT / 1 STORY",
       dimBottom: "≈52'-0\"", dimLeft: "≈34'-0\"",
       alt: "Concept blueprint for a one-story Spanish Colonial Revival house inspired by Marilyn Monroe's Brentwood home, with living, dining, kitchen, three bedrooms, a bath, a courtyard, and a pool.",
-      art: [
-        '<rect x="350" y="424" width="220" height="44" rx="20" fill="#8ea6ff" fill-opacity=".32" stroke="#1547d8" stroke-width="2"/>',
-        '<path d="M110 100H580V290H450V400H110Z" fill="#1547d8" fill-opacity=".05"/>',
-        '<g fill="none" stroke="#1547d8" stroke-linejoin="miter">',
-        '<path d="M110 100H580V290H450V400H110Z" stroke-width="4"/>',
-        '<path d="M290 100V400M290 250H450M290 325H450M450 290V400M450 345H580" stroke-width="2.5"/>',
-        '</g>',
-        '<g fill="none" stroke="#8ea6ff" stroke-width="7">',
-        '<path d="M150 100H250M320 100H400M500 100H560M110 140V220M110 300V370M580 310V370M320 400H420"/>',
-        '</g>',
-        '<g fill="none" stroke="#ff5722" stroke-width="1.8">',
-        '<path d="M290 170h32M290 170v32M450 180a36 36 0 0 1 36 36M450 216v-36" stroke-width="1.5"/>',
-        '<path d="M132 322h32v32h-32z"/>',
-        '</g>',
-        '<g fill="#f2f6fb"><rect x="292" y="396" width="36" height="8"/></g>',
-        '<g fill="none" stroke="#ff5722" stroke-width="1.8"><path d="M292 400a36 36 0 0 1 36-36M292 400v-36"/></g>',
-        svgText(124, 138, 'LIVING', 14.2),
-        svgText(124, 155, 'fireplace', 9.2, 'bp-sub', null, '#5f6560', 400, 0.4),
-        svgText(124, 292, 'DINING', 14.2),
-        svgText(124, 309, "18'-0\" × 15'-0\"", 9.6, 'bp-sub', null, '#5f6560', 400, 0.5),
-        svgText(304, 138, 'KITCHEN', 13.4),
-        svgText(304, 262, 'BED 01', 13.4),
-        svgText(304, 352, 'BED 02', 13.4),
-        svgText(515, 326, 'BED 03', 11.2, 'bp-label', 'middle'),
-        svgText(515, 380, 'BATH', 10.8, 'bp-label', 'middle'),
-        svgText(518, 190, 'COURTYARD', 11.6, 'bp-label', 'middle'),
-        svgText(518, 207, 'open to sky', 8.8, 'bp-sub', 'middle', '#5f6560', 400, 0.4),
-        svgText(460, 452, 'POOL', 10.4, 'bp-sub', 'middle', '#1547d8', 500, 0.8),
-        svgText(346, 78, 'TERRACOTTA ROOF / ARCHED ENTRY', 9.2, 'bp-note', 'middle', '#5f6560', 400, 0.6)
-      ].join('')
+      plan: {
+      shell: { p: [[110, 100], [580, 100], [580, 290], [450, 290], [450, 400], [110, 400]] },
+      zones: [
+        { p: [[110, 100], [580, 100], [580, 290], [450, 290], [450, 400], [110, 400]], kind: "tint" },
+        { r: [350, 424, 220, 44], rx: 20, kind: "pool" }
+      ],
+      rooms: [
+        { r: [110, 100, 180, 150], wall: false, name: "LIVING", sub: "fireplace", at: [124, 138], anchor: "start" },
+        { r: [110, 250, 180, 150], wall: false, name: "DINING", sub: "18'-0\" × 15'-0\"", at: [124, 292], anchor: "start" },
+        room(290, 100, 160, 150, "KITCHEN"),
+        room(290, 250, 160, 75, "BED 01"),
+        room(290, 325, 160, 75, "BED 02"),
+        room(450, 290, 130, 55, "BED 03"),
+        room(450, 345, 130, 55, "BATH"),
+        { r: [450, 100, 130, 190], wall: false, name: "COURTYARD", sub: "open to sky", at: [518, 190] }
+      ],
+      windows: [[150, 100, 250, 100], [320, 100, 400, 100], [500, 100, 560, 100], [110, 140, 110, 220], [110, 300, 110, 370], [580, 310, 580, 370], [320, 400, 420, 400]],
+      doors: [door(292, 400, "ne", 36)],
+      extras: ['<path d="M290 170h32M290 170v32M450 180a36 36 0 0 1 36 36M450 216v-36" fill="none" stroke="#ff5722" stroke-width="1.8"/><rect x="132" y="322" width="32" height="32" fill="none" stroke="#ff5722" stroke-width="1.8"/>'],
+      notes: [
+        note(460, 452, "POOL", { color: "#1547d8", weight: 500, spacing: 0.8 }),
+        note(346, 78, "TERRACOTTA ROOF / ARCHED ENTRY")
+      ]
+    }
     },
     "nat-king-cole": {
       id: "nat-king-cole", group: "historic", area: 6800, stories: 2, finish: "complete", shape: "angles", site: "easy",
@@ -291,31 +391,20 @@
       bpTitle: "OPENFRAME / SAMPLE / COLE HOUSE", bpRight: "6,800 SQ FT / 2 STORIES",
       dimBottom: "≈64'-0\"", dimLeft: "≈46'-0\"",
       alt: "Concept blueprint for a two-story brick Tudor house inspired by Nat King Cole's Hancock Park home, with living, dining, library, kitchen, great hall, stair hall, and porch.",
-      art: [
-        '<path d="M288 430V462H412V430" fill="none" stroke="#1547d8" stroke-width="4"/>',
-        '<g fill="none" stroke="#1547d8" stroke-linejoin="miter">',
-        '<rect x="110" y="80" width="480" height="350" stroke-width="4"/>',
-        '<path d="M250 80V430M430 80V430M110 250H250M430 250H590M250 330H430" stroke-width="2.5"/>',
-        '</g>',
-        '<g fill="none" stroke="#8ea6ff" stroke-width="7">',
-        '<path d="M150 80H220M470 80H550M110 130V210M110 300V380M590 300V380M470 430H540"/>',
-        '</g>',
-        '<g fill="#f2f6fb"><rect x="332" y="426" width="36" height="8"/></g>',
-        '<g fill="none" stroke="#ff5722" stroke-width="1.8"><path d="M332 430a36 36 0 0 1 36-36M332 430v-36"/></g>',
-        svgText(126, 134, 'LIVING', 14.2),
-        svgText(126, 151, 'fireplace', 9.2, 'bp-sub', null, '#5f6560', 400, 0.4),
-        svgText(126, 304, 'DINING', 14.2),
-        svgText(126, 321, "22'-0\" × 18'-0\"", 9.6, 'bp-sub', null, '#5f6560', 400, 0.5),
-        svgText(446, 134, 'LIBRARY', 14.2),
-        svgText(446, 151, 'panelled study', 9.2, 'bp-sub', null, '#5f6560', 400, 0.4),
-        svgText(446, 304, 'KITCHEN', 14.2),
-        svgText(446, 321, 'service stair', 9.2, 'bp-sub', null, '#5f6560', 400, 0.4),
-        svgText(340, 140, 'GREAT HALL', 12.4, 'bp-label', 'middle'),
-        svgText(340, 157, 'double height', 8.8, 'bp-sub', 'middle', '#5f6560', 400, 0.5),
-        svgText(340, 296, 'STAIR HALL', 11.2, 'bp-label', 'middle'),
-        svgText(340, 364, 'PORCH', 11.4, 'bp-label', 'middle'),
-        svgText(340, 381, 'front entry', 8.8, 'bp-sub', 'middle', '#5f6560', 400, 0.5)
-      ].join('')
+      plan: {
+      shell: [{ r: [110, 80, 480, 350] }, { p: [[288, 430], [288, 462], [412, 462], [412, 430]] }],
+      rooms: [
+        room(110, 80, 140, 170, "LIVING", "fireplace"),
+        room(110, 250, 140, 180, "DINING", "22'-0\" × 18'-0\""),
+        room(430, 80, 160, 170, "LIBRARY", "panelled study"),
+        room(430, 250, 160, 180, "KITCHEN", "service stair"),
+        { r: [250, 80, 180, 250], wall: false, name: "GREAT HALL", sub: "double height", at: [340, 140] },
+        room(250, 330, 180, 100, "PORCH", "front entry")
+      ],
+      windows: [[150, 80, 220, 80], [470, 80, 550, 80], [110, 130, 110, 210], [110, 300, 110, 380], [590, 300, 590, 380], [470, 430, 540, 430]],
+      doors: [door(332, 430, "ne", 36)],
+      notes: [note(340, 296, "STAIR HALL", { cls: "bp-label", size: 11.2 })]
+    }
     },
     "dinah-shore": {
       id: "dinah-shore", group: "historic", area: 7022, stories: 1, finish: "complete", shape: "ortho", site: "easy",
@@ -327,38 +416,33 @@
       bpTitle: "OPENFRAME / SAMPLE / DINAH SHORE", bpRight: "7,022 SQ FT / 1 STORY",
       dimBottom: "≈88'-0\"", dimLeft: "≈54'-0\"",
       alt: "Concept blueprint for a one-story desert-modern estate inspired by Dinah Shore's Palm Springs house, with living, dining and bar, kitchen, three bedrooms, an entry, a pool, and a tennis court.",
-      art: [
-        '<rect x="500" y="120" width="94" height="106" rx="8" fill="#8ea6ff" fill-opacity=".32" stroke="#1547d8" stroke-width="2"/>',
-        '<rect x="490" y="262" width="104" height="156" fill="#1547d8" fill-opacity=".04" stroke="#1547d8" stroke-width="2"/>',
-        '<path d="M490 340H594" fill="none" stroke="#ff5722" stroke-width="1.5" stroke-dasharray="6 5"/>',
-        '<path d="M100 100H470V400H100Z" fill="#1547d8" fill-opacity=".05"/>',
-        '<g fill="none" stroke="#1547d8" stroke-linejoin="miter">',
-        '<rect x="100" y="100" width="370" height="300" stroke-width="4"/>',
-        '<path d="M280 100V400M100 270H280M400 100V400M280 220H400M280 300H400M400 200H470M400 300H470" stroke-width="2.5"/>',
-        '</g>',
-        '<g fill="none" stroke="#8ea6ff" stroke-width="7">',
-        '<path d="M150 100H230M300 100H370M420 100H455M100 140V230M100 300V370M470 130V180M470 320V380M420 400H455"/>',
-        '</g>',
-        '<g fill="#f2f6fb"><rect x="322" y="396" width="36" height="8"/></g>',
-        '<g fill="none" stroke="#ff5722" stroke-width="1.8"><path d="M322 400a36 36 0 0 1 36-36M322 400v-36"/></g>',
-        svgText(116, 140, 'LIVING', 13.8),
-        svgText(116, 157, 'sunken / glass wall', 9.2, 'bp-sub', null, '#5f6560', 400, 0.4),
-        svgText(116, 304, 'DINING + BAR', 13.4),
-        svgText(116, 321, 'opens to pool', 9.2, 'bp-sub', null, '#5f6560', 400, 0.4),
-        svgText(294, 140, 'KITCHEN', 13.4),
-        svgText(294, 157, 'flat roof', 9.2, 'bp-sub', null, '#5f6560', 400, 0.4),
-        svgText(340, 258, 'BED 01', 11.6, 'bp-label', 'middle'),
-        svgText(340, 274, 'pool side', 8.8, 'bp-sub', 'middle', '#5f6560', 400, 0.4),
-        svgText(340, 344, 'ENTRY', 11.2, 'bp-label', 'middle'),
-        svgText(340, 359, 'front door', 8.8, 'bp-sub', 'middle', '#5f6560', 400, 0.4),
-        svgText(435, 154, 'BED 02', 10.2, 'bp-label', 'middle'),
-        svgText(435, 250, 'BED 03', 10.2, 'bp-label', 'middle'),
-        svgText(435, 354, 'BATH', 10.6, 'bp-label', 'middle'),
-        svgText(547, 178, 'POOL', 10.4, 'bp-sub', 'middle', '#1547d8', 500, 0.8),
-        svgText(542, 318, 'TENNIS', 9.2, 'bp-sub', 'middle', '#1547d8', 500, 0.7),
-        svgText(542, 368, 'COURT', 9.2, 'bp-sub', 'middle', '#1547d8', 500, 0.7),
-        svgText(300, 78, 'DEEP OVERHANG / STEEL POSTS', 9.2, 'bp-note', 'middle', '#5f6560', 400, 0.6)
-      ].join('')
+      plan: {
+      shell: { r: [100, 100, 370, 300] },
+      zones: [
+        { r: [100, 100, 370, 300], kind: "tint" },
+        { r: [500, 120, 94, 106], rx: 8, kind: "pool" },
+        { r: [490, 262, 104, 156], kind: "tennis" }
+      ],
+      rooms: [
+        room(100, 100, 180, 170, "LIVING", "sunken / glass wall"),
+        room(100, 270, 180, 130, "DINING + BAR", "opens to pool"),
+        room(280, 100, 120, 120, "KITCHEN", "flat roof"),
+        room(280, 220, 120, 80, "BED 01", "pool side"),
+        room(280, 300, 120, 100, "ENTRY", "front door"),
+        room(400, 100, 70, 100, "BED 02"),
+        room(400, 200, 70, 100, "BED 03"),
+        room(400, 300, 70, 100, "BATH")
+      ],
+      windows: [[150, 100, 230, 100], [300, 100, 370, 100], [420, 100, 455, 100], [100, 140, 100, 230], [100, 300, 100, 370], [470, 130, 470, 180], [470, 320, 470, 380], [420, 400, 455, 400]],
+      doors: [door(322, 400, "ne", 36)],
+      extras: ['<path d="M490 340H594" fill="none" stroke="#ff5722" stroke-width="1.5" stroke-dasharray="6 5"/>'],
+      notes: [
+        note(547, 178, "POOL", { color: "#1547d8", weight: 500, spacing: 0.8 }),
+        note(542, 318, "TENNIS", { color: "#1547d8", weight: 500, spacing: 0.7 }),
+        note(542, 368, "COURT", { color: "#1547d8", weight: 500, spacing: 0.7 }),
+        note(300, 78, "DEEP OVERHANG / STEEL POSTS")
+      ]
+    }
     },
     "bing-crosby": {
       id: "bing-crosby", group: "historic", area: 7132, stories: 2, finish: "complete", shape: "ortho", site: "easy",
@@ -370,30 +454,20 @@
       bpTitle: "OPENFRAME / SAMPLE / BING CROSBY", bpRight: "7,132 SQ FT / 2 STORIES",
       dimBottom: "≈66'-0\"", dimLeft: "≈42'-0\"",
       alt: "Concept blueprint for a two-story Colonial Revival house inspired by Bing Crosby's Toluca Lake estate, with living, dining, entry hall, stair, library, billiards room, and den.",
-      art: [
-        '<g fill="none" stroke="#1547d8" stroke-linejoin="miter">',
-        '<rect x="130" y="100" width="440" height="320" stroke-width="4"/>',
-        '<path d="M300 100V420M400 100V420M130 260H300M400 260H570M300 250H400M485 260V420" stroke-width="2.5"/>',
-        '</g>',
-        '<g fill="none" stroke="#8ea6ff" stroke-width="7">',
-        '<path d="M170 100H240M430 100H530M130 150V220M130 300V370M570 310V370M170 420H260M420 420H460"/>',
-        '</g>',
-        '<g fill="#f2f6fb"><rect x="332" y="416" width="36" height="8"/></g>',
-        '<g fill="none" stroke="#ff5722" stroke-width="1.8"><path d="M332 420a36 36 0 0 1 36-36M332 420v-36"/></g>',
-        svgText(144, 142, 'LIVING', 14.2),
-        svgText(144, 159, 'marble fireplace', 9.2, 'bp-sub', null, '#5f6560', 400, 0.4),
-        svgText(144, 304, 'DINING', 14.2),
-        svgText(144, 321, "20'-0\" × 18'-0\"", 9.6, 'bp-sub', null, '#5f6560', 400, 0.5),
-        svgText(350, 148, 'ENTRY HALL', 11.6, 'bp-label', 'middle'),
-        svgText(350, 165, 'center hall', 8.8, 'bp-sub', 'middle', '#5f6560', 400, 0.5),
-        svgText(350, 300, 'STAIR', 11.8, 'bp-label', 'middle'),
-        svgText(350, 317, 'to 6 bedrooms', 8.8, 'bp-sub', 'middle', '#5f6560', 400, 0.5),
-        svgText(490, 142, 'LIBRARY', 14.2, 'bp-label', 'middle'),
-        svgText(490, 159, 'five fireplaces', 8.8, 'bp-sub', 'middle', '#5f6560', 400, 0.5),
-        svgText(442, 306, 'BILLIARDS', 10.2, 'bp-label', 'middle'),
-        svgText(527, 306, 'DEN', 11.2, 'bp-label', 'middle'),
-        svgText(527, 324, 'wet bar', 8.8, 'bp-sub', 'middle', '#5f6560', 400, 0.4)
-      ].join('')
+      plan: {
+      shell: { r: [130, 100, 440, 320] },
+      rooms: [
+        room(130, 100, 170, 160, "LIVING", "marble fireplace"),
+        room(130, 260, 170, 160, "DINING", "20'-0\" × 18'-0\""),
+        room(300, 100, 100, 150, "ENTRY HALL", "center hall"),
+        room(300, 250, 100, 170, "STAIR", "to 6 bedrooms"),
+        room(400, 100, 170, 160, "LIBRARY", "five fireplaces"),
+        room(400, 260, 85, 160, "BILLIARDS"),
+        room(485, 260, 85, 160, "DEN", "wet bar")
+      ],
+      windows: [[170, 100, 240, 100], [430, 100, 530, 100], [130, 150, 130, 220], [130, 300, 130, 370], [570, 310, 570, 370], [170, 420, 260, 420], [420, 420, 460, 420]],
+      doors: [door(332, 420, "ne", 36)]
+    }
     },
     "breakwater": {
       id: "breakwater", group: "future", area: 2100, stories: 2, finish: "complete", shape: "complex", site: "remote",
@@ -404,29 +478,26 @@
       bpTitle: "OPENFRAME / CONCEPT / BREAKWATER 2100", bpRight: "2,100 SQ FT / 2 STORIES",
       dimBottom: "≈45'-0\"", dimLeft: "≈24'-0\"",
       alt: "Concept blueprint for Breakwater 2100, a private two-story ocean house on a hydrofoil platform with an owner suite, guest suite, bath, kitchen, a glass living prow, and a tidal deck.",
-      art: [
-        '<path d="M84 260L184 116H498L636 260L498 404H184Z" fill="none" stroke="#ff5722" stroke-width="1.5" stroke-dasharray="7 6"/>',
-        '<path d="M520 140L620 260L520 380Z" fill="#1547d8" fill-opacity=".08"/>',
-        '<g fill="none" stroke="#1547d8" stroke-linejoin="miter">',
-        '<path d="M100 140H520L620 260L520 380H100Z" stroke-width="4"/>',
-        '<path d="M250 140V380M430 140V380M100 260H430" stroke-width="2.5"/>',
-        '</g>',
-        '<g fill="none" stroke="#8ea6ff" stroke-width="6">',
-        '<path d="M526 148L612 260L526 372M130 140H210M130 380H210"/>',
-        '</g>',
-        '<g fill="#f2f6fb"><rect x="246" y="290" width="8" height="32"/><rect x="426" y="170" width="8" height="32"/></g>',
-        '<g fill="none" stroke="#ff5722" stroke-width="1.8"><path d="M250 290h-32M250 290v-32M430 170h32M430 170v32"/></g>',
-        svgText(360, 106, 'HYDROFOIL PLATFORM / SOLAR WING', 9.2, 'bp-note', 'middle', '#5f6560', 400, 0.6),
-        svgText(118, 196, 'OWNER SUITE', 11.2),
-        svgText(118, 212, 'private deck', 8.8, 'bp-sub', null, '#5f6560', 400, 0.4),
-        svgText(118, 322, 'GUEST SUITE', 11.2),
-        svgText(118, 338, 'private deck', 8.8, 'bp-sub', null, '#5f6560', 400, 0.4),
-        svgText(266, 196, 'BATH', 11.2),
-        svgText(266, 330, 'KITCHEN', 11.2),
-        svgText(498, 254, 'LIVING', 14.2, 'bp-label', 'middle'),
-        svgText(498, 271, 'GLASS PROW', 9.2, 'bp-sub', 'middle', '#5f6560', 400, 0.6),
-        svgText(360, 432, 'TIDAL DECK / LIFTS ABOVE CHOP', 9.2, 'bp-note', 'middle', '#b43a10', 500, 0.6)
-      ].join('')
+      plan: {
+      shell: { p: [[100, 140], [520, 140], [620, 260], [520, 380], [100, 380]] },
+      zones: [
+        { p: [[520, 140], [620, 260], [520, 380]], kind: "prow" },
+        { p: [[84, 260], [184, 116], [498, 116], [636, 260], [498, 404], [184, 404]], kind: "dashed" }
+      ],
+      rooms: [
+        room(100, 140, 150, 120, "OWNER SUITE", "private deck"),
+        room(100, 260, 150, 120, "GUEST SUITE", "private deck"),
+        room(250, 140, 180, 120, "BATH"),
+        room(250, 260, 180, 120, "KITCHEN"),
+        { p: [[430, 140], [520, 140], [620, 260], [520, 380], [430, 380]], wall: false, name: "LIVING", sub: "GLASS PROW", at: [498, 254] }
+      ],
+      windows: [[526, 148, 612, 260], [612, 260, 526, 372], [130, 140, 210, 140], [130, 380, 210, 380]],
+      extras: ['<path d="M250 290h-32M250 290v-32M430 170h32M430 170v32" fill="none" stroke="#ff5722" stroke-width="1.8"/>'],
+      notes: [
+        note(360, 106, "HYDROFOIL PLATFORM / SOLAR WING"),
+        note(360, 432, "TIDAL DECK / LIFTS ABOVE CHOP", { color: "#b43a10", weight: 500 })
+      ]
+    }
     },
     "canopy": {
       id: "canopy", group: "future", area: 2200, stories: 2, finish: "complete", shape: "angles", site: "tight",
@@ -437,33 +508,27 @@
       bpTitle: "OPENFRAME / CONCEPT / CANOPY 2200", bpRight: "2,200 SQ FT / 2 STORIES",
       dimBottom: "≈46'-0\"", dimLeft: "≈40'-0\"",
       alt: "Concept blueprint for Canopy 2200, a private two-story sky-court house under a retractable glass roof, with living, chef's kitchen, studio, two bedrooms, bath, entry, and car lift.",
-      art: [
-        '<g fill="none" stroke="#1547d8" stroke-linejoin="miter">',
-        '<rect x="130" y="80" width="460" height="400" stroke-width="4"/>',
-        '<path d="M300 80V200M440 80V200M130 280H280M440 280H590M300 360V480M440 360V480" stroke-width="2.5"/>',
-        '<rect x="280" y="200" width="160" height="160" fill="#d7ff55" fill-opacity=".42" stroke-width="3"/>',
-        '</g>',
-        '<g fill="none" stroke="#8ea6ff" stroke-width="7">',
-        '<path d="M168 80H264M458 80H554M130 150V224M130 338V410M590 150V224M590 338V410"/>',
-        '</g>',
-        '<g fill="none" stroke="#111315" stroke-width="1.6">',
-        '<circle cx="330" cy="292" r="19"/><path d="M330 311v18M330 329l-10 10M330 329l10 10"/>',
-        '<circle cx="392" cy="318" r="14"/><path d="M392 332v14M392 346l-8 8M392 346l8 8"/>',
-        '</g>',
-        svgText(360, 104, 'MASS TIMBER / RETRACTABLE GLASS ROOF', 9.2, 'bp-note', 'middle', '#5f6560', 400, 0.6),
-        svgText(148, 150, 'LIVING', 14.2),
-        svgText(148, 168, 'opens to sky court', 9.2, 'bp-sub', null, '#5f6560', 400, 0.4),
-        svgText(458, 150, 'KITCHEN', 14.2),
-        svgText(458, 168, "chef's table", 9.2, 'bp-sub', null, '#5f6560', 400, 0.4),
-        svgText(370, 148, 'ENTRY', 10.6, 'bp-label', 'middle'),
-        svgText(148, 334, 'STUDIO', 14.2),
-        svgText(458, 334, 'BED 01', 14.2),
-        svgText(148, 440, 'CAR LIFT', 13.4),
-        svgText(458, 440, 'BED 02', 14.2),
-        svgText(370, 424, 'BATH', 10.6, 'bp-label', 'middle'),
-        svgText(360, 244, 'SKY COURT', 10.8, 'bp-label', 'middle'),
-        svgText(360, 260, 'RETRACTABLE ROOF', 8.8, 'bp-sub', 'middle', '#5f6560', 400, 0.5)
-      ].join('')
+      plan: {
+      shell: { r: [130, 80, 460, 400] },
+      zones: [{ r: [280, 200, 160, 160], kind: "sky" }],
+      rooms: [
+        room(130, 80, 170, 200, "LIVING", "opens to sky court"),
+        room(440, 80, 150, 200, "KITCHEN", "chef's table"),
+        { r: [300, 80, 140, 120], wall: false, name: "ENTRY", at: [370, 148] },
+        room(440, 280, 150, 100, "BED 01"),
+        room(440, 380, 150, 100, "BED 02"),
+        room(300, 360, 140, 120, "BATH"),
+        { r: [130, 280, 170, 200], wall: false, name: "STUDIO", at: [148, 334], anchor: "start" }
+      ],
+      windows: [[168, 80, 264, 80], [458, 80, 554, 80], [130, 150, 130, 224], [130, 338, 130, 410], [590, 150, 590, 224], [590, 338, 590, 410]],
+      extras: ['<g fill="none" stroke="#111315" stroke-width="1.6"><circle cx="330" cy="292" r="19"/><path d="M330 311v18M330 329l-10 10M330 329l10 10"/><circle cx="392" cy="318" r="14"/><path d="M392 332v14M392 346l-8 8M392 346l8 8"/></g>'],
+      notes: [
+        note(360, 104, "MASS TIMBER / RETRACTABLE GLASS ROOF"),
+        note(148, 440, "CAR LIFT", { cls: "bp-label", size: 12.4, anchor: "start" }),
+        note(360, 244, "SKY COURT", { cls: "bp-label", size: 10.8, color: "#111315" }),
+        note(360, 260, "RETRACTABLE ROOF", { size: 8.8, spacing: 0.5 })
+      ]
+    }
     },
     "dune": {
       id: "dune", group: "future", area: 1600, stories: 1, finish: "complete", shape: "complex", site: "remote",
@@ -474,33 +539,31 @@
       bpTitle: "OPENFRAME / CONCEPT / DUNE 2085", bpRight: "1,600 SQ FT / 1 STORY",
       dimBottom: "≈50'-0\"", dimLeft: "≈36'-0\"",
       alt: "Concept blueprint for Dune 2085, a private one-story desert observatory house around an open sun court, with living, kitchen, dining, owner suite, guest suite, bath, plant room, and observatory.",
-      art: [
-        '<rect x="300" y="90" width="120" height="240" fill="#ff5722" fill-opacity=".13"/>',
-        '<g fill="none" stroke="#1547d8" stroke-linejoin="miter">',
-        '<path d="M120 90H300V330H420V90H600V460H120Z" stroke-width="5"/>',
-        '<path d="M210 90V300M120 300H300M510 90V300M420 300H600M300 390H420" stroke-width="2.5"/>',
-        '<rect x="300" y="90" width="120" height="240" fill="none" stroke="#ff5722" stroke-width="1.6" stroke-dasharray="6 5"/>',
-        '</g>',
-        '<g fill="none" stroke="#8ea6ff" stroke-width="6">',
-        '<path d="M120 146V216M120 334V404M600 146V216M600 334V404"/>',
-        '</g>',
-        '<g fill="none" stroke="#ff5722" stroke-width="1.8">',
-        '<circle cx="360" cy="286" r="14"/><path d="M360 264v-7M360 308v7M338 286h-7M389 286h7M345 271l-5-5M380 306l5 5M375 271l5-5M340 306l-5 5"/>',
-        '</g>',
-        '<g fill="#f2f6fb"><rect x="340" y="456" width="40" height="8"/></g>',
-        '<g fill="none" stroke="#ff5722" stroke-width="1.8"><path d="M340 460a40 40 0 0 1 40-40M340 460v-40"/></g>',
-        svgText(360, 76, 'SOLAR-SKIN ROOF / SHADE WINGS', 9.2, 'bp-note', 'middle', '#5f6560', 400, 0.6),
-        svgText(165, 190, 'LIVING', 11.6, 'bp-label', 'middle'),
-        svgText(255, 190, 'KITCHEN', 10.8, 'bp-label', 'middle'),
-        svgText(210, 376, 'DINING', 13.4, 'bp-label', 'middle'),
-        svgText(210, 394, 'court view', 9.2, 'bp-sub', 'middle', '#5f6560', 400, 0.4),
-        svgText(465, 190, 'OWNER SUITE', 11.2, 'bp-label', 'middle'),
-        svgText(555, 190, 'GUEST SUITE', 11.2, 'bp-label', 'middle'),
-        svgText(510, 376, 'BATH / PLANT', 11.6, 'bp-label', 'middle'),
-        svgText(360, 424, 'OBSERVATORY', 10.8, 'bp-label', 'middle'),
-        svgText(360, 214, 'SUN COURT', 11.2, 'bp-label', 'middle'),
-        svgText(360, 231, 'NIGHT OCULUS', 8.8, 'bp-sub', 'middle', '#5f6560', 400, 0.5)
-      ].join('')
+      plan: {
+      shell: { p: [[120, 90], [300, 90], [300, 330], [420, 330], [420, 90], [600, 90], [600, 460], [120, 460]], w: 5 },
+      zones: [
+        { p: [[120, 90], [300, 90], [300, 330], [420, 330], [420, 90], [600, 90], [600, 460], [120, 460]], kind: "tint" },
+        { r: [300, 90, 120, 240], kind: "sun" },
+        { r: [300, 90, 120, 240], kind: "dashed" }
+      ],
+      rooms: [
+        room(120, 90, 90, 210, "LIVING"),
+        room(210, 90, 90, 210, "KITCHEN"),
+        room(120, 300, 180, 160, "DINING", "court view"),
+        room(420, 90, 90, 210, "OWNER SUITE"),
+        room(510, 90, 90, 210, "GUEST SUITE"),
+        room(420, 300, 180, 160, "BATH / PLANT"),
+        room(300, 390, 120, 70, "OBSERVATORY")
+      ],
+      windows: [[120, 146, 120, 216], [120, 334, 120, 404], [600, 146, 600, 216], [600, 334, 600, 404]],
+      doors: [door(340, 460, "ne", 40)],
+      extras: ['<g fill="none" stroke="#ff5722" stroke-width="1.8"><circle cx="360" cy="286" r="14"/><path d="M360 264v-7M360 308v7M338 286h-7M389 286h7M345 271l-5-5M380 306l5 5M375 271l5-5M340 306l-5 5"/></g>'],
+      notes: [
+        note(360, 76, "SOLAR-SKIN ROOF / SHADE WINGS"),
+        note(360, 214, "SUN COURT", { cls: "bp-label", size: 11.2, color: "#111315" }),
+        note(360, 231, "NIGHT OCULUS", { size: 8.8, spacing: 0.5 })
+      ]
+    }
     },
     "sundial": {
       id: "sundial", group: "daily", area: 2300, stories: 1, finish: "complete", shape: "complex", site: "remote",
@@ -511,35 +574,29 @@
       bpTitle: "OPENFRAME / DAILY 02 / SUNDIAL 2300", bpRight: "2,300 SQ FT / 1 STORY",
       dimBottom: "≈62'-0\"", dimLeft: "≈42'-0\"",
       alt: "Concept blueprint for Sundial 2300, a one-story desert courtyard house with living, dining, kitchen, owner suite, second bedroom, entry, and a circular stone court under a pivoting shade sail.",
-      art: [
-        '<circle cx="550" cy="250" r="84" fill="#ff5722" fill-opacity=".12" stroke="#1547d8" stroke-width="2"/>',
-        '<circle cx="550" cy="250" r="58" fill="none" stroke="#1547d8" stroke-width="1.5" stroke-dasharray="6 5"/>',
-        '<path d="M110 100H460V400H110Z" fill="#1547d8" fill-opacity=".05"/>',
-        '<g fill="none" stroke="#1547d8" stroke-linejoin="miter">',
-        '<rect x="110" y="100" width="350" height="300" stroke-width="4"/>',
-        '<path d="M270 100V400M110 250H270M360 100V400M360 250H460" stroke-width="2.5"/>',
-        '</g>',
-        '<g fill="none" stroke="#8ea6ff" stroke-width="7">',
-        '<path d="M150 100H230M300 100H330M390 100H440M110 140V220M110 300V370M460 300V370"/>',
-        '</g>',
-        '<g fill="#f2f6fb"><rect x="292" y="396" width="36" height="8"/></g>',
-        '<g fill="none" stroke="#ff5722" stroke-width="1.8"><path d="M292 400a36 36 0 0 1 36-36M292 400v-36"/></g>',
-        svgText(360, 78, 'PIVOTING SHADE SAIL / STONE COURT', 9.2, 'bp-note', 'middle', '#5f6560', 400, 0.6),
-        svgText(128, 142, 'LIVING', 14.2),
-        svgText(128, 159, 'opens to court', 9.2, 'bp-sub', null, '#5f6560', 400, 0.4),
-        svgText(128, 302, 'DINING', 14.2),
-        svgText(128, 319, "18'-0\" × 15'-0\"", 9.6, 'bp-sub', null, '#5f6560', 400, 0.5),
-        svgText(280, 142, 'KITCHEN', 12.8),
-        svgText(280, 159, 'stone bench', 9.2, 'bp-sub', null, '#5f6560', 400, 0.4),
-        svgText(280, 302, 'ENTRY', 12.8),
-        svgText(280, 319, 'front door', 9.2, 'bp-sub', null, '#5f6560', 400, 0.4),
-        svgText(410, 150, 'OWNER SUITE', 10.2, 'bp-label', 'middle'),
-        svgText(410, 168, 'court view', 9.2, 'bp-sub', 'middle', '#5f6560', 400, 0.4),
-        svgText(410, 306, 'BED 02', 11.6, 'bp-label', 'middle'),
-        svgText(410, 324, 'guest', 9.2, 'bp-sub', 'middle', '#5f6560', 400, 0.4),
-        svgText(550, 244, 'STONE COURT', 10.4, 'bp-sub', 'middle', '#1547d8', 500, 0.7),
-        svgText(550, 262, 'shade sail', 8.8, 'bp-sub', 'middle', '#5f6560', 400, 0.4)
-      ].join('')
+      plan: {
+      shell: { r: [110, 100, 350, 300] },
+      zones: [
+        { r: [110, 100, 350, 300], kind: "tint" },
+        { c: [550, 250, 84], kind: "shade" }
+      ],
+      rooms: [
+        room(110, 100, 160, 150, "LIVING", "opens to court"),
+        room(110, 250, 160, 150, "DINING", "18'-0\" × 15'-0\""),
+        room(270, 100, 90, 150, "KITCHEN", "stone bench"),
+        room(270, 250, 90, 150, "ENTRY", "front door"),
+        room(360, 100, 100, 150, "OWNER SUITE", "court view"),
+        room(360, 250, 100, 150, "BED 02", "guest")
+      ],
+      windows: [[150, 100, 230, 100], [300, 100, 330, 100], [390, 100, 440, 100], [110, 140, 110, 220], [110, 300, 110, 370], [460, 300, 460, 370]],
+      doors: [door(292, 400, "ne", 36)],
+      extras: ['<circle cx="550" cy="250" r="58" fill="none" stroke="#1547d8" stroke-width="1.5" stroke-dasharray="6 5"/>'],
+      notes: [
+        note(360, 78, "PIVOTING SHADE SAIL / STONE COURT"),
+        note(550, 244, "STONE COURT", { color: "#1547d8", weight: 500, spacing: 0.7 }),
+        note(550, 262, "shade sail", { size: 8.8, spacing: 0.4 })
+      ]
+    }
     },
     "tide": {
       id: "tide", group: "daily", area: 1900, stories: 2, finish: "complete", shape: "complex", site: "remote",
@@ -550,40 +607,34 @@
       bpTitle: "OPENFRAME / DAILY 03 / TIDE 1900", bpRight: "1,900 SQ FT / 2 STORIES",
       dimBottom: "≈62'-0\"", dimLeft: "≈38'-0\"",
       alt: "Concept blueprint for Tide 1900, a two-story curved glass tower on a tidal cove with living, kitchen and dining, owner suite, second bedroom, bath, stair lantern, a timber deck, a tidal pool, and a curved stone sea wall.",
-      art: [
-        '<circle cx="270" cy="240" r="150" fill="#1547d8" fill-opacity=".05"/>',
-        '<path d="M420 205H600V335H420Z" fill="#1547d8" fill-opacity=".05"/>',
-        '<g fill="none" stroke="#1547d8" stroke-linejoin="miter">',
-        '<circle cx="270" cy="240" r="150" stroke-width="4"/>',
-        '<circle cx="270" cy="240" r="48" stroke-width="2.5"/>',
-        '<path d="M228 216L140 165M312 216L400 165M270 288V390M270 192V90" stroke-width="2.5"/>',
-        '<path d="M420 205H600V335H420Z" stroke-width="3"/>',
-        '</g>',
-        '<g fill="none" stroke="#8ea6ff" stroke-width="6">',
-        '<path d="M150 150A150 150 0 0 1 220 105M327 108A150 150 0 0 1 392 147M132 285A150 150 0 0 0 160 342M380 338A150 150 0 0 0 419 280"/>',
-        '<path d="M490 205V335M530 205V335M570 205V335"/>',
-        '</g>',
-        '<g fill="none" stroke="#ff5722" stroke-width="2">',
-        '<rect x="450" y="350" width="150" height="64" rx="32"/>',
-        '<path d="M625 120Q670 280 625 440" stroke-width="3"/>',
-        '<path d="M246 244a24 24 0 1 1 24 24"/>',
-        '</g>',
-        svgText(360, 78, 'CURVED GLASS TOWER / TIDAL POOL', 9.2, 'bp-note', 'middle', '#5f6560', 400, 0.6),
-        svgText(200, 154, 'LIVING', 12.6, 'bp-label', 'middle'),
-        svgText(200, 171, 'glass to sea', 8.8, 'bp-sub', 'middle', '#5f6560', 400, 0.4),
-        svgText(338, 154, 'KITCHEN / DINING', 9.8, 'bp-label', 'middle'),
-        svgText(338, 171, 'tidal view', 8.8, 'bp-sub', 'middle', '#5f6560', 400, 0.4),
-        svgText(188, 304, 'OWNER SUITE', 11.2, 'bp-label', 'middle'),
-        svgText(188, 322, 'glass floor', 8.8, 'bp-sub', 'middle', '#5f6560', 400, 0.4),
-        svgText(354, 296, 'BED 02', 11.6, 'bp-label', 'middle'),
-        svgText(354, 322, 'BATH', 10.4, 'bp-label', 'middle'),
-        svgText(270, 234, 'STAIR / LANTERN', 8.8, 'bp-label', 'middle'),
-        svgText(270, 250, 'ROTATING GLASS', 7.6, 'bp-sub', 'middle', '#5f6560', 400, 0.4),
-        svgText(510, 270, 'TIMBER DECK', 10.8, 'bp-label', 'middle'),
-        svgText(510, 287, 'over the tide', 8.8, 'bp-sub', 'middle', '#5f6560', 400, 0.4),
-        svgText(525, 386, 'TIDAL POOL', 10.2, 'bp-label', 'middle'),
-        svgText(636, 458, 'SEA WALL', 8.6, 'bp-sub', 'middle', '#5f6560', 400, 0.5)
-      ].join('')
+      plan: {
+      shell: [{ c: [270, 240, 150], w: 4 }, { c: [270, 240, 48], w: 2.5 }, { r: [420, 205, 180, 130], w: 3 }],
+      zones: [
+        { c: [270, 240, 150], kind: "tint" },
+        { r: [420, 205, 180, 130], kind: "tint" }
+      ],
+      walls: [[228, 216, 140, 165], [312, 216, 400, 165], [270, 288, 270, 390], [270, 192, 270, 90]],
+      rooms: [
+        { c: [270, 240, 150], wall: false, name: "LIVING", sub: "glass to sea", at: [200, 154] },
+        { c: [270, 240, 150], wall: false, name: "KITCHEN / DINING", sub: "tidal view", at: [338, 154] },
+        { c: [270, 240, 150], wall: false, name: "OWNER SUITE", sub: "glass floor", at: [188, 304] },
+        { c: [270, 240, 150], wall: false, name: "BED 02", at: [354, 296] },
+        { r: [420, 205, 180, 130], wall: false, name: "TIMBER DECK", sub: "over the tide", at: [510, 270] }
+      ],
+      windows: [[490, 205, 490, 335], [530, 205, 530, 335], [570, 205, 570, 335]],
+      extras: [
+        '<g fill="none" stroke="#8ea6ff" stroke-width="6"><path d="M150 150A150 150 0 0 1 220 105M327 108A150 150 0 0 1 392 147M132 285A150 150 0 0 0 160 342M380 338A150 150 0 0 0 419 280"/></g>',
+        '<g fill="none" stroke="#ff5722" stroke-width="2"><rect x="450" y="350" width="150" height="64" rx="32"/><path d="M625 120Q670 280 625 440" stroke-width="3"/><path d="M246 244a24 24 0 1 1 24 24"/></g>'
+      ],
+      notes: [
+        note(360, 78, "CURVED GLASS TOWER / TIDAL POOL"),
+        note(354, 322, "BATH", { cls: "bp-label", size: 10.4, color: "#111315" }),
+        note(270, 234, "STAIR / LANTERN", { cls: "bp-label", size: 8.8, color: "#111315", spacing: 0.4 }),
+        note(270, 250, "ROTATING GLASS", { size: 7.6, spacing: 0.4 }),
+        note(525, 386, "TIDAL POOL", { cls: "bp-label", size: 10.2, color: "#111315", spacing: 0.5 }),
+        note(636, 458, "SEA WALL", { size: 8.6, spacing: 0.5 })
+      ]
+    }
     },
     "terrace": {
       id: "terrace", group: "daily", area: 2600, stories: 2, finish: "complete", shape: "complex", site: "remote",
@@ -594,37 +645,24 @@
       bpTitle: "OPENFRAME / DAILY 04 / TERRACE 2600", bpRight: "2,600 SQ FT / 2 STORIES",
       dimBottom: "≈66'-0\"", dimLeft: "≈44'-0\"",
       alt: "Concept blueprint for Terrace 2600, a stepped two-story hillside house with living, dining, kitchen, owner suite, second bedroom, guest suite, bath and plant room, entry, and an open terrace.",
-      art: [
-        '<path d="M120 100H380V200H520V320H620V450H120Z" fill="#1547d8" fill-opacity=".05"/>',
-        '<g fill="none" stroke="#1547d8" stroke-linejoin="miter">',
-        '<path d="M120 100H380V200H520V320H620V450H120Z" stroke-width="4"/>',
-        '<path d="M260 100V450M380 100V320M380 200H520M520 200V450M120 320H520M380 320V450" stroke-width="2.5"/>',
-        '</g>',
-        '<g fill="none" stroke="#8ea6ff" stroke-width="7">',
-        '<path d="M150 100H230M290 100H350M120 160V220M120 360V410M520 360V410M620 360V410M400 450H480"/>',
-        '</g>',
-        '<g fill="#f2f6fb"><rect x="302" y="446" width="36" height="8"/></g>',
-        '<g fill="none" stroke="#ff5722" stroke-width="1.8"><path d="M302 450a36 36 0 0 1 36-36M302 450v-36"/></g>',
-        svgText(330, 78, 'STEPPED CONCRETE TRAYS / STONE RETAINING WALL', 9.2, 'bp-note', 'middle', '#5f6560', 400, 0.6),
-        svgText(136, 170, 'LIVING', 14.2),
-        svgText(136, 188, 'glass to terrace', 9.2, 'bp-sub', null, '#5f6560', 400, 0.4),
-        svgText(136, 382, 'DINING', 14.2),
-        svgText(136, 400, 'canyon side', 9.2, 'bp-sub', null, '#5f6560', 400, 0.4),
-        svgText(276, 144, 'KITCHEN', 11.6),
-        svgText(276, 161, 'stone bench', 9.2, 'bp-sub', null, '#5f6560', 400, 0.4),
-        svgText(276, 256, 'OWNER SUITE', 10.4),
-        svgText(276, 274, 'terrace door', 9.2, 'bp-sub', null, '#5f6560', 400, 0.4),
-        svgText(300, 388, 'ENTRY', 11.6),
-        svgText(300, 405, 'front door', 9.2, 'bp-sub', null, '#5f6560', 400, 0.4),
-        svgText(392, 146, 'BED 02', 12.4),
-        svgText(392, 164, 'guest', 9.2, 'bp-sub', null, '#5f6560', 400, 0.4),
-        svgText(392, 256, 'GUEST SUITE', 11.6),
-        svgText(392, 274, 'canyon view', 9.2, 'bp-sub', null, '#5f6560', 400, 0.4),
-        svgText(398, 388, 'BATH / PLANT', 10.8),
-        svgText(398, 405, 'service', 9.2, 'bp-sub', null, '#5f6560', 400, 0.4),
-        svgText(538, 380, 'TERRACE', 10.6, 'bp-label', 'middle'),
-        svgText(538, 398, 'open air', 9.2, 'bp-sub', 'middle', '#5f6560', 400, 0.4)
-      ].join('')
+      plan: {
+      shell: { p: [[120, 100], [520, 100], [520, 320], [620, 320], [620, 450], [120, 450]] },
+      zones: [{ p: [[120, 100], [520, 100], [520, 320], [620, 320], [620, 450], [120, 450]], kind: "tint" }],
+      rooms: [
+        room(120, 100, 140, 220, "LIVING", "glass to terrace"),
+        room(120, 320, 140, 130, "DINING", "canyon side"),
+        { r: [260, 100, 120, 100], wall: false, name: "KITCHEN", sub: "stone bench", at: [276, 144], anchor: "start" },
+        { r: [260, 200, 120, 120], wall: false, name: "OWNER SUITE", sub: "terrace door", at: [276, 256], anchor: "start" },
+        room(260, 320, 120, 130, "ENTRY", "front door"),
+        room(380, 100, 140, 100, "BED 02", "guest"),
+        room(380, 200, 140, 120, "GUEST SUITE", "canyon view"),
+        room(380, 320, 140, 130, "BATH / PLANT", "service"),
+        { r: [520, 320, 100, 130], wall: false, name: "TERRACE", sub: "open air", at: [570, 380] }
+      ],
+      windows: [[150, 100, 230, 100], [290, 100, 350, 100], [120, 160, 120, 220], [120, 360, 120, 410], [520, 360, 520, 410], [620, 360, 620, 410], [400, 450, 480, 450]],
+      doors: [door(302, 450, "ne", 36)],
+      notes: [note(330, 78, "STEPPED CONCRETE TRAYS / STONE RETAINING WALL")]
+    }
     }
   };
 
@@ -823,14 +861,22 @@
     return sample.factName.replace(/ \((public record|concept)\)$/, "");
   }
 
+  function planTitleSize(sample) {
+    var rightW = sample.bpRight.length * (11 * 0.62 + 1.4);
+    var avail = 600 - 100 - rightW - 24;
+    var perChar = avail / sample.bpTitle.length;
+    return round1(Math.max(7.5, Math.min(11, (perChar - 1.4) / 0.62)));
+  }
+
   function samplePlanSvg(sample, variant) {
     var uid = "planGrid-" + sample.id + "-" + (variant || "view");
     return '<svg class="plan-svg" viewBox="0 0 720 550" role="img" aria-label="' + esc(sample.alt) + '">' +
       '<defs><pattern id="' + uid + '" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#111315" stroke-opacity=".09" stroke-width="1"/></pattern></defs>' +
       '<rect width="720" height="550" fill="#f2f6fb"/><rect width="720" height="550" fill="url(#' + uid + ')"/>' +
-      svgText(100, 48, sample.bpTitle, 11, 'bp-head', null, '#111315', 500, 1.4) +
+      svgText(100, 48, sample.bpTitle, planTitleSize(sample), 'bp-head', null, '#111315', 500, 1.4) +
       svgText(600, 48, sample.bpRight, 11, 'bp-head', 'end', '#111315', 400, 1.4) +
-      sample.art +
+      planArt(sample) +
+      '<g transform="translate(676 22)" fill="#111315"><path d="M8 22L15 2L22 22L15 17Z"/><text x="15" y="-2" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8" font-weight="500" letter-spacing=".4">N</text></g>' +
       '<g fill="none" stroke="#111315" stroke-width="1.2"><path d="M100 506H600M100 500V512M600 500V512M72 80V480M66 80H78M66 480H78"/></g>' +
       svgText(350, 530, sample.dimBottom, 10.5, 'bp-dim', 'middle', '#111315', 400, 0.5) +
       '<text x="50" y="280" class="bp-dim" transform="rotate(-90 50 280)" font-family="IBM Plex Mono, monospace" font-size="10.5" fill="#111315" text-anchor="middle">' + sample.dimLeft + '</text>' +
