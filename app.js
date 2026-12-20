@@ -46,7 +46,6 @@
     webp: "WEBP image", heic: "HEIC photo", heif: "HEIF photo", svg: "SVG vector", dxf: "DXF CAD", dwg: "DWG CAD"
   };
 
-  var SAMPLE_ORDER = ["home-alone", "godfather", "gamble", "twin-palms", "honeymoon-hideaway", "monroe-house", "nat-king-cole", "dinah-shore", "bing-crosby", "breakwater", "canopy", "dune", "sundial", "tide", "terrace"];
   var DEFAULT_SAMPLE = "home-alone";
 
   function svgText(x, y, txt, size, cls, anchor, fill, weight, spacing) {
@@ -697,8 +696,15 @@
   function sampleRenderHtml(sample, variant) {
     var r = RENDERS[sample.id];
     if (!r) return '';
-    return '<img class="render-img" src="' + r.src + '" alt="' + esc(r.alt) + '" width="1124" height="750"' +
-      (variant === 'card' ? ' loading="lazy"' : '') + ' decoding="async">';
+    var base = r.src.replace(/\.jpg$/, '');
+    var sizes = variant === 'card'
+      ? '(max-width: 720px) 100vw, (max-width: 1100px) 50vw, 420px'
+      : '(max-width: 760px) 100vw, 800px';
+    return '<picture class="render-pic">' +
+      '<source type="image/webp" srcset="' + base + '-560.webp 560w, ' + base + '-1124.webp 1124w" sizes="' + sizes + '">' +
+      '<img class="render-img" src="' + r.src + '" alt="' + esc(r.alt) + '" width="1124" height="750"' +
+      (variant === 'card' ? ' loading="lazy"' : '') + ' decoding="async">' +
+      '</picture>';
   }
 
   var reduceMotion = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
@@ -787,7 +793,8 @@
     shareBtn: $("#shareBtn"),
     resetBtn: $("#resetBtn"),
     toast: $("#toast"),
-    areaCheck: $("#areaCheck")
+    areaCheck: $("#areaCheck"),
+    heroWeeks: $("#heroWeeks")
   };
 
   var toastTimer = 0;
@@ -1195,6 +1202,7 @@
     els.feeOut.textContent = money(c.fee);
     els.equationTotal.textContent = money(c.total);
     els.weeksOut.innerHTML = c.weeksLow + "–" + c.weeksHigh + " wks <small>target</small>";
+    if (els.heroWeeks) els.heroWeeks.textContent = c.weeksLow + "–" + c.weeksHigh;
     els.daysOut.innerHTML = c.daysLow + "–" + c.daysHigh + " days <small>target</small>";
     if (els.gatePermitOut) els.gatePermitOut.textContent = c.permitLow + "–" + c.permitHigh + " wks target";
     if (els.gateFactoryOut) els.gateFactoryOut.textContent = c.factoryLow + "–" + c.factoryHigh + " wks target";
@@ -1354,7 +1362,7 @@
       els.factName.title = s.factName;
       els.factType.textContent = s.typeLabel;
       els.factType.title = s.typeLabel;
-      els.factSize.textContent = "Built in";
+      els.factSize.textContent = "Sample data";
       els.factId.textContent = s.planId;
     } else {
       els.factName.textContent = "None yet";

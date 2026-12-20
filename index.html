@@ -15,7 +15,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=6" />
+  <link rel="stylesheet" href="styles.css?v=7" />
   <script>document.documentElement.classList.add("js");</script>
 </head>
 <body>
@@ -63,7 +63,7 @@
         <div class="intake-wrap">
           <div class="intake-card reveal">
             <figure class="intake-visual">
-              <img src="assets/robots/hero-robot-build.jpg" alt="Concept render of a tracked stone-setting robot placing a cut sandstone block on a curved red sandstone wall beside a glass pavilion and mirror pool, with a survey drone above at dusk." width="1124" height="607" fetchpriority="high" />
+              <picture><source type="image/webp" srcset="assets/robots/hero-robot-build-560.webp 560w, assets/robots/hero-robot-build-1124.webp 1124w" sizes="(max-width: 900px) 100vw, 560px" /><img src="assets/robots/hero-robot-build.jpg" alt="Concept render of a tracked stone-setting robot placing a cut sandstone block on a curved red sandstone wall beside a glass pavilion and mirror pool, with a survey drone above at dusk." width="1124" height="607" fetchpriority="high" decoding="async" /></picture>
               <figcaption><span>Robot cells + site robots</span><strong>Robots make the parts in the factory. A crew puts them together on site.</strong></figcaption>
             </figure>
             <div class="intake-bar">
@@ -108,7 +108,7 @@
           <div class="stat"><b>1</b><span>file to start</span></div>
           <div class="stat"><b>5%</b><span>flat fee on factory cost</span></div>
           <div class="stat"><b>0</b><span>markup inside factory cost</span></div>
-          <div class="stat"><b>10–22</b><span>weeks target, permit + factory</span></div>
+          <div class="stat"><b id="heroWeeks">11–16</b><span>weeks target, permit + factory</span></div>
         </div>
       </div>
     </section>
@@ -116,7 +116,7 @@
     <section class="daily-teaser" aria-labelledby="daily-title">
       <div class="wrap daily-teaser__grid">
         <a class="daily-teaser__media reveal" href="builds.html" aria-label="See the full build of Ribbon 01, Day 01 of OPENFRAME Daily">
-          <img src="assets/builds/day01-ribbon-exterior.jpg" alt="Concept render of Ribbon 01 at dusk: a single-story glass pavilion with a flat bronze roof and slim black steel mullions, wrapped by a curved wall of red sandstone cut blocks beside a still mirror pool and canyon rim." width="1124" height="750" loading="lazy" />
+          <picture><source type="image/webp" srcset="assets/builds/day01-ribbon-exterior-560.webp 560w, assets/builds/day01-ribbon-exterior-1124.webp 1124w" sizes="(max-width: 900px) 100vw, 560px" /><img src="assets/builds/day01-ribbon-exterior.jpg" alt="Concept render of Ribbon 01 at dusk: a single-story glass pavilion with a flat bronze roof and slim black steel mullions, wrapped by a curved wall of red sandstone cut blocks beside a still mirror pool and canyon rim." width="1124" height="750" loading="lazy" decoding="async" /></picture>
           <span class="daily-teaser__stamp">OPENFRAME Daily / Day 01</span>
         </a>
         <div class="daily-teaser__copy">
@@ -1166,6 +1166,6 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="app.js?v=9"></script>
+  <script src="app.js?v=10"></script>
 </body>
 </html>

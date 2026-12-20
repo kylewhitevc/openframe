@@ -461,6 +461,8 @@ h1, h2, h3, h4, p, figure, dl, dd { margin-top: 0; }
 .sample-panel { position: relative; aspect-ratio: 3 / 2; display: grid; place-items: center; overflow: hidden; background: #f1f5fa; }
 .sample-panel[hidden] { display: none; }
 .sample-panel .plan-svg, .sample-panel .render-img { width: 100%; height: 100%; display: block; }
+.sample-panel picture, .library-media picture, .intake-visual picture, .daily-teaser__media picture { display: block; width: 100%; height: 100%; }
+.build-hero__shot picture, .build-shot picture { display: block; width: 100%; }
 .sample-panel .render-img { object-fit: cover; }
 .sample-render::after {
   content: "Concept render"; position: absolute; left: 0; bottom: 0; padding: 6px 9px;

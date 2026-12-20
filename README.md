@@ -35,8 +35,8 @@ With no file added, the plan reader shows the 2,000 sq ft Standard baseline: $28
 - `index.html`: page copy, the dark hero with the robot image, the daily teaser, the inline factory diagram, the 6 factory cells, 4 site units, the custom cost rule, and the five-gate run sheet.
 - `builds.html`: the OPENFRAME Daily build page, with four concept photos, an inline SVG floor plan, robot build steps, the cost ledger, the all-designs library, and the reader link.
 - `styles.css`: visual system, dark hero, daily teaser, build page layout, robot grid, run sheet layout, render framing, responsive layout at 1,440 px and 390 px, print layout.
-- `app.js`: file and photo reader, 12 sample blueprints, 12 photo-style exterior render entries, cost model at $118 to $168 per sq ft, live gate targets, sharing, and downloads. The downloaded summary includes the execution gates, factory cells, site units, and the custom cost rule.
-- `assets/renders/*.jpg`: fifteen concept exterior renders at 1,124 by 750 pixels. `assets/robots/hero-robot-build.jpg`: hero robot build image. `assets/builds/*.jpg`: four Ribbon 01 concept renders.
+- `app.js`: file and photo reader, 15 sample blueprints, 15 photo-style exterior render entries, cost model at $118 to $168 per sq ft, live gate targets, sharing, and downloads. The downloaded summary includes the execution gates, factory cells, site units, and the custom cost rule.
+- `assets/renders/*.jpg`: fifteen concept exterior renders at 1,124 by 750 pixels. `assets/robots/hero-robot-build.jpg`: hero robot build image. `assets/builds/*.jpg`: four Ribbon 01 concept renders. Every JPEG has a 560 px and a 1,124 px WebP copy beside it. The pages serve the WebP copies through `srcset`, so cards load about one fifth of the JPEG bytes. The JPEG stays as the fallback.
 - `README.md`: this file.
 
 ## Run
