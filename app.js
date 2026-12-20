@@ -212,19 +212,29 @@
       sourceUrl: "https://www.chicagotribune.com/2025/01/16/winnetka-home-alone-house/",
       bpTitle: "OPENFRAME / SAMPLE / HOME ALONE HOUSE", bpRight: "9,126 SQ FT / 3 STORIES",
       dimBottom: "≈62'-0\"", dimLeft: "≈49'-0\"",
-      alt: "Concept blueprint for a three-story Georgian house inspired by the Home Alone house, with living, dining, kitchen, library, foyer, and stair hall.",
+      alt: "Concept blueprint for a three-story Georgian house inspired by the Home Alone house, with living, dining, kitchen, library, foyer, stair hall, and side porch wings.",
       plan: {
-      shell: { r: [110, 80, 500, 400] },
+      shell: [{ r: [150, 100, 420, 330] }, { r: [80, 250, 70, 130], w: 2.5 }, { r: [570, 250, 70, 130], w: 2.5 }],
+      zones: [{ r: [150, 100, 420, 330], kind: "tint" }],
       rooms: [
-        room(110, 80, 190, 200, "LIVING", "20'-0\" × 20'-0\""),
-        room(420, 80, 180, 200, "LIBRARY", "19'-0\" × 20'-0\""),
-        room(110, 280, 190, 200, "DINING", "20'-0\" × 20'-0\""),
-        room(420, 280, 180, 200, "KITCHEN", "19'-0\" × 20'-0\""),
-        { r: [300, 80, 120, 400], wall: false, name: "FOYER", at: [360, 156] }
+        room(150, 100, 140, 165, "LIVING", "18'-0\" × 18'-0\""),
+        room(430, 100, 140, 165, "LIBRARY", "18'-0\" × 18'-0\""),
+        room(150, 265, 140, 165, "DINING", "18'-0\" × 18'-0\""),
+        room(430, 265, 140, 165, "KITCHEN", "18'-0\" × 18'-0\""),
+        { r: [290, 100, 140, 330], wall: false, name: "FOYER", sub: "central stair hall", at: [360, 190] },
+        { r: [80, 250, 70, 130], wall: false, name: "PORCH", sub: "side", at: [115, 318] },
+        { r: [570, 250, 70, 130], wall: false, name: "PORCH", sub: "side", at: [605, 318] }
       ],
-      windows: [[162, 80, 238, 80], [462, 80, 538, 80], [110, 152, 110, 228], [600, 152, 600, 228], [110, 332, 110, 408], [600, 332, 600, 408], [162, 480, 238, 480], [462, 480, 538, 480]],
-      doors: [door(342, 480, "ne", 36)],
-      notes: [note(360, 332, "STAIR HALL", { cls: "bp-label", size: 10.6 })]
+      windows: [[180, 100, 240, 100], [470, 100, 530, 100], [150, 150, 150, 220], [570, 150, 570, 220], [180, 430, 240, 430], [470, 430, 530, 430]],
+      doors: [door(342, 430, "ne", 36)],
+      extras: [
+        '<g fill="#f2f6fb" stroke="#1547d8" stroke-width="2"><rect x="168" y="82" width="28" height="18"/><rect x="524" y="82" width="28" height="18"/></g>',
+        '<path d="M326 438h68M318 445h84" fill="none" stroke="#1547d8" stroke-width="1.4"/>'
+      ],
+      notes: [
+        note(360, 76, "BRICK GEORGIAN / 5 BAYS / TWO CHIMNEYS"),
+        note(360, 330, "STAIR HALL", { cls: "bp-label", size: 10.6 })
+      ]
     }
     },
     "godfather": {
@@ -236,24 +246,28 @@
       sourceUrl: "https://www.6sqft.com/don-corleones-godfather-house-lists-for-3m-in-staten-islands-todt-hill",
       bpTitle: "OPENFRAME / SAMPLE / THE GODFATHER HOUSE", bpRight: "6,248 SQ FT / 3 STORIES",
       dimBottom: "≈55'-0\"", dimLeft: "≈38'-0\"",
-      alt: "Concept blueprint for a three-story Tudor manor inspired by the Godfather house, with living, dining, library, kitchen, grand hall, porch, and pool.",
+      alt: "Concept blueprint for a three-story Tudor manor inspired by the Godfather house, with living, dining, library, kitchen, grand hall, front porch, and a garage wing.",
       plan: {
-      shell: [{ r: [120, 70, 400, 340] }, { p: [[280, 410], [280, 450], [360, 450], [360, 410]] }],
-      zones: [{ r: [548, 306, 64, 76], rx: 24, kind: "pool" }],
+      shell: [{ r: [120, 90, 390, 310] }, { r: [510, 300, 80, 100], w: 3 }, { p: [[285, 400], [285, 440], [345, 440], [345, 400]], w: 3 }],
+      zones: [{ r: [120, 90, 390, 310], kind: "tint" }],
       rooms: [
-        room(120, 70, 150, 170, "LIVING", "24'-0\" × 18'-0\""),
-        room(370, 70, 150, 170, "LIBRARY", "19'-0\" × 18'-0\""),
-        room(120, 240, 150, 170, "DINING", "15'-0\" × 17'-0\""),
-        room(370, 240, 150, 170, "KITCHEN", "15'-0\" × 17'-0\""),
-        { r: [270, 70, 100, 340], wall: false, name: "GRAND HALL", sub: "ENTRY", at: [320, 156] }
+        room(120, 90, 140, 155, "LIVING", "24'-0\" × 18'-0\""),
+        room(370, 90, 140, 155, "LIBRARY", "19'-0\" × 18'-0\""),
+        room(120, 245, 140, 155, "DINING", "15'-0\" × 17'-0\""),
+        room(370, 245, 140, 155, "KITCHEN", "15'-0\" × 17'-0\""),
+        { r: [260, 90, 110, 310], wall: false, name: "GRAND HALL", sub: "stone entry", at: [315, 170] },
+        { r: [510, 300, 80, 100], wall: false, name: "GARAGE", at: [550, 352] }
       ],
-      windows: [[150, 70, 230, 70], [410, 70, 490, 70], [120, 130, 120, 210], [520, 130, 520, 210], [120, 300, 120, 370], [520, 300, 520, 370], [170, 410, 240, 410], [400, 410, 470, 410]],
-      doors: [door(302, 450, "ne", 36)],
-      extras: ['<path d="M86 450H520" fill="none" stroke="#ff5722" stroke-width="1.3" stroke-dasharray="6 5"/>'],
+      windows: [[155, 90, 225, 90], [415, 90, 485, 90], [120, 140, 120, 210], [510, 140, 510, 210], [120, 300, 120, 360], [165, 400, 240, 400], [390, 400, 465, 400]],
+      doors: [door(298, 440, "ne", 32)],
+      extras: [
+        '<g fill="#f2f6fb" stroke="#1547d8" stroke-width="2"><rect x="486" y="74" width="26" height="18"/><rect x="150" y="74" width="26" height="18"/></g>',
+        '<path d="M280 446h70M272 452h86" fill="none" stroke="#1547d8" stroke-width="1.4"/>'
+      ],
       notes: [
-        note(320, 304, "FOYER", { cls: "bp-label", size: 10.6 }),
-        note(358, 437, "PORCH", { anchor: "end", size: 8.8 }),
-        note(580, 402, "POOL", { color: "#1547d8", weight: 500, spacing: 0.8 })
+        note(315, 322, "FOYER", { cls: "bp-label", size: 10.6 }),
+        note(315, 466, "PORCH", { size: 8.6 }),
+        note(360, 490, "TIMBER-FRAME GABLES / STONE BASE")
       ]
     }
     },
@@ -266,21 +280,28 @@
       sourceUrl: "https://pcad.lib.washington.edu/building/75",
       bpTitle: "OPENFRAME / SAMPLE / GAMBLE HOUSE", bpRight: "8,100 SQ FT / 2 STORIES",
       dimBottom: "≈75'-0\"", dimLeft: "≈54'-0\"",
-      alt: "Concept blueprint for a two-story Arts and Crafts house inspired by the Gamble House, with living, dining, library, kitchen, hall, and sleeping porch.",
+      alt: "Concept blueprint for a two-story Arts and Crafts house inspired by the Gamble House, with living, dining, library, kitchen, hall, and a timber pergola porch.",
       plan: {
-      shell: { p: [[100, 100], [500, 100], [500, 140], [620, 140], [620, 300], [500, 300], [500, 430], [160, 430], [160, 480], [100, 480]] },
-      zones: [{ p: [[100, 100], [500, 100], [500, 140], [620, 140], [620, 300], [500, 300], [500, 430], [160, 430], [160, 480], [100, 480]], kind: "tint" }],
+      shell: [{ r: [110, 110, 350, 300] }, { r: [460, 230, 130, 180], w: 3 }],
+      zones: [{ r: [110, 110, 350, 300], kind: "tint" }, { r: [460, 230, 130, 180], kind: "tint" }],
       rooms: [
-        room(100, 100, 170, 150, "LIVING", "22'-0\" × 19'-0\""),
-        room(100, 250, 170, 180, "DINING", "22'-0\" × 19'-0\""),
-        room(350, 100, 150, 200, "LIBRARY", "19'-0\" × 20'-0\""),
-        room(350, 300, 150, 130, "KITCHEN", "19'-0\" × 13'-0\""),
-        { r: [270, 100, 80, 330], wall: false, name: "HALL", sub: "STAIR", at: [310, 196] },
-        { r: [500, 140, 120, 160], wall: false, name: "SLEEPING PORCH", at: [560, 214] }
+        room(110, 110, 160, 150, "LIVING", "22'-0\" × 19'-0\""),
+        room(110, 260, 160, 150, "DINING", "22'-0\" × 19'-0\""),
+        room(320, 110, 140, 120, "LIBRARY"),
+        room(320, 230, 140, 180, "KITCHEN"),
+        { r: [270, 110, 50, 300], wall: false, name: "HALL", sub: "STAIR", at: [295, 240] },
+        { r: [460, 230, 130, 180], wall: false, name: "PORCH", sub: "pergola + steps", at: [525, 318] }
       ],
-      windows: [[138, 100, 236, 100], [392, 100, 478, 100], [100, 150, 100, 220], [100, 318, 100, 392], [620, 178, 620, 252], [220, 430, 270, 430], [370, 430, 462, 430]],
-      doors: [door(116, 480, "ne", 28)],
-      extras: ['<path d="M160 430h42M500 262h40" fill="none" stroke="#ff5722" stroke-width="1.5" stroke-dasharray="6 5"/>']
+      windows: [[140, 110, 220, 110], [350, 110, 430, 110], [110, 160, 110, 220], [110, 310, 110, 370], [460, 270, 460, 330], [460, 355, 460, 395], [350, 410, 420, 410]],
+      doors: [door(500, 410, "ne", 34)],
+      extras: [
+        '<g fill="none" stroke="#1547d8" stroke-width="1.2" stroke-opacity=".55"><path d="M480 230V410M508 230V410M536 230V410M564 230V410"/></g>',
+        '<g fill="#f2f6fb" stroke="#1547d8" stroke-width="2"><rect x="134" y="94" width="26" height="18"/></g>',
+        '<path d="M486 416h60M478 423h76" fill="none" stroke="#1547d8" stroke-width="1.4"/>'
+      ],
+      notes: [
+        note(360, 490, "SHINGLE GABLE / TIMBER PERGOLA / STONE CHIMNEY")
+      ]
     }
     },
     "twin-palms": {
@@ -292,24 +313,31 @@
       sourceUrl: "https://npgallery.nps.gov/pdfhost/docs/NRHP/Text/16000893.pdf",
       bpTitle: "OPENFRAME / SAMPLE / TWIN PALMS", bpRight: "4,500 SQ FT / 1 STORY",
       dimBottom: "≈68'-0\"", dimLeft: "≈44'-0\"",
-      alt: "Concept blueprint for a one-story desert-modern house inspired by Twin Palms, with living, dining, kitchen, study, bedroom, and a piano-shaped pool.",
+      alt: "Concept blueprint for a one-story desert-modern house inspired by Twin Palms, with solid end wings, a glass living and dining center, two bedrooms, kitchen, study, two palms, and a piano-shaped pool.",
       plan: {
-      shell: { r: [120, 100, 330, 330] },
-      zones: [{ r: [470, 330, 88, 86], rx: 20, kind: "pool" }],
-      rooms: [
-        { r: [120, 100, 165, 165], wall: false, name: "LIVING", sub: "opens to pool", at: [134, 138], anchor: "start" },
-        { r: [120, 265, 165, 165], wall: false, name: "DINING", sub: "18'-0\" × 16'-0\"", at: [134, 302], anchor: "start" },
-        room(285, 100, 165, 165, "KITCHEN", "flat roof"),
-        room(285, 265, 165, 70, "STUDY"),
-        room(285, 335, 165, 95, "BED 01")
+      shell: { r: [90, 120, 520, 170] },
+      zones: [
+        { r: [90, 120, 520, 170], kind: "tint" },
+        { r: [190, 360, 310, 100], rx: 45, kind: "pool" }
       ],
-      windows: [[160, 100, 260, 100], [310, 100, 420, 100], [120, 140, 120, 230], [120, 300, 120, 390], [450, 140, 450, 230], [450, 300, 450, 390]],
-      extras: ['<path d="M285 180h36M285 180v36M285 380h36M285 380v36" fill="none" stroke="#ff5722" stroke-width="1.8"/>'],
+      rooms: [
+        room(90, 120, 120, 85, "BED 01"),
+        room(90, 205, 120, 85, "BED 02"),
+        { r: [210, 120, 210, 170], wall: false, name: "LIVING", sub: "glass wall opens to pool", at: [280, 192] },
+        { r: [420, 120, 70, 170], wall: false, name: "DINING", at: [455, 200] },
+        room(490, 120, 120, 85, "KITCHEN"),
+        room(490, 205, 120, 85, "STUDY")
+      ],
+      windows: [[225, 290, 405, 290], [415, 290, 480, 290], [110, 120, 160, 120], [520, 120, 570, 120], [90, 150, 90, 200], [610, 150, 610, 200]],
+      doors: [door(330, 290, "se", 34)],
+      extras: [
+        '<g fill="none" stroke="#5f6560" stroke-width="1.4"><circle cx="250" cy="343" r="11"/><path d="M250 332v22"/><circle cx="440" cy="343" r="11"/><path d="M440 332v22"/></g>'
+      ],
       notes: [
-        note(514, 360, "POOL", { color: "#1547d8", weight: 500, spacing: 0.8 }),
-        note(514, 377, "piano shape", { spacing: 0.4 }),
-        note(528, 78, "PATIO / TWO PALMS"),
-        note(360, 462, "GUEST WING / CARPORT")
+        note(350, 82, "LOW FLAT ROOF / GLASS LIVING WING / TWO PALMS"),
+        note(345, 415, "PIANO-SHAPED POOL", { color: "#1547d8", weight: 500, spacing: 0.7 }),
+        note(250, 322, "PALM", { size: 8 }),
+        note(440, 322, "PALM", { size: 8 })
       ]
     }
     },
@@ -322,27 +350,27 @@
       sourceUrl: "https://www.dwell.com/article/elvis-presley-honeymoon-house-of-tomorrow-william-krisel-palm-springs-real-estate-028f0933",
       bpTitle: "OPENFRAME / SAMPLE / HONEYMOON", bpRight: "4,695 SQ FT / 3 STORIES",
       dimBottom: "≈66'-0\"", dimLeft: "≈50'-0\"",
-      alt: "Concept blueprint for a three-level circular house inspired by the Honeymoon Hideaway, with round rooms around a central living room and fireplace, plus a pool.",
+      alt: "Concept blueprint for a three-level circular house inspired by the Honeymoon Hideaway, with round rooms around a central living room and fireplace, plus a pool on the right.",
       plan: {
-      shell: [{ c: [350, 255, 92] }, { c: [350, 142, 58] }, { c: [204, 318, 68] }, { c: [496, 318, 68] }, { c: [350, 414, 48] }],
+      shell: [{ c: [310, 250, 86] }, { c: [310, 145, 54] }, { c: [172, 308, 62] }, { c: [448, 308, 62] }, { c: [310, 390, 44] }],
       zones: [
-        { c: [350, 255, 92], kind: "tint" }, { c: [350, 142, 58], kind: "tint" }, { c: [204, 318, 68], kind: "tint" },
-        { c: [496, 318, 68], kind: "tint" }, { c: [350, 414, 48], kind: "tint" },
-        { p: [[532, 86], [598, 112], [586, 170], [518, 162], [502, 112]], kind: "pool" }
+        { c: [310, 250, 86], kind: "tint" }, { c: [310, 145, 54], kind: "tint" }, { c: [172, 308, 62], kind: "tint" },
+        { c: [448, 308, 62], kind: "tint" }, { c: [310, 390, 44], kind: "tint" },
+        { p: [[542, 292], [606, 274], [614, 334], [566, 366], [538, 340]], kind: "pool" }
       ],
       rooms: [
-        { c: [350, 255, 92], wall: false, name: "LIVING", at: [350, 240] },
-        { c: [350, 142, 58], wall: false, name: "KITCHEN", sub: "round island", at: [350, 130] },
-        { c: [204, 318, 68], wall: false, name: "OWNER SUITE", sub: "view deck", at: [204, 312] },
-        { c: [496, 318, 68], wall: false, name: "GUEST SUITE", sub: "bath", at: [496, 312] },
-        { c: [350, 414, 48], wall: false, name: "ENTRY", at: [350, 412] }
+        { c: [310, 250, 86], wall: false, name: "LIVING", at: [310, 238] },
+        { c: [310, 145, 54], wall: false, name: "KITCHEN", sub: "round island", at: [310, 135] },
+        { c: [172, 308, 62], wall: false, name: "OWNER SUITE", sub: "view deck", at: [172, 302] },
+        { c: [448, 308, 62], wall: false, name: "GUEST SUITE", sub: "bath", at: [448, 302] },
+        { c: [310, 390, 44], wall: false, name: "ENTRY", at: [310, 390] }
       ],
-      extras: ['<g fill="none" stroke="#ff5722" stroke-width="1.8"><circle cx="350" cy="255" r="12"/><path d="M338 255h24M350 243v24"/></g>'],
+      extras: ['<g fill="none" stroke="#ff5722" stroke-width="1.8"><circle cx="310" cy="250" r="12"/><path d="M298 250h24M310 238v24"/></g>'],
       notes: [
-        note(350, 282, "FIREPLACE", { size: 8.8, spacing: 0.5 }),
-        note(550, 134, "POOL", { color: "#1547d8", weight: 500, spacing: 0.8 }),
-        note(178, 88, "4 ROUND ROOMS"),
-        note(178, 102, "WINGED ROOF")
+        note(310, 279, "FIREPLACE", { size: 8.8, spacing: 0.5 }),
+        note(576, 326, "POOL", { color: "#1547d8", weight: 500, spacing: 0.8 }),
+        note(168, 92, "4 ROUND ROOMS"),
+        note(168, 106, "WINGED ROOF")
       ]
     }
     },
@@ -355,12 +383,12 @@
       sourceUrl: "https://www.laconservancy.org/learn/historic-places/marilyn-monroes-house",
       bpTitle: "OPENFRAME / SAMPLE / MONROE HOUSE", bpRight: "2,624 SQ FT / 1 STORY",
       dimBottom: "≈52'-0\"", dimLeft: "≈34'-0\"",
-      alt: "Concept blueprint for a one-story Spanish Colonial Revival house inspired by Marilyn Monroe's Brentwood home, with living, dining, kitchen, three bedrooms, a bath, a courtyard, and a pool.",
+      alt: "Concept blueprint for a one-story Spanish Colonial Revival house inspired by Marilyn Monroe's Brentwood home, with living, dining, kitchen, three bedrooms, a bath, a courtyard, an arched entry, and a pool.",
       plan: {
       shell: { p: [[110, 100], [580, 100], [580, 290], [450, 290], [450, 400], [110, 400]] },
       zones: [
         { p: [[110, 100], [580, 100], [580, 290], [450, 290], [450, 400], [110, 400]], kind: "tint" },
-        { r: [350, 424, 220, 44], rx: 20, kind: "pool" }
+        { p: [[370, 426], [450, 418], [540, 424], [578, 448], [560, 474], [470, 480], [386, 470], [352, 450]], kind: "pool" }
       ],
       rooms: [
         { r: [110, 100, 180, 150], wall: false, name: "LIVING", sub: "fireplace", at: [124, 138], anchor: "start" },
@@ -372,11 +400,14 @@
         room(450, 345, 130, 55, "BATH"),
         { r: [450, 100, 130, 190], wall: false, name: "COURTYARD", sub: "open to sky", at: [518, 190] }
       ],
-      windows: [[150, 100, 250, 100], [320, 100, 400, 100], [500, 100, 560, 100], [110, 140, 110, 220], [110, 300, 110, 370], [580, 310, 580, 370], [320, 400, 420, 400]],
+      windows: [[150, 100, 250, 100], [320, 100, 400, 100], [500, 100, 560, 100], [110, 140, 110, 220], [110, 300, 110, 370], [580, 310, 580, 370], [320, 400, 400, 400]],
       doors: [door(292, 400, "ne", 36)],
-      extras: ['<path d="M290 170h32M290 170v32M450 180a36 36 0 0 1 36 36M450 216v-36" fill="none" stroke="#ff5722" stroke-width="1.8"/><rect x="132" y="322" width="32" height="32" fill="none" stroke="#ff5722" stroke-width="1.8"/>'],
+      extras: [
+        '<path d="M290 170h32M290 170v32M450 180a36 36 0 0 1 36 36M450 216v-36" fill="none" stroke="#ff5722" stroke-width="1.8"/>',
+        '<rect x="272" y="400" width="84" height="18" fill="none" stroke="#1547d8" stroke-width="2"/>'
+      ],
       notes: [
-        note(460, 452, "POOL", { color: "#1547d8", weight: 500, spacing: 0.8 }),
+        note(465, 452, "POOL", { color: "#1547d8", weight: 500, spacing: 0.8 }),
         note(346, 78, "TERRACOTTA ROOF / ARCHED ENTRY")
       ]
     }
@@ -390,20 +421,27 @@
       sourceUrl: "https://www.latimes.com/archives/la-xpm-1999-jul-18-re-56977-story.html",
       bpTitle: "OPENFRAME / SAMPLE / COLE HOUSE", bpRight: "6,800 SQ FT / 2 STORIES",
       dimBottom: "≈64'-0\"", dimLeft: "≈46'-0\"",
-      alt: "Concept blueprint for a two-story brick Tudor house inspired by Nat King Cole's Hancock Park home, with living, dining, library, kitchen, great hall, stair hall, and porch.",
+      alt: "Concept blueprint for a two-story brick Tudor house inspired by Nat King Cole's Hancock Park home, with living, dining, library, kitchen, great hall, stair hall, three front gables, and a stone arch entry.",
       plan: {
-      shell: [{ r: [110, 80, 480, 350] }, { p: [[288, 430], [288, 462], [412, 462], [412, 430]] }],
+      shell: [{ r: [120, 90, 460, 310] }, { r: [278, 400, 124, 40], w: 3.5 }, { r: [140, 400, 90, 20], w: 3 }, { r: [490, 400, 90, 20], w: 3 }],
+      zones: [{ r: [120, 90, 460, 310], kind: "tint" }],
       rooms: [
-        room(110, 80, 140, 170, "LIVING", "fireplace"),
-        room(110, 250, 140, 180, "DINING", "22'-0\" × 18'-0\""),
-        room(430, 80, 160, 170, "LIBRARY", "panelled study"),
-        room(430, 250, 160, 180, "KITCHEN", "service stair"),
-        { r: [250, 80, 180, 250], wall: false, name: "GREAT HALL", sub: "double height", at: [340, 140] },
-        room(250, 330, 180, 100, "PORCH", "front entry")
+        room(120, 90, 140, 150, "LIVING", "fireplace"),
+        room(120, 240, 140, 160, "DINING", "22'-0\" × 18'-0\""),
+        room(440, 90, 140, 150, "LIBRARY", "panelled study"),
+        room(440, 240, 140, 160, "KITCHEN", "service stair"),
+        { r: [270, 90, 160, 160], wall: false, name: "GREAT HALL", sub: "double height", at: [350, 150] },
+        { r: [270, 250, 160, 70], wall: false, name: "STAIR HALL", at: [350, 292] }
       ],
-      windows: [[150, 80, 220, 80], [470, 80, 550, 80], [110, 130, 110, 210], [110, 300, 110, 380], [590, 300, 590, 380], [470, 430, 540, 430]],
-      doors: [door(332, 430, "ne", 36)],
-      notes: [note(340, 296, "STAIR HALL", { cls: "bp-label", size: 11.2 })]
+      windows: [[150, 420, 220, 420], [500, 420, 570, 420], [155, 90, 215, 90], [495, 90, 555, 90], [120, 130, 120, 200], [120, 300, 120, 370], [580, 130, 580, 200], [580, 300, 580, 370]],
+      doors: [door(318, 440, "ne", 34)],
+      extras: [
+        '<g fill="#f2f6fb" stroke="#1547d8" stroke-width="2"><rect x="146" y="74" width="26" height="18"/><rect x="528" y="74" width="26" height="18"/></g>'
+      ],
+      notes: [
+        note(350, 462, "PORCH", { size: 8.6 }),
+        note(350, 488, "THREE STEEP GABLES / STONE ARCH ENTRY")
+      ]
     }
     },
     "dinah-shore": {
@@ -415,32 +453,32 @@
       sourceUrl: "https://www.palmspringslife.com/arts-culture/what-you-didnt-know-about-famous-celebrity-homes-in-palm-springs",
       bpTitle: "OPENFRAME / SAMPLE / DINAH SHORE", bpRight: "7,022 SQ FT / 1 STORY",
       dimBottom: "≈88'-0\"", dimLeft: "≈54'-0\"",
-      alt: "Concept blueprint for a one-story desert-modern estate inspired by Dinah Shore's Palm Springs house, with living, dining and bar, kitchen, three bedrooms, an entry, a pool, and a tennis court.",
+      alt: "Concept blueprint for a one-story desert-modern estate inspired by Dinah Shore's Palm Springs house, with living, dining and bar, kitchen, three bedrooms, an entry, a deep flat overhang, and a pool in front.",
       plan: {
-      shell: { r: [100, 100, 370, 300] },
+      shell: { r: [90, 130, 500, 190] },
       zones: [
-        { r: [100, 100, 370, 300], kind: "tint" },
-        { r: [500, 120, 94, 106], rx: 8, kind: "pool" },
-        { r: [490, 262, 104, 156], kind: "tennis" }
+        { r: [90, 130, 500, 190], kind: "tint" },
+        { r: [170, 390, 300, 90], rx: 16, kind: "pool" }
       ],
       rooms: [
-        room(100, 100, 180, 170, "LIVING", "sunken / glass wall"),
-        room(100, 270, 180, 130, "DINING + BAR", "opens to pool"),
-        room(280, 100, 120, 120, "KITCHEN", "flat roof"),
-        room(280, 220, 120, 80, "BED 01", "pool side"),
-        room(280, 300, 120, 100, "ENTRY", "front door"),
-        room(400, 100, 70, 100, "BED 02"),
-        room(400, 200, 70, 100, "BED 03"),
-        room(400, 300, 70, 100, "BATH")
+        room(90, 130, 150, 190, "LIVING", "sunken / glass wall"),
+        { r: [240, 130, 100, 110], wall: false, name: "DINING", sub: "+ bar", at: [290, 180] },
+        { r: [240, 240, 100, 80], wall: false, name: "KITCHEN", sub: "flat roof", at: [290, 280] },
+        { r: [340, 130, 90, 190], wall: false, name: "ENTRY", sub: "glass doors", at: [385, 220] },
+        room(430, 130, 80, 95, "BED 01"),
+        room(430, 225, 80, 95, "BED 02"),
+        room(510, 130, 80, 95, "BED 03"),
+        room(510, 225, 80, 95, "BATH")
       ],
-      windows: [[150, 100, 230, 100], [300, 100, 370, 100], [420, 100, 455, 100], [100, 140, 100, 230], [100, 300, 100, 370], [470, 130, 470, 180], [470, 320, 470, 380], [420, 400, 455, 400]],
-      doors: [door(322, 400, "ne", 36)],
-      extras: ['<path d="M490 340H594" fill="none" stroke="#ff5722" stroke-width="1.5" stroke-dasharray="6 5"/>'],
+      windows: [[110, 320, 220, 320], [360, 320, 410, 320], [120, 130, 190, 130], [280, 130, 340, 130], [460, 130, 500, 130], [530, 130, 570, 130], [90, 170, 90, 280], [590, 170, 590, 280]],
+      doors: [door(366, 320, "se", 34)],
+      extras: [
+        '<path d="M88 348H592" fill="none" stroke="#1547d8" stroke-width="1.2" stroke-dasharray="7 6"/>',
+        '<path d="M150 348l20-28M210 348l20-28M380 348l20-28M440 348l20-28" fill="none" stroke="#ff5722" stroke-width="1.6"/>'
+      ],
       notes: [
-        note(547, 178, "POOL", { color: "#1547d8", weight: 500, spacing: 0.8 }),
-        note(542, 318, "TENNIS", { color: "#1547d8", weight: 500, spacing: 0.7 }),
-        note(542, 368, "COURT", { color: "#1547d8", weight: 500, spacing: 0.7 }),
-        note(300, 78, "DEEP OVERHANG / STEEL POSTS")
+        note(340, 108, "DEEP FLAT OVERHANG / STEEL POSTS"),
+        note(320, 440, "POOL", { color: "#1547d8", weight: 500, spacing: 0.8 })
       ]
     }
     },
@@ -453,20 +491,28 @@
       sourceUrl: "https://www.latimes.com/la-hmw-hotpropcrosby2-2009sep02-story.html",
       bpTitle: "OPENFRAME / SAMPLE / BING CROSBY", bpRight: "7,132 SQ FT / 2 STORIES",
       dimBottom: "≈66'-0\"", dimLeft: "≈42'-0\"",
-      alt: "Concept blueprint for a two-story Colonial Revival house inspired by Bing Crosby's Toluca Lake estate, with living, dining, entry hall, stair, library, billiards room, and den.",
+      alt: "Concept blueprint for a two-story Colonial Revival house inspired by Bing Crosby's Toluca Lake estate, with living, dining, entry hall, stair, library, billiards room, den, a columned portico, and end chimneys.",
       plan: {
-      shell: { r: [130, 100, 440, 320] },
+      shell: [{ r: [130, 110, 440, 300] }, { r: [300, 410, 100, 50], w: 3.5 }],
+      zones: [{ r: [130, 110, 440, 300], kind: "tint" }],
       rooms: [
-        room(130, 100, 170, 160, "LIVING", "marble fireplace"),
-        room(130, 260, 170, 160, "DINING", "20'-0\" × 18'-0\""),
-        room(300, 100, 100, 150, "ENTRY HALL", "center hall"),
-        room(300, 250, 100, 170, "STAIR", "to 6 bedrooms"),
-        room(400, 100, 170, 160, "LIBRARY", "five fireplaces"),
-        room(400, 260, 85, 160, "BILLIARDS"),
-        room(485, 260, 85, 160, "DEN", "wet bar")
+        room(130, 110, 160, 150, "LIVING", "marble fireplace"),
+        room(130, 260, 160, 150, "DINING", "20'-0\" × 18'-0\""),
+        room(290, 110, 100, 130, "ENTRY HALL", "center hall"),
+        room(290, 240, 100, 170, "STAIR", "to 6 bedrooms"),
+        room(390, 110, 180, 150, "LIBRARY", "five fireplaces"),
+        room(390, 260, 90, 150, "BILLIARDS"),
+        room(480, 260, 90, 150, "DEN", "wet bar")
       ],
-      windows: [[170, 100, 240, 100], [430, 100, 530, 100], [130, 150, 130, 220], [130, 300, 130, 370], [570, 310, 570, 370], [170, 420, 260, 420], [420, 420, 460, 420]],
-      doors: [door(332, 420, "ne", 36)]
+      windows: [[165, 110, 225, 110], [435, 110, 525, 110], [130, 160, 130, 230], [130, 300, 130, 370], [570, 160, 570, 230], [570, 300, 570, 370], [170, 410, 240, 410], [450, 410, 520, 410]],
+      doors: [door(332, 460, "ne", 34)],
+      extras: [
+        '<g fill="#f2f6fb" stroke="#1547d8" stroke-width="2"><rect x="146" y="94" width="26" height="18"/><rect x="528" y="94" width="26" height="18"/></g>',
+        '<g fill="#f2f6fb" stroke="#1547d8" stroke-width="1.8"><circle cx="307" cy="454" r="4"/><circle cx="325" cy="454" r="4"/><circle cx="375" cy="454" r="4"/><circle cx="393" cy="454" r="4"/></g>'
+      ],
+      notes: [
+        note(350, 488, "COLUMNED PORTICO / BRICK END CHIMNEYS")
+      ]
     }
     },
     "breakwater": {
@@ -477,25 +523,31 @@
       creditHtml: 'Available OPENFRAME concept model, 18 December 2026. Not built; planning targets only. No public record.',
       bpTitle: "OPENFRAME / CONCEPT / BREAKWATER 2100", bpRight: "2,100 SQ FT / 2 STORIES",
       dimBottom: "≈45'-0\"", dimLeft: "≈24'-0\"",
-      alt: "Concept blueprint for Breakwater 2100, a private two-story ocean house on a hydrofoil platform with an owner suite, guest suite, bath, kitchen, a glass living prow, and a tidal deck.",
+      alt: "Concept blueprint for Breakwater 2100, a private two-story ocean house on a hydrofoil platform with an owner suite, guest suite, bath, kitchen, a glass living salon, side decks, and a drone pad.",
       plan: {
-      shell: { p: [[100, 140], [520, 140], [620, 260], [520, 380], [100, 380]] },
+      shell: { p: [[110, 150], [470, 150], [590, 250], [470, 350], [110, 350]] },
       zones: [
-        { p: [[520, 140], [620, 260], [520, 380]], kind: "prow" },
-        { p: [[84, 260], [184, 116], [498, 116], [636, 260], [498, 404], [184, 404]], kind: "dashed" }
+        { p: [[470, 150], [590, 250], [470, 350]], kind: "prow" },
+        { r: [64, 190, 46, 150], kind: "tint" },
+        { p: [[470, 170], [560, 190], [630, 250], [560, 320], [470, 330]], kind: "tint" },
+        { p: [[84, 250], [160, 140], [470, 140], [604, 250], [470, 360], [160, 360]], kind: "dashed" }
       ],
       rooms: [
-        room(100, 140, 150, 120, "OWNER SUITE", "private deck"),
-        room(100, 260, 150, 120, "GUEST SUITE", "private deck"),
-        room(250, 140, 180, 120, "BATH"),
-        room(250, 260, 180, 120, "KITCHEN"),
-        { p: [[430, 140], [520, 140], [620, 260], [520, 380], [430, 380]], wall: false, name: "LIVING", sub: "GLASS PROW", at: [498, 254] }
+        room(110, 150, 140, 100, "OWNER SUITE", "private deck"),
+        room(110, 250, 140, 100, "GUEST SUITE", "private deck"),
+        room(250, 150, 110, 100, "BATH"),
+        room(250, 250, 110, 100, "KITCHEN"),
+        { p: [[360, 150], [470, 150], [590, 250], [470, 350], [360, 350]], wall: false, name: "LIVING", sub: "glass salon", at: [456, 246] }
       ],
-      windows: [[526, 148, 612, 260], [612, 260, 526, 372], [130, 140, 210, 140], [130, 380, 210, 380]],
-      extras: ['<path d="M250 290h-32M250 290v-32M430 170h32M430 170v32" fill="none" stroke="#ff5722" stroke-width="1.8"/>'],
+      windows: [[478, 166, 578, 250], [578, 250, 478, 334], [130, 150, 200, 150], [130, 350, 200, 350]],
+      extras: [
+        '<g fill="none" stroke="#ff5722" stroke-width="1.7"><circle cx="532" cy="250" r="20"/><path d="M524 250h16M532 242v16"/></g>'
+      ],
       notes: [
-        note(360, 106, "HYDROFOIL PLATFORM / SOLAR WING"),
-        note(360, 432, "TIDAL DECK / LIFTS ABOVE CHOP", { color: "#b43a10", weight: 500 })
+        note(350, 124, "SOLAR WING ROOF / HYDROFOIL LEGS"),
+        note(532, 254, "DRONE", { size: 8.2, color: "#b43a10", weight: 500 }),
+        note(87, 268, "DECK", { size: 8 }),
+        note(330, 388, "TIDAL DECK / LIFTS ABOVE CHOP", { color: "#b43a10", weight: 500 })
       ]
     }
     },
@@ -507,26 +559,32 @@
       creditHtml: 'Available OPENFRAME concept model, 18 December 2026. Not built; planning targets only. No public record.',
       bpTitle: "OPENFRAME / CONCEPT / CANOPY 2200", bpRight: "2,200 SQ FT / 2 STORIES",
       dimBottom: "≈46'-0\"", dimLeft: "≈40'-0\"",
-      alt: "Concept blueprint for Canopy 2200, a private two-story sky-court house under a retractable glass roof, with living, chef's kitchen, studio, two bedrooms, bath, entry, and car lift.",
+      alt: "Concept blueprint for Canopy 2200, a private two-story sky-court house under a retractable glass roof, with living, chef's kitchen, studio, two bedrooms, bath, entry, a glass car lift, and a cantilever pool.",
       plan: {
-      shell: { r: [130, 80, 460, 400] },
-      zones: [{ r: [280, 200, 160, 160], kind: "sky" }],
-      rooms: [
-        room(130, 80, 170, 200, "LIVING", "opens to sky court"),
-        room(440, 80, 150, 200, "KITCHEN", "chef's table"),
-        { r: [300, 80, 140, 120], wall: false, name: "ENTRY", at: [370, 148] },
-        room(440, 280, 150, 100, "BED 01"),
-        room(440, 380, 150, 100, "BED 02"),
-        room(300, 360, 140, 120, "BATH"),
-        { r: [130, 280, 170, 200], wall: false, name: "STUDIO", at: [148, 334], anchor: "start" }
+      shell: { r: [130, 70, 460, 350] },
+      zones: [
+        { r: [290, 170, 150, 110], kind: "sky" },
+        { r: [250, 432, 240, 64], rx: 6, kind: "pool" }
       ],
-      windows: [[168, 80, 264, 80], [458, 80, 554, 80], [130, 150, 130, 224], [130, 338, 130, 410], [590, 150, 590, 224], [590, 338, 590, 410]],
-      extras: ['<g fill="none" stroke="#111315" stroke-width="1.6"><circle cx="330" cy="292" r="19"/><path d="M330 311v18M330 329l-10 10M330 329l10 10"/><circle cx="392" cy="318" r="14"/><path d="M392 332v14M392 346l-8 8M392 346l8 8"/></g>'],
+      rooms: [
+        room(130, 70, 160, 180, "LIVING", "opens to sky court"),
+        room(440, 70, 150, 180, "KITCHEN", "chef's table"),
+        { r: [290, 70, 150, 100], wall: false, name: "ENTRY", at: [365, 124] },
+        { r: [130, 250, 160, 170], wall: false, name: "STUDIO", at: [210, 322] },
+        room(300, 280, 130, 90, "CAR LIFT", "glass shaft"),
+        room(300, 370, 130, 50, "BATH"),
+        room(440, 250, 150, 85, "BED 01"),
+        room(440, 335, 150, 85, "BED 02")
+      ],
+      windows: [[160, 70, 250, 70], [470, 70, 560, 70], [130, 120, 130, 200], [130, 300, 130, 390], [590, 120, 590, 200], [590, 300, 590, 390], [470, 420, 560, 420]],
+      extras: [
+        '<g fill="none" stroke="#111315" stroke-width="1.5"><rect x="318" y="344" width="38" height="15" rx="5"/><rect x="372" y="344" width="38" height="15" rx="5"/></g>'
+      ],
       notes: [
-        note(360, 104, "MASS TIMBER / RETRACTABLE GLASS ROOF"),
-        note(148, 440, "CAR LIFT", { cls: "bp-label", size: 12.4, anchor: "start" }),
-        note(360, 244, "SKY COURT", { cls: "bp-label", size: 10.8, color: "#111315" }),
-        note(360, 260, "RETRACTABLE ROOF", { size: 8.8, spacing: 0.5 })
+        note(365, 60, "MASS TIMBER / RETRACTABLE GLASS ROOF", { size: 8.4 }),
+        note(365, 222, "SKY COURT", { cls: "bp-label", size: 10.6, color: "#111315" }),
+        note(365, 238, "retractable glass roof", { size: 8.4, spacing: 0.4 }),
+        note(370, 468, "CANTILEVER POOL", { color: "#1547d8", weight: 500, spacing: 0.7 })
       ]
     }
     },
@@ -538,30 +596,30 @@
       creditHtml: 'Available OPENFRAME concept model, 18 December 2026. Not built; planning targets only. No public record.',
       bpTitle: "OPENFRAME / CONCEPT / DUNE 2085", bpRight: "1,600 SQ FT / 1 STORY",
       dimBottom: "≈50'-0\"", dimLeft: "≈36'-0\"",
-      alt: "Concept blueprint for Dune 2085, a private one-story desert observatory house around an open sun court, with living, kitchen, dining, owner suite, guest suite, bath, plant room, and observatory.",
+      alt: "Concept blueprint for Dune 2085, a private one-story desert observatory house with living, kitchen, dining, owner suite, guest suite, bath and plant room, a round glass oculus observatory, a tilted solar-skin roof, and an infinity pool.",
       plan: {
-      shell: { p: [[120, 90], [300, 90], [300, 330], [420, 330], [420, 90], [600, 90], [600, 460], [120, 460]], w: 5 },
+      shell: [{ r: [120, 120, 350, 230] }, { c: [490, 250, 62] }],
       zones: [
-        { p: [[120, 90], [300, 90], [300, 330], [420, 330], [420, 90], [600, 90], [600, 460], [120, 460]], kind: "tint" },
-        { r: [300, 90, 120, 240], kind: "sun" },
-        { r: [300, 90, 120, 240], kind: "dashed" }
+        { r: [120, 120, 350, 230], kind: "tint" },
+        { c: [490, 250, 62], kind: "tint" },
+        { r: [420, 384, 200, 66], rx: 10, kind: "pool" },
+        { p: [[96, 104], [500, 76], [512, 108], [140, 140]], kind: "dashed" }
       ],
       rooms: [
-        room(120, 90, 90, 210, "LIVING"),
-        room(210, 90, 90, 210, "KITCHEN"),
-        room(120, 300, 180, 160, "DINING", "court view"),
-        room(420, 90, 90, 210, "OWNER SUITE"),
-        room(510, 90, 90, 210, "GUEST SUITE"),
-        room(420, 300, 180, 160, "BATH / PLANT"),
-        room(300, 390, 120, 70, "OBSERVATORY")
+        room(120, 120, 150, 90, "OWNER SUITE"),
+        room(270, 120, 90, 90, "BATH / PLANT"),
+        room(360, 120, 110, 90, "GUEST SUITE"),
+        room(120, 210, 150, 140, "LIVING", "glass wall / fire"),
+        room(270, 210, 90, 140, "DINING", "canyon view"),
+        { r: [360, 210, 110, 140], wall: false, name: "KITCHEN", sub: "stone bench", at: [395, 264] },
+        { c: [490, 250, 62], wall: false, name: "OBSERVATORY", sub: "glass oculus", at: [490, 246] }
       ],
-      windows: [[120, 146, 120, 216], [120, 334, 120, 404], [600, 146, 600, 216], [600, 334, 600, 404]],
-      doors: [door(340, 460, "ne", 40)],
-      extras: ['<g fill="none" stroke="#ff5722" stroke-width="1.8"><circle cx="360" cy="286" r="14"/><path d="M360 264v-7M360 308v7M338 286h-7M389 286h7M345 271l-5-5M380 306l5 5M375 271l5-5M340 306l-5 5"/></g>'],
+      windows: [[150, 350, 250, 350], [290, 350, 350, 350], [380, 350, 450, 350], [160, 120, 220, 120], [400, 120, 440, 120]],
+      doors: [door(306, 350, "se", 34)],
       notes: [
-        note(360, 76, "SOLAR-SKIN ROOF / SHADE WINGS"),
-        note(360, 214, "SUN COURT", { cls: "bp-label", size: 11.2, color: "#111315" }),
-        note(360, 231, "NIGHT OCULUS", { size: 8.8, spacing: 0.5 })
+        note(300, 112, "TILTED SOLAR-SKIN ROOF", { size: 8.4 }),
+        note(520, 422, "INFINITY POOL", { color: "#1547d8", weight: 500, spacing: 0.7 }),
+        note(220, 492, "STONE RETAINING WALL / GARAGE BELOW")
       ]
     }
     },
@@ -572,29 +630,32 @@
       sampleNote: "OPENFRAME Daily, Day 02. 2,300 sq ft, 1 story, a stone courtyard house under a pivoting shade sail. Not built; all numbers are planning targets.",
       creditHtml: 'OPENFRAME Daily concept, Day 02, 20 December 2026. Not built; planning targets only. No public record.',
       bpTitle: "OPENFRAME / DAILY 02 / SUNDIAL 2300", bpRight: "2,300 SQ FT / 1 STORY",
-      dimBottom: "≈62'-0\"", dimLeft: "≈42'-0\"",
-      alt: "Concept blueprint for Sundial 2300, a one-story desert courtyard house with living, dining, kitchen, owner suite, second bedroom, entry, and a circular stone court under a pivoting shade sail.",
+      dimBottom: "≈62'-0\"", dimLeft: "≈49'-0\"",
+      alt: "Concept blueprint for Sundial 2300, a one-story desert house with buff stone end wings, a glass living and dining center, owner suite, second bedroom, bath, kitchen, and a circular reflecting pool under a pivoting bronze shade sail.",
       plan: {
-      shell: { r: [110, 100, 350, 300] },
+      shell: { r: [110, 140, 440, 220] },
       zones: [
-        { r: [110, 100, 350, 300], kind: "tint" },
-        { c: [550, 250, 84], kind: "shade" }
+        { r: [110, 140, 440, 220], kind: "tint" },
+        { c: [330, 442, 50], kind: "pool" },
+        { p: [[106, 432], [330, 206], [554, 432], [330, 476]], kind: "dashed" }
       ],
       rooms: [
-        room(110, 100, 160, 150, "LIVING", "opens to court"),
-        room(110, 250, 160, 150, "DINING", "18'-0\" × 15'-0\""),
-        room(270, 100, 90, 150, "KITCHEN", "stone bench"),
-        room(270, 250, 90, 150, "ENTRY", "front door"),
-        room(360, 100, 100, 150, "OWNER SUITE", "court view"),
-        room(360, 250, 100, 150, "BED 02", "guest")
+        room(110, 140, 120, 110, "OWNER SUITE", "stone wing"),
+        room(110, 250, 120, 110, "KITCHEN", "stone bench"),
+        { r: [230, 140, 110, 220], wall: false, name: "LIVING", sub: "glass wall", at: [285, 196] },
+        { r: [340, 140, 90, 220], wall: false, name: "DINING", sub: "opens to pool", at: [385, 196] },
+        room(430, 140, 120, 110, "BED 02", "guest suite"),
+        room(430, 250, 120, 110, "BATH", "stone wing")
       ],
-      windows: [[150, 100, 230, 100], [300, 100, 330, 100], [390, 100, 440, 100], [110, 140, 110, 220], [110, 300, 110, 370], [460, 300, 460, 370]],
-      doors: [door(292, 400, "ne", 36)],
-      extras: ['<circle cx="550" cy="250" r="58" fill="none" stroke="#1547d8" stroke-width="1.5" stroke-dasharray="6 5"/>'],
+      windows: [[140, 360, 200, 360], [250, 360, 310, 360], [350, 360, 410, 360], [460, 360, 520, 360], [140, 140, 200, 140], [270, 140, 390, 140], [460, 140, 520, 140]],
+      doors: [door(314, 360, "se", 32)],
+      extras: [
+        '<circle cx="330" cy="442" r="62" fill="none" stroke="#1547d8" stroke-width="1.5" stroke-dasharray="5 5"/>',
+        '<g fill="#ff5722"><circle cx="102" cy="432" r="5"/><circle cx="558" cy="432" r="5"/></g>'
+      ],
       notes: [
-        note(360, 78, "PIVOTING SHADE SAIL / STONE COURT"),
-        note(550, 244, "STONE COURT", { color: "#1547d8", weight: 500, spacing: 0.7 }),
-        note(550, 262, "shade sail", { size: 8.8, spacing: 0.4 })
+        note(330, 76, "PIVOTING BRONZE SHADE SAIL / STONE COURT"),
+        note(330, 446, "REFLECTING POOL", { color: "#1547d8", weight: 500, spacing: 0.6, size: 8.6 })
       ]
     }
     },
@@ -606,33 +667,36 @@
       creditHtml: 'OPENFRAME Daily concept, Day 03, 20 December 2026. Not built; planning targets only. No public record.',
       bpTitle: "OPENFRAME / DAILY 03 / TIDE 1900", bpRight: "1,900 SQ FT / 2 STORIES",
       dimBottom: "≈62'-0\"", dimLeft: "≈38'-0\"",
-      alt: "Concept blueprint for Tide 1900, a two-story curved glass tower on a tidal cove with living, kitchen and dining, owner suite, second bedroom, bath, stair lantern, a timber deck, a tidal pool, and a curved stone sea wall.",
+      alt: "Concept blueprint for Tide 1900, a two-story curved glass tower on a tidal cove with living, kitchen and dining, owner suite, second bedroom, bath, stair lantern, a timber deck on the right, and a curved stone sea wall around a tidal pool in front.",
       plan: {
-      shell: [{ c: [270, 240, 150], w: 4 }, { c: [270, 240, 48], w: 2.5 }, { r: [420, 205, 180, 130], w: 3 }],
+      shell: [{ c: [300, 230, 125], w: 4 }, { c: [300, 230, 44], w: 2.5 }, { r: [425, 185, 175, 110], w: 3 }],
       zones: [
-        { c: [270, 240, 150], kind: "tint" },
-        { r: [420, 205, 180, 130], kind: "tint" }
+        { c: [300, 230, 125], kind: "tint" },
+        { r: [425, 185, 175, 110], kind: "tint" },
+        { p: [[128, 342], [205, 326], [286, 360], [360, 384], [394, 420], [362, 456], [280, 470], [200, 454], [140, 398]], kind: "pool" }
       ],
-      walls: [[228, 216, 140, 165], [312, 216, 400, 165], [270, 288, 270, 390], [270, 192, 270, 90]],
+      walls: [[223, 131, 273, 195], [327, 265, 377, 329], [223, 329, 273, 265], [327, 195, 377, 131]],
       rooms: [
-        { c: [270, 240, 150], wall: false, name: "LIVING", sub: "glass to sea", at: [200, 154] },
-        { c: [270, 240, 150], wall: false, name: "KITCHEN / DINING", sub: "tidal view", at: [338, 154] },
-        { c: [270, 240, 150], wall: false, name: "OWNER SUITE", sub: "glass floor", at: [188, 304] },
-        { c: [270, 240, 150], wall: false, name: "BED 02", at: [354, 296] },
-        { r: [420, 205, 180, 130], wall: false, name: "TIMBER DECK", sub: "over the tide", at: [510, 270] }
+        { c: [300, 230, 125], wall: false, name: "LIVING", at: [206, 224] },
+        { c: [300, 230, 125], wall: false, name: "KITCHEN + DINING", nameSize: 10.2, at: [300, 133] },
+        { c: [300, 230, 125], wall: false, name: "OWNER SUITE", at: [300, 326] },
+        { c: [300, 230, 125], wall: false, name: "BED 02", at: [396, 224] },
+        { r: [425, 185, 175, 110], wall: false, name: "TIMBER DECK", sub: "over the tide", at: [512, 236] }
       ],
-      windows: [[490, 205, 490, 335], [530, 205, 530, 335], [570, 205, 570, 335]],
+      windows: [[450, 185, 450, 295], [490, 185, 490, 295], [530, 185, 530, 295]],
       extras: [
-        '<g fill="none" stroke="#8ea6ff" stroke-width="6"><path d="M150 150A150 150 0 0 1 220 105M327 108A150 150 0 0 1 392 147M132 285A150 150 0 0 0 160 342M380 338A150 150 0 0 0 419 280"/></g>',
-        '<g fill="none" stroke="#ff5722" stroke-width="2"><rect x="450" y="350" width="150" height="64" rx="32"/><path d="M625 120Q670 280 625 440" stroke-width="3"/><path d="M246 244a24 24 0 1 1 24 24"/></g>'
+        '<g fill="none" stroke="#8ea6ff" stroke-width="6"><path d="M200 155A125 125 0 0 1 258 117M348 120A125 125 0 0 1 402 152M185 268A125 125 0 0 0 208 315M392 312A125 125 0 0 0 424 263"/></g>',
+        '<path d="M126 320C92 400 160 492 280 490S436 452 452 402" fill="none" stroke="#1547d8" stroke-width="9" stroke-opacity=".38"/>',
+        '<path d="M126 320C92 400 160 492 280 490S436 452 452 402" fill="none" stroke="#1547d8" stroke-width="1.6" stroke-dasharray="6 5"/>',
+        '<path d="M462 300l14 10M476 300l-14 10M522 300l14 10M536 300l-14 10M578 300l14 10M592 300l-14 10" fill="none" stroke="#ff5722" stroke-width="1.5"/>'
       ],
       notes: [
-        note(360, 78, "CURVED GLASS TOWER / TIDAL POOL"),
-        note(354, 322, "BATH", { cls: "bp-label", size: 10.4, color: "#111315" }),
-        note(270, 234, "STAIR / LANTERN", { cls: "bp-label", size: 8.8, color: "#111315", spacing: 0.4 }),
-        note(270, 250, "ROTATING GLASS", { size: 7.6, spacing: 0.4 }),
-        note(525, 386, "TIDAL POOL", { cls: "bp-label", size: 10.2, color: "#111315", spacing: 0.5 }),
-        note(636, 458, "SEA WALL", { size: 8.6, spacing: 0.5 })
+        note(300, 84, "CURVED GLASS TOWER / COPPER ROOF / TIDAL POOL"),
+        note(372, 288, "BATH", { cls: "bp-label", size: 9, color: "#111315" }),
+        note(300, 226, "STAIR / LANTERN", { cls: "bp-label", size: 8.4, color: "#111315", spacing: 0.4 }),
+        note(300, 240, "ROTATING GLASS", { size: 7.4, spacing: 0.4 }),
+        note(280, 418, "TIDAL POOL", { color: "#1547d8", weight: 500, size: 10, spacing: 0.5 }),
+        note(96, 304, "SEA WALL", { anchor: "start", size: 8.6 })
       ]
     }
     },
@@ -670,77 +734,123 @@
 
   var RENDERS = {
     'home-alone': {
-      src: 'assets/renders/home-alone.jpg',
-      alt: 'Concept exterior render of a three-story red brick Georgian house in winter, with white trim, black shutters, a green front door, and snow on the lawn.'
+      views: [
+        { label: 'Exterior', src: 'assets/renders/home-alone.jpg', alt: 'Concept exterior render of a three-story red brick Georgian house in winter, with white trim, black shutters, a green front door, and snow on the lawn.' },
+        { label: 'Aerial', src: 'assets/renders/home-alone-aerial.jpg', alt: 'Concept aerial render of the Home Alone house study from the front, showing a symmetric three-story red brick Georgian house with a slate roof, three dormers, brick chimneys, white one-story side porch wings, a snow-covered lawn, and a path to the green front door.' },
+        { label: 'Interior', src: 'assets/renders/home-alone-interior.jpg', alt: 'Concept interior render of the living room in the Home Alone house study: hardwood floor, white plaster walls, fireplace with a white mantel, tall windows with black shutters looking out to snow, cream seating, warm lamps, and holiday greenery.' }
+      ]
     },
     'godfather': {
-      src: 'assets/renders/godfather.jpg',
-      alt: 'Concept exterior render of a three-story English Tudor manor with steep gables, dark timber beams, pale stucco, a stone base, tall chimneys, and a broad lawn.'
+      views: [
+        { label: 'Exterior', src: 'assets/renders/godfather.jpg', alt: 'Concept exterior render of a three-story English Tudor manor with steep gables, dark timber beams, pale stucco, a stone base, tall chimneys, and a broad lawn.' },
+        { label: 'Aerial', src: 'assets/renders/godfather-aerial.jpg', alt: 'Concept aerial render of the Godfather house study from the front, showing a three-story English Tudor manor with a stone ground floor, central stone entry porch, steep gables, tall brick chimneys, a small dark-roofed wing on the right, a broad lawn, and mature trees.' },
+        { label: 'Interior', src: 'assets/renders/godfather-interior.jpg', alt: 'Concept interior render of the grand entry hall in the Godfather house study: stone floor, carved dark oak staircase, timber beams, a stone fireplace, warm wall lamps, and tall leaded windows.' }
+      ]
     },
     'gamble': {
-      src: 'assets/renders/gamble.jpg',
-      alt: 'Concept exterior render of a two-story Arts and Crafts house with a low hipped roof, wide eaves, a timber porch, a stone base, and a warm garden.'
+      views: [
+        { label: 'Exterior', src: 'assets/renders/gamble.jpg', alt: 'Concept exterior render of a two-story Arts and Crafts house with a low hipped roof, wide eaves, a timber porch, a stone base, and a warm garden.' },
+        { label: 'Aerial', src: 'assets/renders/gamble-aerial.jpg', alt: 'Concept aerial render of the Gamble House study from the front, showing a shingled Arts and Crafts house with a gabled roof, stone chimney, stone base, a timber pergola porch with broad steps on the right, and a garden with camellias and oak trees.' },
+        { label: 'Interior', src: 'assets/renders/gamble-interior.jpg', alt: 'Concept interior render of the living room in the Gamble House study: warm oak woodwork, built-in bench, stone fireplace, leaded glass bookcase, beamed ceiling, Arts and Crafts armchairs, and a green garden view through wide windows.' }
+      ]
     },
     'twin-palms': {
-      src: 'assets/renders/twin-palms.jpg',
-      alt: 'Concept exterior render at sunset of a single-story white desert-modern house with low flat wings, glass walls, two tall palm trees, a piano-shaped turquoise pool, and mountains behind.'
+      views: [
+        { label: 'Exterior', src: 'assets/renders/twin-palms.jpg', alt: 'Concept exterior render at sunset of a single-story white desert-modern house with low flat wings, glass walls, two tall palm trees, a piano-shaped turquoise pool, and mountains behind.' },
+        { label: 'Aerial', src: 'assets/renders/twin-palms-aerial.jpg', alt: 'Concept aerial render of the Twin Palms house study from the front, showing a long white flat-roof bar with solid end wings, a glass living center, two tall palms, a piano-shaped turquoise pool, a concrete deck, and desert mountains behind at sunset.' },
+        { label: 'Interior', src: 'assets/renders/twin-palms-interior.jpg', alt: 'Concept interior render of the living room in the Twin Palms house study: white walls, polished concrete floor, floor-to-ceiling glass looking out to the turquoise pool, two palms and desert mountains, low cream sofas, round coffee table, and a slim bronze fireplace at sunset.' }
+      ]
     },
     'honeymoon-hideaway': {
-      src: 'assets/renders/honeymoon-hideaway.jpg',
-      alt: 'Concept exterior render at dusk of a three-level circular mid-century house with four stone and glass round pavilions, a wide winged roof, palm trees, mountains, and a pool.'
+      views: [
+        { label: 'Exterior', src: 'assets/renders/honeymoon-hideaway.jpg', alt: 'Concept exterior render at dusk of a three-level circular mid-century house with four stone and glass round pavilions, a wide winged roof, palm trees, mountains, and a pool.' },
+        { label: 'Aerial', src: 'assets/renders/honeymoon-hideaway-aerial.jpg', alt: 'Concept aerial render of the Honeymoon Hideaway study from the front, showing a three-level circular house of stacked round stone and glass drums under a winged copper roof, a kidney-shaped pool to the right, palm trees, and desert mountains at dusk.' },
+        { label: 'Interior', src: 'assets/renders/honeymoon-hideaway-interior.jpg', alt: 'Concept interior render of the round living room in the Honeymoon Hideaway study: curved glass wall looking out to palms and desert mountains at dusk, central round stone fireplace, circular cream sofa, and a warm wood ceiling.' }
+      ]
     },
     'monroe-house': {
-      src: 'assets/renders/monroe-house.jpg',
-      alt: 'Concept exterior render of a one-story white Spanish Colonial Revival house with a terracotta tile roof, arched wood entry, brick chimney, Saltillo tile patio, kidney-shaped pool, small guest casita, and citrus trees.'
+      views: [
+        { label: 'Exterior', src: 'assets/renders/monroe-house.jpg', alt: 'Concept exterior render of a one-story white Spanish Colonial Revival house with a terracotta tile roof, arched wood entry, brick chimney, Saltillo tile patio, kidney-shaped pool, small guest casita, and citrus trees.' },
+        { label: 'Aerial', src: 'assets/renders/monroe-house-aerial.jpg', alt: 'Concept aerial render of the Monroe house study from the front, showing an L-shaped one-story white Spanish Colonial Revival house with a terracotta tile roof, open courtyard, arched entry, brick chimney, kidney-shaped pool in front, guest casita, and citrus trees.' },
+        { label: 'Interior', src: 'assets/renders/monroe-house-interior.jpg', alt: 'Concept interior render of the living room in the Monroe house study: white stucco walls, dark wood ceiling beams, tiled fireplace, arched doorway, terracotta floor, French doors to a sunny patio, and cream seating.' }
+      ]
     },
     'nat-king-cole': {
-      src: 'assets/renders/nat-king-cole.jpg',
-      alt: 'Concept exterior render of a two-story red-brick English Tudor mansion with steep gables, tall chimneys, stone trim, an arched entry, a clipped lawn, and mature trees.'
+      views: [
+        { label: 'Exterior', src: 'assets/renders/nat-king-cole.jpg', alt: 'Concept exterior render of a two-story red-brick English Tudor mansion with steep gables, tall chimneys, stone trim, an arched entry, a clipped lawn, and mature trees.' },
+        { label: 'Aerial', src: 'assets/renders/nat-king-cole-aerial.jpg', alt: 'Concept aerial render of the Nat King Cole house study from the front, showing a two-story red brick English Tudor mansion with three steep front gables, projecting bay windows, a stone arched entry porch, tall brick chimneys, a front lawn, and mature trees.' },
+        { label: 'Interior', src: 'assets/renders/nat-king-cole-interior.jpg', alt: 'Concept interior render of the library in the Nat King Cole house study: dark wood paneling, built-in bookshelves, leaded glass windows, carved stone fireplace, leather armchairs, and brass reading lamps.' }
+      ]
     },
     'dinah-shore': {
-      src: 'assets/renders/dinah-shore.jpg',
-      alt: 'Concept exterior render of a long single-story desert-modern house with buff brick and stone walls, deep flat wood-lined overhangs, walls of glass, thin steel posts, a pool, palm trees, and mountains behind.'
+      views: [
+        { label: 'Exterior', src: 'assets/renders/dinah-shore.jpg', alt: 'Concept exterior render of a long single-story desert-modern house with buff brick and stone walls, deep flat wood-lined overhangs, walls of glass, thin steel posts, a pool, palm trees, and mountains behind.' },
+        { label: 'Aerial', src: 'assets/renders/dinah-shore-aerial.jpg', alt: 'Concept aerial render of the Dinah Shore estate study from the front, showing a long single-story desert-modern house with buff stone end walls, a deep flat overhanging roof, a glass front, a long pool in front, palm trees, and desert mountains at golden hour.' },
+        { label: 'Interior', src: 'assets/renders/dinah-shore-interior.jpg', alt: 'Concept interior render of the sunken living room in the Dinah Shore estate study: low cream sofas, a glass wall with thin steel posts looking out to the pool and mountains, a buff stone wall with a linear fireplace, and warm evening light.' }
+      ]
     },
     'bing-crosby': {
-      src: 'assets/renders/bing-crosby.jpg',
-      alt: 'Concept exterior render of a stately two-story white Colonial Revival house with brick end chimneys, dark shutters, a columned entry porch, a gray roof, a curved drive, and a wide green lawn.'
+      views: [
+        { label: 'Exterior', src: 'assets/renders/bing-crosby.jpg', alt: 'Concept exterior render of a stately two-story white Colonial Revival house with brick end chimneys, dark shutters, a columned entry porch, a gray roof, a curved drive, and a wide green lawn.' },
+        { label: 'Aerial', src: 'assets/renders/bing-crosby-aerial.jpg', alt: 'Concept aerial render of the Bing Crosby house study from the front, showing a symmetric two-story white Colonial Revival house with a gray hipped roof, brick end chimneys, dark shutters, a central columned entry portico, a curved drive, and a wide green lawn.' },
+        { label: 'Interior', src: 'assets/renders/bing-crosby-interior.jpg', alt: 'Concept interior render of the center entry hall in the Bing Crosby house study: black and white marble floor, curved staircase with dark wood rails, white wainscot walls, tall windows, and a round table with flowers.' }
+      ]
     },
     'breakwater': {
-      src: 'assets/renders/breakwater.jpg',
-      alt: 'Concept exterior render at dusk of Breakwater 2100, a private white ocean house raised on hydrofoil legs, with a glass salon prow, solar wing roof, drone pad, and yacht slip.'
+      views: [
+        { label: 'Exterior', src: 'assets/renders/breakwater.jpg', alt: 'Concept exterior render at dusk of Breakwater 2100, a private white ocean house raised on hydrofoil legs, with a glass salon prow, solar wing roof, drone pad, and yacht slip.' },
+        { label: 'Aerial', src: 'assets/renders/breakwater-aerial.jpg', alt: 'Concept aerial render of Breakwater 2100 from the front left at dusk, showing a white ocean pod raised on hydrofoil legs, a curved glass salon facing a wide timber deck, a circular drone pad and yacht slip on the right, and calm blue sea behind.' },
+        { label: 'Interior', src: 'assets/renders/breakwater-interior.jpg', alt: 'Concept interior render of the glass salon in Breakwater 2100: curved white shell walls, a wide curved glass wall looking out to open sea and a timber deck at dusk, cream curved sofa, and warm wood floor.' }
+      ]
     },
     'canopy': {
-      src: 'assets/renders/canopy.jpg',
-      alt: 'Concept exterior render at dusk of Canopy 2200, a private mass timber and black steel sky-court house with a retractable glass roof, vertical gardens, glass car lift, and a cantilevered pool over the street.'
+      views: [
+        { label: 'Exterior', src: 'assets/renders/canopy.jpg', alt: 'Concept exterior render at dusk of Canopy 2200, a private mass timber and black steel sky-court house with a retractable glass roof, vertical gardens, glass car lift, and a cantilevered pool over the street.' },
+        { label: 'Aerial', src: 'assets/renders/canopy-aerial.jpg', alt: 'Concept aerial render of Canopy 2200 from the street corner at dusk, showing a multi-level mass-timber and black steel house with a retractable glass roof over a central atrium, a glass car lift with white cars, roof gardens, and a pool cantilevered over the front sidewalk.' },
+        { label: 'Interior', src: 'assets/renders/canopy-interior.jpg', alt: 'Concept interior render of the living room in Canopy 2200: warm oak timber walls and ceiling, black steel columns, cream sofas, and glass doors looking into the central sky court and glass car lift with a white car.' }
+      ]
     },
     'dune': {
-      src: 'assets/renders/dune.jpg',
-      alt: 'Concept exterior render at sunset of Dune 2085, a private stone desert observatory with a tilted solar-skin roof, glass oculus, and an infinity pool over the canyon.'
+      views: [
+        { label: 'Exterior', src: 'assets/renders/dune.jpg', alt: 'Concept exterior render at sunset of Dune 2085, a private stone desert observatory with a tilted solar-skin roof, glass oculus, and an infinity pool over the canyon.' },
+        { label: 'Aerial', src: 'assets/renders/dune-aerial.jpg', alt: 'Concept aerial render of Dune 2085 from the canyon side at sunset, showing a buff stone house with glass oculus observatory drums, tilted solar-skin roof wings, stone retaining walls with a garage below, and an infinity pool extending over the canyon rim.' },
+        { label: 'Interior', src: 'assets/renders/dune-interior.jpg', alt: 'Concept interior render of the living room in Dune 2085: warm buff stone walls, stone fireplace, wide glass wall with timber mullions looking out to the infinity pool and red canyon at sunset, and low cream sofas.' }
+      ]
     },
     'sundial': {
-      src: 'assets/renders/day02-sundial.jpg',
-      alt: 'Concept exterior render at golden hour of Sundial 2300, a single-story buff stone and timber desert house with a circular stone court and reflecting pool under a large pivoting bronze shade sail, with glass walls, gravel planting, and mountains behind.'
+      views: [
+        { label: 'Exterior', src: 'assets/renders/day02-sundial.jpg', alt: 'Concept exterior render at golden hour of Sundial 2300, a single-story buff stone and timber desert house with a circular stone court and reflecting pool under a large pivoting bronze shade sail, with glass walls, gravel planting, and mountains behind.' },
+        { label: 'Aerial', src: 'assets/renders/day02-sundial-aerial.jpg', alt: 'Concept aerial render of Sundial 2300 from the front at golden hour, showing a long single-story buff stone house with solid end wings, a glass center wall, two bronze poles holding a bronze shade sail, and a circular stone reflecting pool in the front court, with desert mountains behind.' },
+        { label: 'Interior', src: 'assets/renders/day02-sundial-interior.jpg', alt: 'Concept interior render of the open living and dining room in Sundial 2300: buff stone walls, warm timber ceiling, floor-to-ceiling glass looking out to the circular reflecting pool, the bronze shade sail and desert mountains, cream sofas, and a timber dining table at golden hour.' }
+      ]
     },
     'tide': {
-      src: 'assets/renders/day03-tide.jpg',
-      alt: 'Concept exterior render at golden hour of Tide 1900, a sculptural two-story coastal observatory with a curved glass drum tower and copper roof on a stone plinth, a curved stone sea wall around a tidal pool, and a cantilevered timber deck on thin steel legs over the water.'
+      views: [
+        { label: 'Exterior', src: 'assets/renders/day03-tide.jpg', alt: 'Concept exterior render at golden hour of Tide 1900, a sculptural two-story coastal observatory with a curved glass drum tower and copper roof on a stone plinth, a curved stone sea wall around a tidal pool, and a cantilevered timber deck on thin steel legs over the water.' },
+        { label: 'Aerial', src: 'assets/renders/day03-tide-aerial.jpg', alt: 'Concept aerial render of Tide 1900 from the sea side at golden hour, showing a round stone tower with a curved glass upper drum and copper roof, a curved stone sea wall ring around a tidal pool, and a cantilevered timber deck on thin steel legs over the water.' },
+        { label: 'Interior', src: 'assets/renders/day03-tide-interior.jpg', alt: 'Concept interior render of the upper living room in Tide 1900: curved floor-to-ceiling glass with slim bronze mullions looking out to sea stacks and the water at golden hour, round timber floor, cream curved sofa, stone fireplace, and copper ceiling.' }
+      ]
     },
     'terrace': {
-      src: 'assets/renders/day04-terrace.jpg',
-      alt: 'Concept exterior render at late afternoon of Terrace 2600, a stepped two-story hillside house of cantilevered concrete trays and stone retaining walls with glass walls, terraces, native grasses, and a canyon beyond.'
+      views: [
+        { label: 'Exterior', src: 'assets/renders/day04-terrace.jpg', alt: 'Concept exterior render at late afternoon of Terrace 2600, a stepped two-story hillside house of cantilevered concrete trays and stone retaining walls with glass walls, terraces, native grasses, and a canyon beyond.' },
+        { label: 'Aerial', src: 'assets/renders/day04-terrace-aerial.jpg', alt: 'Concept aerial render of Terrace 2600 from the canyon side at golden hour, showing a stepped two-story concrete house with deep cantilevered trays, glass walls, an open terrace, and stepped stone retaining walls with native grasses on a canyon slope.' },
+        { label: 'Interior', src: 'assets/renders/day04-terrace-interior.jpg', alt: 'Concept interior render of the living and dining room in Terrace 2600: polished concrete floor, board-formed concrete ceiling, glass sliding wall open to a terrace with glass rail, dining table, cream sofas, and a canyon view in late afternoon light.' }
+      ]
     }
   };
 
-  function sampleRenderHtml(sample, variant) {
+  function sampleRenderHtml(sample, variant, viewIndex) {
     var r = RENDERS[sample.id];
-    if (!r) return '';
-    var base = r.src.replace(/\.jpg$/, '');
+    if (!r || !r.views || !r.views.length) return '';
+    var v = r.views[viewIndex || 0] || r.views[0];
+    var base = v.src.replace(/\.jpg$/, '');
     var sizes = variant === 'card'
       ? '(max-width: 720px) 100vw, (max-width: 1100px) 50vw, 420px'
       : '(max-width: 760px) 100vw, 800px';
     return '<picture class="render-pic">' +
       '<source type="image/webp" srcset="' + base + '-560.webp 560w, ' + base + '-1124.webp 1124w" sizes="' + sizes + '">' +
-      '<img class="render-img" src="' + r.src + '" alt="' + esc(r.alt) + '" width="1124" height="750"' +
+      '<img class="render-img" src="' + v.src + '" alt="' + esc(v.alt) + '" width="1124" height="750"' +
       (variant === 'card' ? ' loading="lazy"' : '') + ' decoding="async">' +
       '</picture>';
   }
@@ -883,17 +993,22 @@
       '</svg>';
   }
 
-  function populateSampleThumbs() {
-    $$("[data-sample-thumb]").forEach(function (el) {
-      var s = SAMPLES[el.getAttribute("data-sample-thumb")];
-      if (s) el.innerHTML = samplePlanSvg(s, "thumb");
-    });
-  }
-
-  function populateSampleRenders() {
-    $$("[data-sample-render]").forEach(function (el) {
-      var s = SAMPLES[el.getAttribute("data-sample-render")];
-      if (s) el.innerHTML = sampleRenderHtml(s, "card");
+  function buildSampleMedia() {
+    $$("[data-sample-media]").forEach(function (el) {
+      var id = el.getAttribute("data-sample-media");
+      var s = SAMPLES[id], r = RENDERS[id];
+      if (!s || !r || !r.views) return;
+      var html = '<div class="sample-media__bar">';
+      var i;
+      for (i = 0; i < r.views.length; i++) {
+        html += '<button class="media-tab' + (i === 0 ? ' is-active' : '') + '" type="button" data-sample-view="' + i + '" aria-pressed="' + (i === 0 ? 'true' : 'false') + '">' + esc(r.views[i].label) + '</button>';
+      }
+      html += '<button class="media-tab" type="button" data-sample-view="plan" aria-pressed="false">Floor plan</button></div>';
+      for (i = 0; i < r.views.length; i++) {
+        html += '<div class="sample-panel sample-render" data-sample-panel="' + i + '" aria-hidden="' + (i === 0 ? 'false' : 'true') + '"' + (i === 0 ? '' : ' hidden') + '>' + sampleRenderHtml(s, "card", i) + '</div>';
+      }
+      html += '<div class="sample-panel sample-thumb" data-sample-panel="plan" data-sample-thumb="' + id + '" aria-hidden="true" hidden>' + samplePlanSvg(s, "thumb") + '</div>';
+      el.innerHTML = html;
     });
   }
 
@@ -1896,8 +2011,7 @@
     state.areaConfirmed = true;
     state.areaRead = false;
 
-    populateSampleThumbs();
-    populateSampleRenders();
+    buildSampleMedia();
     renderAll();
     if (fromLink) toast("Estimate loaded from the link.");
   }
