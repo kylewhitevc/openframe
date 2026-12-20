@@ -628,13 +628,13 @@
     },
     "breakwater": {
       id: "breakwater", group: "future", area: 2100, stories: 2, finish: "complete", shape: "complex", site: "remote",
-      planId: "OF-CONCEPT-BREAKWATER", factName: "Breakwater 2100 (concept)", typeLabel: "Original concept model", sourceLabel: "Available concept sample",
+      planId: "OF-CONCEPT-MAINSAIL", factName: "Mainsail (concept)", typeLabel: "Original concept model", sourceLabel: "Available concept sample",
       shortMeta: "2,100 sq ft / 2 stories / concept",
-      sampleNote: "Available OPENFRAME concept model. 2,100 sq ft, 2 stories, private hydrofoil flagship. Not built; all numbers are planning targets.",
-      creditHtml: 'Available OPENFRAME concept model, 18 December 2026. Not built; planning targets only. No public record.',
-      bpTitle: "OPENFRAME / CONCEPT / BREAKWATER 2100", bpRight: "2,100 SQ FT / 2 STORIES",
+      sampleNote: "Available OPENFRAME Signature Collection model. 2,100 sq ft, 2 stories, private ocean flagship. Not built; all numbers are planning targets.",
+      creditHtml: 'Available OPENFRAME Signature Collection model, 18 December 2026. Not built; planning targets only. No public record.',
+      bpTitle: "OPENFRAME / SIGNATURE / MAINSAIL", bpRight: "2,100 SQ FT / 2 STORIES",
       dimBottom: "≈45'-0\"", dimLeft: "≈24'-0\"",
-      alt: "Concept blueprint for Breakwater 2100, a private two-story ocean house on a hydrofoil platform with an owner suite, guest suite, bath, kitchen, a glass living salon, side decks, and a drone pad.",
+      alt: "Concept blueprint for Mainsail, a private two-story ocean house on a hydrofoil platform with an owner suite, guest suite, bath, kitchen, a glass living salon, side decks, and a drone pad.",
       plan: {
       shell: { p: [[110, 150], [470, 150], [590, 250], [470, 350], [110, 350]] },
       zones: [
@@ -664,13 +664,13 @@
     },
     "canopy": {
       id: "canopy", group: "future", area: 2200, stories: 2, finish: "complete", shape: "angles", site: "tight",
-      planId: "OF-CONCEPT-CANOPY", factName: "Canopy 2200 (concept)", typeLabel: "Original concept model", sourceLabel: "Available concept sample",
+      planId: "OF-CONCEPT-SKYCOURT", factName: "Skycourt (concept)", typeLabel: "Original concept model", sourceLabel: "Available concept sample",
       shortMeta: "2,200 sq ft / 2 stories / concept",
-      sampleNote: "Available OPENFRAME concept model. 2,200 sq ft, 2 stories, private sky court with car lift. Not built; all numbers are planning targets.",
-      creditHtml: 'Available OPENFRAME concept model, 18 December 2026. Not built; planning targets only. No public record.',
-      bpTitle: "OPENFRAME / CONCEPT / CANOPY 2200", bpRight: "2,200 SQ FT / 2 STORIES",
+      sampleNote: "Available OPENFRAME Signature Collection model. 2,200 sq ft, 2 stories, private sky court with car lift. Not built; all numbers are planning targets.",
+      creditHtml: 'Available OPENFRAME Signature Collection model, 18 December 2026. Not built; planning targets only. No public record.',
+      bpTitle: "OPENFRAME / SIGNATURE / SKYCOURT", bpRight: "2,200 SQ FT / 2 STORIES",
       dimBottom: "≈46'-0\"", dimLeft: "≈40'-0\"",
-      alt: "Concept blueprint for Canopy 2200, a private two-story sky-court house under a retractable glass roof, with living, chef's kitchen, studio, two bedrooms, bath, entry, a glass car lift, and a cantilever pool.",
+      alt: "Concept blueprint for Skycourt, a private two-story sky-court house under a retractable glass roof, with living, chef's kitchen, studio, two bedrooms, bath, entry, a glass car lift, and a cantilever pool.",
       plan: {
       shell: { r: [130, 70, 460, 350] },
       zones: [
@@ -701,13 +701,13 @@
     },
     "dune": {
       id: "dune", group: "future", area: 1600, stories: 1, finish: "complete", shape: "complex", site: "remote",
-      planId: "OF-CONCEPT-DUNE", factName: "Dune 2085 (concept)", typeLabel: "Original concept model", sourceLabel: "Available concept sample",
+      planId: "OF-CONCEPT-SOLSTICE", factName: "Solstice (concept)", typeLabel: "Original concept model", sourceLabel: "Available concept sample",
       shortMeta: "1,600 sq ft / 1 story / concept",
-      sampleNote: "Available OPENFRAME concept model. 1,600 sq ft, 1 story, private solar observatory. Not built; all numbers are planning targets.",
-      creditHtml: 'Available OPENFRAME concept model, 18 December 2026. Not built; planning targets only. No public record.',
-      bpTitle: "OPENFRAME / CONCEPT / DUNE 2085", bpRight: "1,600 SQ FT / 1 STORY",
+      sampleNote: "Available OPENFRAME Signature Collection model. 1,600 sq ft, 1 story, private solar observatory. Not built; all numbers are planning targets.",
+      creditHtml: 'Available OPENFRAME Signature Collection model, 18 December 2026. Not built; planning targets only. No public record.',
+      bpTitle: "OPENFRAME / SIGNATURE / SOLSTICE", bpRight: "1,600 SQ FT / 1 STORY",
       dimBottom: "≈50'-0\"", dimLeft: "≈36'-0\"",
-      alt: "Concept blueprint for Dune 2085, a private one-story desert observatory house with living, kitchen, dining, owner suite, guest suite, bath and plant room, a round glass oculus observatory, a tilted solar-skin roof, and an infinity pool.",
+      alt: "Concept blueprint for Solstice, a private one-story desert observatory house with living, kitchen, dining, owner suite, guest suite, bath and plant room, a round glass oculus observatory, a tilted solar-skin roof, and an infinity pool.",
       plan: {
       shell: [{ r: [120, 120, 350, 230] }, { c: [490, 250, 62] }],
       zones: [
@@ -930,23 +930,23 @@
     },
     'breakwater': {
       views: [
-        { label: 'Exterior', src: 'assets/renders/breakwater.jpg', alt: 'Concept exterior render at dusk of Breakwater 2100, a private white ocean house raised on hydrofoil legs, with a glass salon prow, solar wing roof, drone pad, and yacht slip.' },
-        { label: 'Aerial', src: 'assets/renders/breakwater-aerial.jpg', alt: 'Concept aerial render of Breakwater 2100 from the front left at dusk, showing a white ocean pod raised on hydrofoil legs, a curved glass salon facing a wide timber deck, a circular drone pad and yacht slip on the right, and calm blue sea behind.' },
-        { label: 'Interior', src: 'assets/renders/breakwater-interior.jpg', alt: 'Concept interior render of the glass salon in Breakwater 2100: curved white shell walls, a wide curved glass wall looking out to open sea and a timber deck at dusk, cream curved sofa, and warm wood floor.' }
+        { label: 'Exterior', src: 'assets/renders/breakwater.jpg', alt: 'Concept exterior render at dusk of Mainsail, a private white ocean house raised on hydrofoil legs, with a glass salon prow, solar wing roof, drone pad, and yacht slip.' },
+        { label: 'Aerial', src: 'assets/renders/breakwater-aerial.jpg', alt: 'Concept aerial render of Mainsail from the front left at dusk, showing a white ocean pod raised on hydrofoil legs, a curved glass salon facing a wide timber deck, a circular drone pad and yacht slip on the right, and calm blue sea behind.' },
+        { label: 'Interior', src: 'assets/renders/breakwater-interior.jpg', alt: 'Concept interior render of the glass salon in Mainsail: curved white shell walls, a wide curved glass wall looking out to open sea and a timber deck at dusk, cream curved sofa, and warm wood floor.' }
       ]
     },
     'canopy': {
       views: [
-        { label: 'Exterior', src: 'assets/renders/canopy.jpg', alt: 'Concept exterior render at dusk of Canopy 2200, a private mass timber and black steel sky-court house with a retractable glass roof, vertical gardens, glass car lift, and a cantilevered pool over the street.' },
-        { label: 'Aerial', src: 'assets/renders/canopy-aerial.jpg', alt: 'Concept aerial render of Canopy 2200 from the street corner at dusk, showing a multi-level mass-timber and black steel house with a retractable glass roof over a central atrium, a glass car lift with white cars, roof gardens, and a pool cantilevered over the front sidewalk.' },
-        { label: 'Interior', src: 'assets/renders/canopy-interior.jpg', alt: 'Concept interior render of the living room in Canopy 2200: warm oak timber walls and ceiling, black steel columns, cream sofas, and glass doors looking into the central sky court and glass car lift with a white car.' }
+        { label: 'Exterior', src: 'assets/renders/canopy.jpg', alt: 'Concept exterior render at dusk of Skycourt, a private mass timber and black steel sky-court house with a retractable glass roof, vertical gardens, glass car lift, and a cantilevered pool over the street.' },
+        { label: 'Aerial', src: 'assets/renders/canopy-aerial.jpg', alt: 'Concept aerial render of Skycourt from the street corner at dusk, showing a multi-level mass-timber and black steel house with a retractable glass roof over a central atrium, a glass car lift with white cars, roof gardens, and a pool cantilevered over the front sidewalk.' },
+        { label: 'Interior', src: 'assets/renders/canopy-interior.jpg', alt: 'Concept interior render of the living room in Skycourt: warm oak timber walls and ceiling, black steel columns, cream sofas, and glass doors looking into the central sky court and glass car lift with a white car.' }
       ]
     },
     'dune': {
       views: [
-        { label: 'Exterior', src: 'assets/renders/dune.jpg', alt: 'Concept exterior render at sunset of Dune 2085, a private stone desert observatory with a tilted solar-skin roof, glass oculus, and an infinity pool over the canyon.' },
-        { label: 'Aerial', src: 'assets/renders/dune-aerial.jpg', alt: 'Concept aerial render of Dune 2085 from the canyon side at sunset, showing a buff stone house with glass oculus observatory drums, tilted solar-skin roof wings, stone retaining walls with a garage below, and an infinity pool extending over the canyon rim.' },
-        { label: 'Interior', src: 'assets/renders/dune-interior.jpg', alt: 'Concept interior render of the living room in Dune 2085: warm buff stone walls, stone fireplace, wide glass wall with timber mullions looking out to the infinity pool and red canyon at sunset, and low cream sofas.' }
+        { label: 'Exterior', src: 'assets/renders/dune.jpg', alt: 'Concept exterior render at sunset of Solstice, a private stone desert observatory with a tilted solar-skin roof, glass oculus, and an infinity pool over the canyon.' },
+        { label: 'Aerial', src: 'assets/renders/dune-aerial.jpg', alt: 'Concept aerial render of Solstice from the canyon side at sunset, showing a buff stone house with glass oculus observatory drums, tilted solar-skin roof wings, stone retaining walls with a garage below, and an infinity pool extending over the canyon rim.' },
+        { label: 'Interior', src: 'assets/renders/dune-interior.jpg', alt: 'Concept interior render of the living room in Solstice: warm buff stone walls, stone fireplace, wide glass wall with timber mullions looking out to the infinity pool and red canyon at sunset, and low cream sofas.' }
       ]
     },
     'sundial': {

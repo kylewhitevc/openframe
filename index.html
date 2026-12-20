@@ -6,7 +6,7 @@
   <title>OPENFRAME | Build anything.</title>
   <meta name="description" content="Build anything. Send a house plan, a photo, or a house you know. See a planning estimate for a factory-built kit. Pay factory cost plus one flat 5% fee." />
   <meta name="theme-color" content="#060d18" />
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23111315'/%3E%3Cpath d='M14 24V14h10M40 14h10v10M50 40v10H40M24 50H14V40' fill='none' stroke='%23ff5722' stroke-width='6'/%3E%3Crect x='27' y='27' width='10' height='10' fill='%231547d8'/%3E%3C/svg%3E" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23060d18'/%3E%3Cpath d='M14 24V14h10M40 14h10v10M50 40v10H40M24 50H14V40' fill='none' stroke='%233ee6ff' stroke-width='6'/%3E%3Crect x='27' y='27' width='10' height='10' fill='%23c8ff45'/%3E%3C/svg%3E" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="OPENFRAME" />
   <meta property="og:title" content="OPENFRAME | Build anything." />
@@ -15,7 +15,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=10" />
+  <link rel="stylesheet" href="styles.css?v=11" />
   <script>document.documentElement.classList.add("js");</script>
 </head>
 <body>
@@ -25,7 +25,7 @@
     <div class="wrap head-in">
       <a class="brand" href="#top" aria-label="OPENFRAME home">
         <svg class="brand__mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5" fill="none" stroke="currentColor" stroke-width="2.4"/><rect x="9.5" y="9.5" width="5" height="5" fill="#3ee6ff"/></svg>
-        <span>OPENFRAME</span>
+        <span class="brand__text"><span class="brand__name">OPENFRAME</span><span class="brand__tag">Build anything.</span></span>
       </a>
       <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
       <nav class="site-nav" id="site-nav" aria-label="Main">
@@ -44,7 +44,7 @@
     <section class="hero" aria-labelledby="hero-title">
       <div class="wrap hero-grid">
         <div class="hero-copy">
-          <p class="eyebrow"><span class="eyebrow__dot"></span>OPENFRAME / Build anything</p>
+          <p class="eyebrow"><span class="eyebrow__dot"></span>OPENFRAME / Robot-built houses</p>
           <h1 id="hero-title">Build<br /><span class="h1-accent">anything.</span></h1>
           <p class="hero-lede">Your plan, a photo, or a house you know. See a planning estimate now. Pay factory cost plus 5%.</p>
           <div class="hero-cta">
@@ -142,7 +142,7 @@
       <div class="wrap">
         <div class="section-head">
           <div>
-            <p class="eyebrow">02 / How it works</p>
+            <p class="eyebrow">01 / How it works</p>
             <h2 id="how-title">What happens after you send a plan.</h2>
           </div>
           <p class="section-intro">Read the file, check the plan, price it. Nothing is cut until you approve the scope.</p>
@@ -255,7 +255,7 @@
       <div class="wrap">
         <div class="section-head">
           <div>
-            <p class="eyebrow">03 / Machines</p>
+            <p class="eyebrow">02 / Machines</p>
             <h2 id="robots-title">What the robots make.</h2>
           </div>
           <p class="section-intro">Twelve robot cells make the parts in the factory. Six machines work on site. All read the same model and log each job under your Plan ID. Tolerances are planning targets for this concept.</p>
@@ -464,7 +464,7 @@
       <div class="wrap">
         <div class="section-head">
           <div>
-            <p class="eyebrow">04 / How we execute</p>
+            <p class="eyebrow">03 / How we execute</p>
             <h2 id="execute-title">Five gates from plan to handover.</h2>
           </div>
           <p class="section-intro">Every job keeps one Plan ID from upload to handover. Each gate gives you a file and a date. You decide whether to go on.</p>
@@ -558,10 +558,10 @@
       <div class="wrap">
         <div class="section-head">
           <div>
-            <p class="eyebrow">05 / Samples</p>
+            <p class="eyebrow">04 / Samples</p>
             <h2 id="samples-title">Start with a house you know.</h2>
           </div>
-          <p class="section-intro">The first group is twelve houses from the public record. Each is a robot replica study built from public facts. The next three are OPENFRAME designs available to price now. Each sample has exterior, aerial, and interior renders. Pick one and the reader fills in the estimate.</p>
+          <p class="section-intro">Twelve houses come from the public record as robot replica studies. The Signature Collection adds three original OPENFRAME houses to price now. Three OPENFRAME Daily studies follow. Each sample has exterior, aerial, and interior renders. Pick one and the reader fills in the estimate.</p>
         </div>
 
         <div class="photo-callout reveal">
@@ -808,17 +808,20 @@
           </div>
         </div>
 
-        <div class="sample-group">
-          <div class="sample-group__head">
-            <h3>Available now</h3>
-            <span>6 OPENFRAME designs / 3 available concepts + 3 daily builds</span>
+        <div class="sample-group sample-group--signature">
+          <div class="sample-group__head sample-group__head--signature">
+            <div class="group-title">
+              <span class="group-kicker">Available now</span>
+              <h3>The Signature Collection</h3>
+            </div>
+            <span>3 original OPENFRAME houses / ready to price</span>
           </div>
           <div class="sample-grid">
             <article class="sample-card sample-card--future reveal">
               <div class="sample-media" data-sample-media="breakwater"></div>
               <div class="sample-card__body">
-                <div class="sample-tags"><span class="tag tag--concept">Available to price</span><span class="tag">2100 flagship</span></div>
-                <h4>Breakwater 2100</h4>
+                <div class="sample-tags"><span class="tag tag--concept">Available to price</span><span class="tag">Ocean flagship</span></div>
+                <h4>Mainsail</h4>
                 <p class="sample-place">Private ocean / hydrofoil flagship</p>
                 <p class="sample-desc">A white ocean house on hydrofoil legs. Teak and bronze wrap the glass salon above the water. The hull lifts in rough water, and the roof opens into a solar wing.</p>
                 <dl class="sample-specs">
@@ -826,16 +829,16 @@
                   <div><dt>Floor area</dt><dd>2,100 sq ft</dd></div>
                   <div><dt>Stories</dt><dd>2</dd></div>
                 </dl>
-                <button class="btn btn--small btn--ink sample-load" type="button" data-sample="breakwater">Try Breakwater 2100 <span aria-hidden="true">→</span></button>
-                <p class="sample-source">OPENFRAME concept model, 18 December 2026. Not a real project.</p>
+                <button class="btn btn--small btn--ink sample-load" type="button" data-sample="breakwater">Try Mainsail <span aria-hidden="true">→</span></button>
+                <p class="sample-source">OPENFRAME Signature Collection model, 18 December 2026. Not a real project.</p>
               </div>
             </article>
 
             <article class="sample-card sample-card--future reveal">
               <div class="sample-media" data-sample-media="canopy"></div>
               <div class="sample-card__body">
-                <div class="sample-tags"><span class="tag tag--concept">Available to price</span><span class="tag">2200 sky court</span></div>
-                <h4>Canopy 2200</h4>
+                <div class="sample-tags"><span class="tag tag--concept">Available to price</span><span class="tag">Sky court</span></div>
+                <h4>Skycourt</h4>
                 <p class="sample-place">Private sky court / car lift</p>
                 <p class="sample-desc">A city house built around a glass court that opens to the sky. The timber and steel frame holds vertical gardens, a glass car lift, and a pool that hangs over the street.</p>
                 <dl class="sample-specs">
@@ -843,16 +846,16 @@
                   <div><dt>Floor area</dt><dd>2,200 sq ft</dd></div>
                   <div><dt>Stories</dt><dd>2</dd></div>
                 </dl>
-                <button class="btn btn--small btn--ink sample-load" type="button" data-sample="canopy">Try Canopy 2200 <span aria-hidden="true">→</span></button>
-                <p class="sample-source">OPENFRAME concept model, 18 December 2026. Not a real project.</p>
+                <button class="btn btn--small btn--ink sample-load" type="button" data-sample="canopy">Try Skycourt <span aria-hidden="true">→</span></button>
+                <p class="sample-source">OPENFRAME Signature Collection model, 18 December 2026. Not a real project.</p>
               </div>
             </article>
 
             <article class="sample-card sample-card--future reveal">
               <div class="sample-media" data-sample-media="dune"></div>
               <div class="sample-card__body">
-                <div class="sample-tags"><span class="tag tag--concept">Available to price</span><span class="tag">2085 observatory</span></div>
-                <h4>Dune 2085</h4>
+                <div class="sample-tags"><span class="tag tag--concept">Available to price</span><span class="tag">Desert observatory</span></div>
+                <h4>Solstice</h4>
                 <p class="sample-place">High desert / solar observatory</p>
                 <p class="sample-desc">A desert house cut into the mesa. Stone walls keep the rooms cool, a tilted solar roof runs the house, and the glass oculus opens the ceiling to the night sky.</p>
                 <dl class="sample-specs">
@@ -860,11 +863,22 @@
                   <div><dt>Floor area</dt><dd>1,600 sq ft</dd></div>
                   <div><dt>Stories</dt><dd>1</dd></div>
                 </dl>
-                <button class="btn btn--small btn--ink sample-load" type="button" data-sample="dune">Try Dune 2085 <span aria-hidden="true">→</span></button>
-                <p class="sample-source">OPENFRAME concept model, 18 December 2026. Not a real project.</p>
+                <button class="btn btn--small btn--ink sample-load" type="button" data-sample="dune">Try Solstice <span aria-hidden="true">→</span></button>
+                <p class="sample-source">OPENFRAME Signature Collection model, 18 December 2026. Not a real project.</p>
               </div>
             </article>
+          </div>
+        </div>
 
+        <div class="sample-group sample-group--daily">
+          <div class="sample-group__head">
+            <div class="group-title">
+              <span class="group-kicker group-kicker--daily">Original studies</span>
+              <h3>OPENFRAME Daily</h3>
+            </div>
+            <span>3 original house studies / ready to price</span>
+          </div>
+          <div class="sample-grid">
             <article class="sample-card sample-card--future reveal">
               <div class="sample-media" data-sample-media="sundial"></div>
               <div class="sample-card__body">
@@ -918,7 +932,7 @@
           </div>
         </div>
 
-        <p class="sample-note">All views are concept renders, not photos. Film titles and celebrity names identify the public reference only. OPENFRAME is not affiliated with the films, estates, or current owners. Public-record samples are robot replica studies from public facts; final dimensions follow a survey. Available concepts and daily builds are original designs, not built. Every price is a planning target, not a quote.</p>
+        <p class="sample-note">All views are concept renders, not photos. Film titles and celebrity names identify the public reference only. OPENFRAME is not affiliated with the films, estates, or current owners. Public-record samples are robot replica studies from public facts; final dimensions follow a survey. Signature Collection and daily builds are original designs, not built. Every price is a planning target, not a quote.</p>
       </div>
     </section>
 
@@ -926,7 +940,7 @@
       <div class="wrap">
         <div class="section-head section-head--split">
           <div>
-            <p class="eyebrow">06 / Plan reader</p>
+            <p class="eyebrow">05 / Plan reader</p>
             <h2 id="reader-title">Add a plan and see the cost.</h2>
           </div>
           <p class="section-intro">The reader records the file facts and reads floor area when your plan states it. It applies your choices for size, finish, shape, and site access. The result is a planning estimate, not a quote.</p>
@@ -1060,7 +1074,7 @@
     <section class="section cost" id="cost" aria-labelledby="cost-title">
       <div class="wrap cost-grid">
         <div class="cost-copy reveal">
-          <p class="eyebrow eyebrow--light">07 / What you pay</p>
+          <p class="eyebrow eyebrow--light">06 / What you pay</p>
           <h2 id="cost-title">You pay the factory invoice plus 5%.</h2>
           <p class="cost-lede">Most custom quotes hide fees and margin in one price. We show two lines: factory cost and our 5% fee.</p>
 
@@ -1108,7 +1122,7 @@
     <section class="section faq" id="questions" aria-labelledby="faq-title">
       <div class="wrap faq-grid">
         <div class="faq-head">
-          <p class="eyebrow">08 / Questions</p>
+          <p class="eyebrow">07 / Questions</p>
           <h2 id="faq-title">Questions people ask first.</h2>
           <p class="section-intro">What the reader does and where the estimate comes from.</p>
         </div>
@@ -1168,9 +1182,8 @@
       <div class="foot-brand-wrap">
         <div class="foot-brand">
           <svg class="brand__mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5" fill="none" stroke="currentColor" stroke-width="2.4"/><rect x="9.5" y="9.5" width="5" height="5" fill="#3ee6ff"/></svg>
-          <span>OPENFRAME</span>
+          <span class="brand__text"><span class="brand__name">OPENFRAME</span><span class="brand__tag">Build anything.</span></span>
         </div>
-        <p class="foot-slogan">Build anything.</p>
       </div>
       <p>OPENFRAME is a concept site for a factory-built housing service. Prices, schedules, and cost shares are planning targets, not quotes or measured results. Final scope follows a plan check and a site report. This reader runs in your browser and sends no files.</p>
       <p class="foot-meta">Concept model / December 2026</p>
@@ -1180,6 +1193,6 @@
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <div class="print-sheet" id="printSheet" aria-hidden="true"></div>
 
-  <script src="app.js?v=14"></script>
+  <script src="app.js?v=15"></script>
 </body>
 </html>
