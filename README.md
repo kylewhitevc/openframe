@@ -1,4 +1,4 @@
-Live site: https://kylewhitevc.github.io/openframe/
+Live site: https://openframe-houses.pages.dev/ (Cloudflare Pages project `openframe-houses` in the `Kdubcapital@gmail.com's Account` account; the name `openframe` was taken, so Cloudflare assigned `openframe-5ke`, and `openframe-houses` is the clean name. Deploy by uploading the site files to the project as a production deployment. The older GitHub Pages copy at https://kylewhitevc.github.io/openframe/ is still up and is not updated by new deploys.)
 
 # OPENFRAME
 
